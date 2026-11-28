@@ -23713,7 +23713,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"let's focus on these next, opt-in for Hazel(default off): * the villagers walking, the squirrels, the hawks and insects; * the rivers held at their level, the pumps and the rain; * the speed run's planning (the order of things, its targets, the dig's chunks).\"",
-   "progress": "09:20: minted. Three phases, each released: A the speed run's planning (pure functions); B the rivers, pumps and rain; C the villagers, squirrels, hawks and insects (their random numbers drawn by the page, a fixed set each step, as the frogs' and birds' are). Plan: scratchpad ticket-907-plan.md. | 11-28 09:30: PHASE A RELEASED, Gnome world 0.0.153 (50826bd): world/rules/Plan.hz (order: Held and Karp by sets pulled from the sets one smaller, in an AVL tree; trees; nearest: a stable merge sort; chunk: the page draws its chance), ?plan=hazel / Advanced 🗺️; the same as the page's (pane: 12 things, 64 tree parts, 336 gems, 15 of 15 chunks; a whole run planned by Hazel the same as one by the page, the clock tied to the steps); save check green with the twin check. The order 73 ms in Hazel against 4 ms. Also: the water's pass across reset with each world made (runs repeat exactly). PHASE B RELEASED, 0.0.154 (aa7801e): world/rules/Rivers.hz (hold, pump, starts/next, rain, dry; the page draws the rain's chances as always), ?rivers=hazel / Advanced 🌧️; the same water, wakings, rain and chances (pane: 120 dry steps and 240 in a shower); Hazel 0.07-0.12 ms a step against 0.002-0.014. Save check running. NEXT: phase C, the villagers walking, the squirrels, the hawks and insects (?folk=hazel).",
+   "progress": "09:20: minted. Three phases, each released: A the speed run's planning (pure functions); B the rivers, pumps and rain; C the villagers, squirrels, hawks and insects (their random numbers drawn by the page, a fixed set each step, as the frogs' and birds' are). Plan: scratchpad ticket-907-plan.md. | 11-28 09:30: PHASE A RELEASED, Gnome world 0.0.153 (50826bd): world/rules/Plan.hz (order: Held and Karp by sets pulled from the sets one smaller, in an AVL tree; trees; nearest: a stable merge sort; chunk: the page draws its chance), ?plan=hazel / Advanced 🗺️; the same as the page's (pane: 12 things, 64 tree parts, 336 gems, 15 of 15 chunks; a whole run planned by Hazel the same as one by the page, the clock tied to the steps); save check green with the twin check. The order 73 ms in Hazel against 4 ms. Also: the water's pass across reset with each world made (runs repeat exactly). PHASE B RELEASED, 0.0.154 (aa7801e): world/rules/Rivers.hz (hold, pump, starts/next, rain, dry; the page draws the rain's chances as always), ?rivers=hazel / Advanced 🌧️; the same water, wakings, rain and chances (pane: 120 dry steps and 240 in a shower); Hazel 0.07-0.12 ms a step against 0.002-0.014. Save check running. NEXT: phase C, the villagers walking, the squirrels, the hawks and insects (?folk=hazel). | 11-28 09:55: PHASE C RELEASED, Gnome world 0.0.155 (92ccd28): world/rules/Folk.hz, ?folk=hazel / Advanced 🐿️: villagers walking, squirrels (fleeing along the limbs by breadth-first search, the graph handed over 32 points to a chunk), dragonflies, bees and butterflies, and the hawks (soaring, resting, an atan2 built from atan in both twins). Hazel works out the page's own random numbers from its seed (r53 twice, then the last 31 bits; 0 differences on 2.3M seeds), the seed in and back, so the JavaScript default is unchanged but for sqrt for hypot, floor(x+0.5) for round. WorldTest.folkSame: 900 steps, all 80 villagers, 14 squirrels, 70 insects, 2 hawks the same; save check green on GitHub (248 flee steps, hawks soar/fly/rest). | 11-28 09:58: 0.0.156 (97fccb2): Hazel's rand 4x cheaper (0.7 µs a draw, was 3.2: a 9-step search for the rounding, not a 62-step bit count); frames job perf/902-907-folk running (js, plan, rivers, folk, all in Hazel). Next: ^report(70), then close.",
    "log": [
     {
      "at": "2026-11-28T09:15-07:00",
@@ -23742,9 +23742,24 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 908,
+   "area": "Gnome world: the drawing in Hazel, one part at a time, timed against the page's JavaScript",
+   "text": "<b>Matthew, 2026-11-28: \"when you are ready, let's start to port the drawing code from JS to Hazel\"</b> (the drawing, about 45% of app.js, from the JS vs Hazel count): \"Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\" After ^ticket(907).",
+   "added": "2026-11-28",
+   "opened": "2026-11-28T09:59-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
+   "progress": "09:59: minted; starts once ^ticket(907)'s report is out."
   }
  ],
- "next_ticket": 908,
+ "next_ticket": 909,
  "current_ticket": 907,
  "current_note": "09:20: ^ticket(907): more of Gnome world in Hazel, opt-in; phase A, the speed run's planning",
  "closed_tickets": [
