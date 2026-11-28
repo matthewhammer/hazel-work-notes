@@ -1,5 +1,31 @@
 [
  {
+  "id": 910,
+  "area": "Hazel: a JSNum type, JavaScript's own numbers (IEEE doubles), so code can say it is exactly as precise as JS and hazel-jit compiles it to plain JS numbers; a PR against dev, and hazel-jit extended as if it were merged",
+  "text": "<b>Matthew, 2026-11-28, from his meeting with Cyrus the day before</b>: \"let's look into adding a new number-based type to Hazel's core language ... JSNum. A JSNum's semantics matches the numbers native to JS, which are double precision floats, IIUC. This surface-language type would permit a Hazel programmer to declare some code as being exactly as precise as JS numbers, and would guide the JIT to use those, and avoid the added cost of 'full precision' integers. Moreover, they'd be a kind of floating point number in Hazel, and literals could have decimal points, etc. Let's open a PR against dev with this feature, and extend JIT as if it's merged to dev.\"",
+  "added": "2026-11-28",
+  "opened": "2026-11-28T10:18-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "hazel",
+   "hazel-jit"
+  ],
+  "source": "Matthew, 2026-11-28, in chat (quoted in text)",
+  "progress": "10:18: minted. Worktree ~/hazel-jsnum, branch jsnum from origin/dev 2bfdfd6aa6. A survey of where Float is handled on dev is running. Measured motive: Folk.bug's Int operations are about 60% of its compiled time (plain-number Ints: 5.9 -> 2.3 us). | 10:19: Matthew: \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers, not the other Hazel number types.\" | 10:24: SURVEY of dev (2bfdfd6aa6) done: numbers are one generic Atom class (Int, Nat, SInt, Float, Bool, String), SInt and Nat added that way; JSNum = a new Atom.cls/kind/t case (exhaustive matches show every site; converters, op names, compare builtins come automatically); literals retype by analysis or `use` mode in Operators.replace_literal (add Int(n) and Float(f) -> JSNum); an operator's class is fixed per token (+ Int, +. Float) and re-kinded only by `use T in`. FOUND: dev's `use Float in e` already makes e's integer literals and plain operators Float ones, which hazel-jit compiles to JS's own operators: most of JSNum's purpose is reachable with Float today. Asked Matthew how JSNum should differ from Float (WAITING ON MATTHEW). | 10:25: Matthew's answer to 'new JSNum type, or Float with use Float in?': \"Float, use Float in\". No new type, no PR; ports write Float under `use Float in` (integer literals and plain operators as Float's, compiled by hazel-jit to JS's own arithmetic).",
+  "closed": "2026-11-28",
+  "closed_at": "2026-11-28T10:25-07:00",
+  "outcome": "Decided, no new type: Matthew, 2026-11-28, \"Float, use Float in\". A Hazel Float is already a JS number in compiled code, with JS's own + - * / and no checks; dev's `use Float in e` makes e's integer literals and plain operators Float ones (as `use SInt in` does for SInt). Gnome world's drawing and physics ports write Float under `use Float in`. The survey of dev for a new number type is kept on the ticket.",
+  "metrics": {
+   "open_minutes": 8,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 907,
   "area": "Gnome world: more in Hazel, opt-in (default off): the villagers, squirrels, hawks and insects; the rivers held at their level, the pumps and the rain; the speed run's planning",
   "text": "<b>Matthew, 2026-11-28, after asking how much of Gnome world is Hazel (11% of the code; with the water in Hazel, about half the time): \"let's focus on these next, opt-in for Hazel (default off)\"</b>: the villagers walking, the squirrels, the hawks and insects; the rivers held at their level, the pumps and the rain; the speed run's planning (the order of things, its targets, the dig's chunks). As Water.hz and Path.hz: a Hazel module each, the JavaScript the default and the twin, held the same by the world save check, measured, and a report.",
