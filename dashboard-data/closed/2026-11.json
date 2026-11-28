@@ -1,5 +1,68 @@
 [
  {
+  "id": 907,
+  "area": "Gnome world: more in Hazel, opt-in (default off): the villagers, squirrels, hawks and insects; the rivers held at their level, the pumps and the rain; the speed run's planning",
+  "text": "<b>Matthew, 2026-11-28, after asking how much of Gnome world is Hazel (11% of the code; with the water in Hazel, about half the time): \"let's focus on these next, opt-in for Hazel (default off)\"</b>: the villagers walking, the squirrels, the hawks and insects; the rivers held at their level, the pumps and the rain; the speed run's planning (the order of things, its targets, the dig's chunks). As Water.hz and Path.hz: a Hazel module each, the JavaScript the default and the twin, held the same by the world save check, measured, and a report.",
+  "added": "2026-11-28",
+  "opened": "2026-11-28T09:20-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world",
+   "hazel"
+  ],
+  "source": "Matthew, 2026-11-28, in chat: \"let's focus on these next, opt-in for Hazel(default off): * the villagers walking, the squirrels, the hawks and insects; * the rivers held at their level, the pumps and the rain; * the speed run's planning (the order of things, its targets, the dig's chunks).\"",
+  "progress": "09:20: minted. Three phases, each released: A the speed run's planning (pure functions); B the rivers, pumps and rain; C the villagers, squirrels, hawks and insects (their random numbers drawn by the page, a fixed set each step, as the frogs' and birds' are). Plan: scratchpad ticket-907-plan.md. | 11-28 09:30: PHASE A RELEASED, Gnome world 0.0.153 (50826bd): world/rules/Plan.hz (order: Held and Karp by sets pulled from the sets one smaller, in an AVL tree; trees; nearest: a stable merge sort; chunk: the page draws its chance), ?plan=hazel / Advanced 🗺️; the same as the page's (pane: 12 things, 64 tree parts, 336 gems, 15 of 15 chunks; a whole run planned by Hazel the same as one by the page, the clock tied to the steps); save check green with the twin check. The order 73 ms in Hazel against 4 ms. Also: the water's pass across reset with each world made (runs repeat exactly). PHASE B RELEASED, 0.0.154 (aa7801e): world/rules/Rivers.hz (hold, pump, starts/next, rain, dry; the page draws the rain's chances as always), ?rivers=hazel / Advanced 🌧️; the same water, wakings, rain and chances (pane: 120 dry steps and 240 in a shower); Hazel 0.07-0.12 ms a step against 0.002-0.014. Save check running. NEXT: phase C, the villagers walking, the squirrels, the hawks and insects (?folk=hazel). | 11-28 09:55: PHASE C RELEASED, Gnome world 0.0.155 (92ccd28): world/rules/Folk.hz, ?folk=hazel / Advanced 🐿️: villagers walking, squirrels (fleeing along the limbs by breadth-first search, the graph handed over 32 points to a chunk), dragonflies, bees and butterflies, and the hawks (soaring, resting, an atan2 built from atan in both twins). Hazel works out the page's own random numbers from its seed (r53 twice, then the last 31 bits; 0 differences on 2.3M seeds), the seed in and back, so the JavaScript default is unchanged but for sqrt for hypot, floor(x+0.5) for round. WorldTest.folkSame: 900 steps, all 80 villagers, 14 squirrels, 70 insects, 2 hawks the same; save check green on GitHub (248 flee steps, hawks soar/fly/rest). | 11-28 09:58: 0.0.156 (97fccb2): Hazel's rand 4x cheaper (0.7 µs a draw, was 3.2: a 9-step search for the rounding, not a 62-step bit count); frames job perf/902-907-folk running (js, plan, rivers, folk, all in Hazel). Next: ^report(70), then close. | 11-28 10:08: frames run 46167931157 (one runner, 0.0.156): the speed run 20.0 s with the JavaScript, 19.0 s planning in Hazel (one 117 ms frame), 21.6 s rivers, 21.1 s folk; all five Hazel options on, not done in 120 s (6 steps a frame, Hazel 45% of busy time: the water). ^report(70) PUBLISHED: matthewhammer.org/hazel/reports/070/ (site 1ef86346, series 12d6c7f).",
+  "log": [
+   {
+    "at": "2026-11-28T09:15-07:00",
+    "from": "matthew",
+    "chars": 86,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-11-28T09:16-07:00",
+    "from": "claude",
+    "chars": 1622,
+    "asks": false,
+    "words": 310,
+    "read_s": 78,
+    "listen_s": 116,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-11-28T09:19-07:00",
+    "from": "matthew",
+    "chars": 315,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-11-28",
+  "closed_at": "2026-11-28T10:08-07:00",
+  "outcome": "Three Hazel modules in Gnome world, each off by default and held to the page's JavaScript by the save check on every push: Plan.hz (0.0.153, the speed run's planning), Rivers.hz (0.0.154, the rivers, pumps, rain and drying), Folk.hz (0.0.155, the villagers, squirrels, insects and hawks, with the page's random numbers worked out in Hazel; 0.0.156 made a draw 4x cheaper). Each piece takes from about as long to 26x as long in Hazel; one at a time, the speed run takes what it did (20.0 s). ^report(70): matthewhammer.org/hazel/reports/070/",
+  "metrics": {
+   "open_minutes": 48,
+   "matthew_messages": 2,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 2023,
+   "tokens_est": 505,
+   "sync_minutes_est": 4.0,
+   "replies": 1,
+   "claude_words": 310,
+   "read_minutes_est": 1.3,
+   "listen_minutes_est": 1.9,
+   "read_s_avg": 78,
+   "listen_s_avg": 116,
+   "models": {
+    "Opus 5.5 · Xhigh": 1.0
+   }
+  }
+ },
+ {
   "id": 906,
   "area": "Gnome world, the flying level (N and Matthew): rainbow clouds burst on any touch; digging only in the first level; the flying jellyfish a power up in a gnome house, ridden with an arrow and the ride button",
   "text": "<b>N and Matthew, 2026-11-28: minor things in the flying level.</b> Any touch of a rainbow cloud bursts it (falling from a tree, riding Clover), not only the magic carpet; digging disabled in this level, even with Clover, whatever the power ups; only the first level permits digging; drop J: the jellyfish a power up to get, like the carpet, in a gnome house of the second level, ridden with the arrow pad and the ride button (an unused arrow?); if none, the controller's directions (diagonals too, up to 8 rides) each configurable to a ride.",
