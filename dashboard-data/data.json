@@ -23761,7 +23761,7 @@
     "gnome world"
    ],
    "source": "Matthew, 2026-11-28, in chat (five messages while ^ticket(907)'s report was revised; quoted in text)",
-   "progress": "10:18: minted. Found: the hybrid prototype on hazel-jit-lists (bba0a9c005, f4a3e3b082, 11-23; ^report(54) #lists: 8% AOT / 4% jit slower on 17 games then, before the converters by declared type). Measured in the pane: the crossing of Gnome world's Hazel calls (converters around a stub) against the compiled code alone. Next: ^report(71).",
+   "progress": "10:18: minted. Found: the hybrid prototype on hazel-jit-lists (bba0a9c005, f4a3e3b082, 11-23; ^report(54) #lists: 8% AOT / 4% jit slower on 17 games then, before the converters by declared type). Measured in the pane: the crossing of Gnome world's Hazel calls (converters around a stub) against the compiled code alone. Next: ^report(71). | 10:22: ^report(71) PUBLISHED, matthewhammer.org/hazel/reports/071/ (site b9b23d23, series 75c7c3c): crossing 5% to 70% of Gnome world's Hazel calls (Water.down 53%, Rivers.hold 70%, Rivers.dry 36%, Path.way 5%); exact Ints in Folk.bug 5.9 -> 2.3 us with plain numbers; fuel checks within noise; the hybrid's status and seven next steps. ^report(70) gained 'Which Hazel ran' (hazel-jit, hazeljs branch 0f24cea171 compiled at load; AOT trial/1126-night abf653a21d). | 10:23: tried merging today's hazel-jit into hazel-jit-lists (worktree ~/hazel-909-lists, branch trial/909-lists at the prototype): 19 conflicts (HazelJit.re 12, HazelJitValue.re 5, the agreement tests 2), and a real one: since 847 records are plain objects in compiled code, so the prototype's segment {a, i} could be taken for a record with fields a and i; segments need $-keys ({$a, $i}) as cells have ({$h, $t}). Merge aborted; plan: redo the hybrid on hazel-jit with $-keys, guided by the prototype, after JSNum's start (Matthew's order).",
    "log": [
     {
      "at": "2026-11-28T10:04-07:00",
@@ -23785,12 +23785,12 @@
     "hazel-jit"
    ],
    "source": "Matthew, 2026-11-28, in chat (quoted in text)",
-   "progress": "10:18: minted. Worktree ~/hazel-jsnum, branch jsnum from origin/dev 2bfdfd6aa6. A survey of where Float is handled on dev is running. Measured motive: Folk.bug's Int operations are about 60% of its compiled time (plain-number Ints: 5.9 -> 2.3 us). | 10:19: Matthew: \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers, not the other Hazel number types.\""
+   "progress": "10:18: minted. Worktree ~/hazel-jsnum, branch jsnum from origin/dev 2bfdfd6aa6. A survey of where Float is handled on dev is running. Measured motive: Folk.bug's Int operations are about 60% of its compiled time (plain-number Ints: 5.9 -> 2.3 us). | 10:19: Matthew: \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers, not the other Hazel number types.\" | 10:24: SURVEY of dev (2bfdfd6aa6) done: numbers are one generic Atom class (Int, Nat, SInt, Float, Bool, String), SInt and Nat added that way; JSNum = a new Atom.cls/kind/t case (exhaustive matches show every site; converters, op names, compare builtins come automatically); literals retype by analysis or `use` mode in Operators.replace_literal (add Int(n) and Float(f) -> JSNum); an operator's class is fixed per token (+ Int, +. Float) and re-kinded only by `use T in`. FOUND: dev's `use Float in e` already makes e's integer literals and plain operators Float ones, which hazel-jit compiles to JS's own operators: most of JSNum's purpose is reachable with Float today. Asked Matthew how JSNum should differ from Float (WAITING ON MATTHEW)."
   }
  ],
  "next_ticket": 911,
- "current_ticket": 909,
- "current_note": "10:18: ^report(71), lists as arrays in hazel-jit (^ticket(909)); then ^ticket(910), JSNum",
+ "current_ticket": 910,
+ "current_note": "10:24: WAITING ON MATTHEW: how JSNum should differ from Float (dev's `use Float in` already gives plain operators and integer literals on doubles) before the PR (^ticket(910))",
  "closed_tickets": [
   {
    "id": 907,
@@ -31443,7 +31443,7 @@
   852,
   889
  ],
- "current_since": "2026-11-28T10:18-07:00",
+ "current_since": "2026-11-28T10:24-07:00",
  "next_meeting": {
   "report": 66,
   "with": "Cyrus",
