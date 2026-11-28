@@ -23713,7 +23713,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
-   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md.",
+   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build.",
    "log": [
     {
      "at": "2026-11-28T09:56-07:00",
@@ -23747,11 +23747,41 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 909,
+   "area": "hazel-jit: lists as JavaScript arrays whenever possible, so a game's state crosses into compiled code and back with no conversion (the hybrid of cells and array segments, hazel-jit-lists)",
+   "text": "<b>Matthew, 2026-11-28</b>: \"ideally, the game state would stay in post JIT form -- native JS arrays form for lists, and objects for records, in particular\"; \"we should consider extending hazel-jit for the list/array case, so that a list avoids conversion in post-JIT applications, like gnome world\"; \"we want arrays for lists, whenever possible\"; \"We introduced a hybrid representation, IIRC, so that lists can be represented by arrays, but still support efficient cons pattern matching\"; \"let's write a report about this issue (representing lists as arrays), including the current status and next steps\".",
+   "added": "2026-11-28",
+   "opened": "2026-11-28T10:18-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel-jit",
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-11-28, in chat (five messages while ^ticket(907)'s report was revised; quoted in text)",
+   "progress": "10:18: minted. Found: the hybrid prototype on hazel-jit-lists (bba0a9c005, f4a3e3b082, 11-23; ^report(54) #lists: 8% AOT / 4% jit slower on 17 games then, before the converters by declared type). Measured in the pane: the crossing of Gnome world's Hazel calls (converters around a stub) against the compiled code alone. Next: ^report(71)."
+  },
+  {
+   "id": 910,
+   "area": "Hazel: a JSNum type, JavaScript's own numbers (IEEE doubles), so code can say it is exactly as precise as JS and hazel-jit compiles it to plain JS numbers; a PR against dev, and hazel-jit extended as if it were merged",
+   "text": "<b>Matthew, 2026-11-28, from his meeting with Cyrus the day before</b>: \"let's look into adding a new number-based type to Hazel's core language ... JSNum. A JSNum's semantics matches the numbers native to JS, which are double precision floats, IIUC. This surface-language type would permit a Hazel programmer to declare some code as being exactly as precise as JS numbers, and would guide the JIT to use those, and avoid the added cost of 'full precision' integers. Moreover, they'd be a kind of floating point number in Hazel, and literals could have decimal points, etc. Let's open a PR against dev with this feature, and extend JIT as if it's merged to dev.\"",
+   "added": "2026-11-28",
+   "opened": "2026-11-28T10:18-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel",
+    "hazel-jit"
+   ],
+   "source": "Matthew, 2026-11-28, in chat (quoted in text)",
+   "progress": "10:18: minted. Worktree ~/hazel-jsnum, branch jsnum from origin/dev 2bfdfd6aa6. A survey of where Float is handled on dev is running. Measured motive: Folk.bug's Int operations are about 60% of its compiled time (plain-number Ints: 5.9 -> 2.3 us). | 10:19: Matthew: \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers, not the other Hazel number types.\""
   }
  ],
- "next_ticket": 909,
- "current_ticket": 908,
- "current_note": "10:08: ^ticket(908): Gnome world's drawing in Hazel, one part at a time; the drawing's vocabulary to choose (Matthew asked about the livelits' Html module)",
+ "next_ticket": 911,
+ "current_ticket": 909,
+ "current_note": "10:18: ^report(71), lists as arrays in hazel-jit (^ticket(909)); then ^ticket(910), JSNum",
  "closed_tickets": [
   {
    "id": 907,
@@ -31404,7 +31434,7 @@
   852,
   889
  ],
- "current_since": "2026-11-28T10:08-07:00",
+ "current_since": "2026-11-28T10:18-07:00",
  "next_meeting": {
   "report": 66,
   "with": "Cyrus",
