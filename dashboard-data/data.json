@@ -24164,7 +24164,7 @@
     "gnome world"
    ],
    "source": "Matthew, 2026-11-28, in chat (five messages while ^ticket(907)'s report was revised; quoted in text)",
-   "progress": "10:18: minted. Found: the hybrid prototype on hazel-jit-lists (bba0a9c005, f4a3e3b082, 11-23; ^report(54) #lists: 8% AOT / 4% jit slower on 17 games then, before the converters by declared type). Measured in the pane: the crossing of Gnome world's Hazel calls (converters around a stub) against the compiled code alone. Next: ^report(71). | 10:22: ^report(71) PUBLISHED, matthewhammer.org/hazel/reports/071/ (site b9b23d23, series 75c7c3c): crossing 5% to 70% of Gnome world's Hazel calls (Water.down 53%, Rivers.hold 70%, Rivers.dry 36%, Path.way 5%); exact Ints in Folk.bug 5.9 -> 2.3 us with plain numbers; fuel checks within noise; the hybrid's status and seven next steps. ^report(70) gained 'Which Hazel ran' (hazel-jit, hazeljs branch 0f24cea171 compiled at load; AOT trial/1126-night abf653a21d). | 10:23: tried merging today's hazel-jit into hazel-jit-lists (worktree ~/hazel-909-lists, branch trial/909-lists at the prototype): 19 conflicts (HazelJit.re 12, HazelJitValue.re 5, the agreement tests 2), and a real one: since 847 records are plain objects in compiled code, so the prototype's segment {a, i} could be taken for a record with fields a and i; segments need $-keys ({$a, $i}) as cells have ({$h, $t}). Merge aborted; plan: redo the hybrid on hazel-jit with $-keys, guided by the prototype, after JSNum's start (Matthew's order).",
+   "progress": "10:18: minted. Found: the hybrid prototype on hazel-jit-lists (bba0a9c005, f4a3e3b082, 11-23; ^report(54) #lists: 8% AOT / 4% jit slower on 17 games then, before the converters by declared type). Measured in the pane: the crossing of Gnome world's Hazel calls (converters around a stub) against the compiled code alone. Next: ^report(71). | 10:22: ^report(71) PUBLISHED, matthewhammer.org/hazel/reports/071/ (site b9b23d23, series 75c7c3c): crossing 5% to 70% of Gnome world's Hazel calls (Water.down 53%, Rivers.hold 70%, Rivers.dry 36%, Path.way 5%); exact Ints in Folk.bug 5.9 -> 2.3 us with plain numbers; fuel checks within noise; the hybrid's status and seven next steps. ^report(70) gained 'Which Hazel ran' (hazel-jit, hazeljs branch 0f24cea171 compiled at load; AOT trial/1126-night abf653a21d). | 10:23: tried merging today's hazel-jit into hazel-jit-lists (worktree ~/hazel-909-lists, branch trial/909-lists at the prototype): 19 conflicts (HazelJit.re 12, HazelJitValue.re 5, the agreement tests 2), and a real one: since 847 records are plain objects in compiled code, so the prototype's segment {a, i} could be taken for a record with fields a and i; segments need $-keys ({$a, $i}) as cells have ({$h, $t}). Merge aborted; plan: redo the hybrid on hazel-jit with $-keys, guided by the prototype, after JSNum's start (Matthew's order). | 11:07: BUILT AND MEASURED. hazel-jit branch trial/909-segments (36ba048732: segments {$h,$n,$a,$i} with tails kept, cells {$h,$n}; patterns read $h/$n in place; length, nth, map, filter, fold_left, reverse as JS loops; value boundary, view diff, agreement tests) and package twin trial/909-segments-pkg (fa3c219b49: $Lin a segment over the page's own array when elements cross as themselves; $Lout a segment from 0 as its own array). Gnome world 0.0.157 Folk.hz in Floats (insect 4.7 -> 0.37 us), 0.0.158 Path.hz and Rivers.hz in Floats (Path 58 -> 49 ms / 20 searches), 0.0.159 ?libat skips rules-aot.json (it had made one measurement run the AOT cells program). Pane A/B (fresh page, own library): water step 2.38 -> 1.64 ms, way 4.3 -> 2.9 ms, plan order 93 -> 70 ms, squirrels 0.031 -> 0.048 (worse), all twins same. Why the gap: water = 4,602 calls a step, ~55-75 ns each (page packing 10-13, converters 20-30, compiled 20-30) vs JS ~10 ns a row in place; way = window tree per search (nth over segments: 1.81 -> 0.98 ms, JS 0.24) + persistent AVL/heap. ^report(71) revised several times (b9b23d23 ... dadd885c), ^report(70) revised (8a889168), README rewritten (683969c). RUNNING: CI full tests on both trial branches (each push cancelled the last; do not push until they finish); games bench bench/909-segments (hazeljs-examples run 46173808744, cells vs segments, 14 games interleaved). NEXT: bench verdict; Path.hz by nth once segments are in the page's build (_path_nth.hz written, checked); merging into hazel-jit #2859 / hazeljs #2857 needs Matthew.",
    "log": [
     {
      "at": "2026-11-28T10:04-07:00",
@@ -24213,7 +24213,7 @@
  ],
  "next_ticket": 911,
  "current_ticket": 908,
- "current_note": "10:25: Float under `use Float in` (Matthew's choice): checking the hazeljs build compiles it to plain JS, then Folk.hz in Float (the Int part of the gap), then ^ticket(908)'s drawing",
+ "current_note": "11:07: ^ticket(909) lists as segments: built on trial branches, measured on Gnome world, ^report(71) revised; CI and the 14-game bench running",
  "closed_tickets": [
   {
    "id": 910,
@@ -31876,7 +31876,7 @@
   852,
   889
  ],
- "current_since": "2026-11-28T10:25-07:00",
+ "current_since": "2026-11-28T11:07-07:00",
  "next_meeting": {
   "report": 66,
   "with": "Cyrus",
