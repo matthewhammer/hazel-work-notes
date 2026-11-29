@@ -420,10 +420,10 @@
     "hazel-jit",
     "reports"
    ],
-   "source": "Matthew, 2026-11-29 14:35, in chat, on report 72's Gnome world table with 'the water, a step' and its 30.8x highlighted: \"please create a report about this part of the gnome world code\" (sections: overview of this component; original version, in JS; version in Hazel; performance measurements (JIT vs JS); main technical differences that influence the performance gap), then \"please include figures and illustrations to help understand the algorithms\"",
+   "source": "Matthew, 2026-11-29 14:35, in chat, on report 72's Gnome world table with 'the water, a step' and its 30.8x highlighted: \"please create a report about this part of the gnome world code\" (sections: overview of this component; original version, in JS; version in Hazel; performance measurements (JIT vs JS); main technical differences that influence the performance gap), then \"please include figures and illustrations to help understand the algorithms\"; then, 15:00, \"Let's think about a way we could more directly express the plain JS version of the Hazel code within Hazel. A type for mutable cell? Direct updates to certain mutable cells, in a monad. ... Please write a section to report 73 with a summary, a detailed proposal, including risks and expected complexity.\" and \"also, please summarize the page itself -- what is left that it does? what would it take to move more of that into Hazel?\"",
    "url": "",
    "text": "<b>Report 73 on the water, a step: what it does, the JavaScript and Water.hz, the jit against JS, and why it is 25 to 31 times slower.</b> Measured on a GitHub runner (trial/914-water-profile in hazeljs-examples: node/water-profile.mjs): the passes four ways, each to the bit, what the per-block calls hand over, the calls alone, and a CPU profile of the Hazel path; figures for the algorithm.",
-   "progress": "14:44: the water's code read (world/app.js waterPasses, waterPassesHazel; world/rules/Water.hz down, give, across; the compiled form in rules-aot.json and its converters); the four ways checked to the bit in the pane on a fresh world (pane, rough: JS 1.1 ms, plain JS behind the calls 19.7, Water.hz by hand 24.3, compiled 37.5); the runner job pushed. | 14:58: MEASURED on a runner (water-profile run 46313894938, trial/914-water-profile c275a0a; Xeon 6975P-C, Chrome 158): after the save check's tour, a step: JS 0.235 ms, plain JS behind the per-block calls 1.46, Water.hz by hand in JS 3.67, Water.hz compiled 4.63 (19.7x), every round to the bit; the gap 28% the calls and objects, 50% Hazel's shape (records per tile, row as a list), 22% what compiling adds. Census a step: 4,143 calls, 16,566 tiles to down (45% dry), 20,698 cells to across. Profile a step: page 1.71 ms, compiled 1.59, converters 0.94 ($mo 0.40), runtime 0.59 (tls 0.36), collector 0.89. PUBLISHED ^report(73) 'The Water, a Step' (site ee1cd01b, reports 0f6d92d): 8 figures (5 illustrations of the algorithm: the ground and blocks, down, across, the two paths, across's lists; 3 measured).",
+   "progress": "14:44: the water's code read (world/app.js waterPasses, waterPassesHazel; world/rules/Water.hz down, give, across; the compiled form in rules-aot.json and its converters); the four ways checked to the bit in the pane on a fresh world (pane, rough: JS 1.1 ms, plain JS behind the calls 19.7, Water.hz by hand 24.3, compiled 37.5); the runner job pushed. | 14:58: MEASURED on a runner (water-profile run 46313894938, trial/914-water-profile c275a0a; Xeon 6975P-C, Chrome 158): after the save check's tour, a step: JS 0.235 ms, plain JS behind the per-block calls 1.46, Water.hz by hand in JS 3.67, Water.hz compiled 4.63 (19.7x), every round to the bit; the gap 28% the calls and objects, 50% Hazel's shape (records per tile, row as a list), 22% what compiling adds. Census a step: 4,143 calls, 16,566 tiles to down (45% dry), 20,698 cells to across. Profile a step: page 1.71 ms, compiled 1.59, converters 0.94 ($mo 0.40), runtime 0.59 (tls 0.36), collector 0.89. PUBLISHED ^report(73) 'The Water, a Step' (site ee1cd01b, reports 0f6d92d): 8 figures (5 illustrations of the algorithm: the ground and blocks, down, across, the two paths, across's lists; 3 measured). | 15:11: ^report(73) sections 6 and 7 PUBLISHED (site 41c54163, reports fe8b413): 6, a proposal: arrays that cross as themselves (Floats32, Bytes, Array(T); read-only for tables), Cell(T) as a place (array + index, two JS values, second-class, boxed only through ?), Act(T) actions (get, set, pure, then, each; run at the boundary or by run with a forall scope), store-passing meaning in the interpreter, action mode in the jit; risks (two implementations, gradual types, live programming and resume after holes, typed-array rules, language change is Cyrus's call); five steps sized against #2828 and lists-as-segments, steps 1-3 on a trial with builtins only. 7, the page: 729 kB JS (drawing 380, stepping 147, devices/saves 97, building 56, speed-run bot 41) against 168 kB Hazel; what moving each part needs (arrays, then actions, then one World.tick; drawing and devices stay).",
    "log": [
     {
      "at": "2026-11-29T14:36-07:00",
@@ -24631,7 +24631,7 @@
  ],
  "next_ticket": 914,
  "current_ticket": 853,
- "current_note": "14:58: ^ticket(914): ^report(73) published, the water a step: 19.7x, split 28/50/22 by a ladder of four versions",
+ "current_note": "15:11: ^ticket(914): ^report(73) sections 6 (cells and actions proposal) and 7 (what the page still does) published; next would be the proposal's steps 1-3 on a trial, on Matthew's word",
  "closed_tickets": [
   {
    "id": 912,
@@ -32318,9 +32318,9 @@
   },
   "since": "2026-08-27",
   "replies": 7370,
-  "words": 1627564,
+  "words": 1627688,
   "read_hours_est": 114.0,
-  "listen_hours_est": 169.5,
+  "listen_hours_est": 169.6,
   "read_s_avg": 56,
   "listen_s_avg": 83,
   "days": {
@@ -32716,8 +32716,8 @@
    },
    "2026-11-29": {
     "replies": 26,
-    "words": 8658,
-    "chars": 50468
+    "words": 8782,
+    "chars": 51140
    }
   }
  },
