@@ -422,7 +422,7 @@
    "source": "Matthew, 2026-11-29 ~08:00, in chat: \"okay, let's re-author the other hazeljs examples to use Float over Int, so we get more efficient numbers, and a more fair comparison to plain JS. Then, let's write a report about the current state of the JIT.\"",
    "url": "",
    "text": "<b>Write the 14 games' and the readings' numbers as Floats under use Float in, every answer the same as the Int rules' and plain JS's.</b> Branch floats in hazeljs-examples; checked by bench/floats (each game's run in Ints and in Floats on one runner, four ways: interpreted, jit, compiled.js, plain JS; compare-compiled and each example's node check).",
-   "progress": "08:06: verified use Float in (literals re-kinded by analysis, patterns too; nth's index stays Int; string_of_float not compiled by the jit and prints 3 as \"3.\"); exact Float forms for Int division and remainder; six helpers converting (Dig; Go, Checkers; the Mahjongs; Minesweeper, Solitaire, readings; Pinball, Bricks, Downhill; Snake, Trails, StarWave, Bugs); bench/floats prepared (dc2e075, Int snapshot of 6ab4117).",
+   "progress": "08:06: verified use Float in (literals re-kinded by analysis, patterns too; nth's index stays Int; string_of_float not compiled by the jit and prints 3 as \"3.\"); exact Float forms for Int division and remainder; six helpers converting (Dig; Go, Checkers; the Mahjongs; Minesweeper, Solitaire, readings; Pinball, Bricks, Downhill; Snake, Trails, StarWave, Bugs); bench/floats prepared (dc2e075, Int snapshot of 6ab4117). | 08:30: CONVERTED all 18 examples (floats ea29140): every one type-checks and compiles whole under the jit; Snake's Float rules give the Int compiled.js's states at all 1,800 robot steps. FOUND (a helper): the interpreter's float_mod is the fraction of a/b times b, inexact unless b is a power of two, where the jit's is JS's exact %; so no float_mod (but Checkers' /2), floor forms instead; astrology's older float_mod(x, 360.) differs between the two. FOUND: the library's interpreted calls read a parameter typed by an alias (let robot : Game -> Float) untyped, whole numbers as Ints, and stop on Int 1 == 1. (Snake's robot, Gnome world's records); FIX trial/912-interp-aliases 4cf718671c (CI static green, Deploy done). bench/floats (71c2fd1) running: each game Int (ints/) and Float, interpreted, jit, compiled.js, plain JS, on one runner; compare-compiled and node checks.",
    "log": [
     {
      "at": "2026-11-29T07:58-07:00",
@@ -512,6 +512,32 @@
      "listen_s": 12,
      "model": "claude-opus-5-5",
      "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-29T08:13-07:00",
+     "from": "matthew",
+     "chars": 6858,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-29T08:15-07:00",
+     "from": "claude",
+     "chars": 385,
+     "asks": false,
+     "words": 65,
+     "read_s": 16,
+     "listen_s": 24,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-29T08:17-07:00",
+     "from": "matthew",
+     "chars": 6692,
+     "asks": false,
      "note": "from the transcripts"
     }
    ]
@@ -24608,7 +24634,7 @@
  ],
  "next_ticket": 914,
  "current_ticket": 912,
- "current_note": "08:06: ^ticket(912) the examples in Floats (six helpers converting); then ^ticket(913), the report on the jit's state",
+ "current_note": "08:30: ^ticket(912) all 18 examples in Floats, type-checked; bench/floats running; interpreter alias fix on trial/912-interp-aliases; report 072 drafting",
  "closed_tickets": [
   {
    "id": 910,
@@ -32284,8 +32310,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7349,
-  "words": 1620109,
+  "replies": 7350,
+  "words": 1620249,
   "read_hours_est": 113.5,
   "listen_hours_est": 168.8,
   "read_s_avg": 56,
@@ -32682,9 +32708,9 @@
     "chars": 42803
    },
    "2026-11-29": {
-    "replies": 5,
-    "words": 1203,
-    "chars": 6955
+    "replies": 6,
+    "words": 1343,
+    "chars": 7895
    }
   }
  },
