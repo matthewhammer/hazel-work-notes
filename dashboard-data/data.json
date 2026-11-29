@@ -409,6 +409,22 @@
  ],
  "tickets": [
   {
+   "id": 911,
+   "area": "hazel-jit: the compiled code's own costs that Gnome world's planning shows (the fuel check at every call, builtins looked up at each call, == through $R.eq), on an experiment branch off hazel-jit",
+   "added": "2026-11-28",
+   "opened": "2026-11-28T19:38-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel-jit",
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-11-28 ~19:30, in chat, answering \"Next: the jit's own costs that Plan exposes, or the drawing port (ticket 908)?\": \"The jit's own costs\"",
+   "url": "",
+   "text": "<b>Find and cut the compiled code's own costs in Gnome world's Hazel, starting with Plan.order (12 things: 30 ms compiled alone, 43 in the page, against 2-5 ms of JavaScript).</b> Plan from ^report(71)'s open item: == to === for Floats, a fuel check per tail loop, unguarded record reads. Experiments branch off hazel-jit (trial/911-jit-costs) with a package twin off hazeljs (trial/911-jit-costs-pkg) to time; not PRs.",
+   "progress": "19:38: MEASURED in the pane (hidden), Plan.order's compiled code rewritten by hand, medians of 12 interleaved rounds, same answer from each: as compiled 32.8 ms; no fuel check 26.8 (18% less; a second run 39.5 -> 27.1); Math.floor read once 31.1; no labeled-tuple checks in matches 31.9; unguarded record reads 32.5 (none); all four 24.9. A small-integer fuel changed nothing (39.1 vs 39.5): the cost is the check itself. The rest is the program's shape: each of its 590,000 inner steps makes a dozen closure calls (bit, ix, cost, px, py, nth), where JavaScript's loop indexes a Float64Array. BUILT trial/911-jit-costs 10179eac8b (from hazel-jit 36ba048732): the step only in recursive functions and those calling something not known where compiled, the list loops counting their elements (Runtime.ticks); JS builtins read once into constants; == with an operator's answer is ===. Four new tests. Package twin trial/911-jit-costs-pkg f47092aa22 (hazeljs fa3c219b49 + the trial). CI and Deploy running."
+  },
+  {
    "id": 16,
    "area": "CI",
    "text": "Ask the maintainers to require the test jobs for merging into <code>dev</code>: today no check is required, so a red budget is a signal, not a gate.",
@@ -24413,9 +24429,9 @@
    ]
   }
  ],
- "next_ticket": 911,
- "current_ticket": 908,
- "current_note": "14:55: ^ticket(909) Gnome world 0.0.161 green; World.hz in Floats not worth it (5 us a step); next: the jit's own costs Plan shows",
+ "next_ticket": 912,
+ "current_ticket": 911,
+ "current_note": "19:38: ^ticket(911) the jit's own costs: fuel check 18-30% of Plan.order; trial/911-jit-costs built, CI and Deploy running; next: time it on Gnome world",
  "closed_tickets": [
   {
    "id": 910,
@@ -32078,7 +32094,7 @@
   852,
   889
  ],
- "current_since": "2026-11-28T12:23-07:00",
+ "current_since": "2026-11-28T19:38-07:00",
  "next_meeting": {
   "report": 66,
   "with": "Cyrus",
