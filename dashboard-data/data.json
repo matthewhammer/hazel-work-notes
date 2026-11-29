@@ -409,295 +409,6 @@
  ],
  "tickets": [
   {
-   "id": 912,
-   "area": "hazeljs-examples: the other examples' numbers as Floats (use Float in), every answer the same, for more efficient numbers and a fairer comparison with plain JS",
-   "added": "2026-11-29",
-   "opened": "2026-11-29T08:06-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazeljs-examples",
-    "hazel-jit"
-   ],
-   "source": "Matthew, 2026-11-29 ~08:00, in chat: \"okay, let's re-author the other hazeljs examples to use Float over Int, so we get more efficient numbers, and a more fair comparison to plain JS. Then, let's write a report about the current state of the JIT.\"",
-   "url": "",
-   "text": "<b>Write the 14 games' and the readings' numbers as Floats under use Float in, every answer the same as the Int rules' and plain JS's.</b> Branch floats in hazeljs-examples; checked by bench/floats (each game's run in Ints and in Floats on one runner, four ways: interpreted, jit, compiled.js, plain JS; compare-compiled and each example's node check).",
-   "progress": "08:06: verified use Float in (literals re-kinded by analysis, patterns too; nth's index stays Int; string_of_float not compiled by the jit and prints 3 as \"3.\"); exact Float forms for Int division and remainder; six helpers converting (Dig; Go, Checkers; the Mahjongs; Minesweeper, Solitaire, readings; Pinball, Bricks, Downhill; Snake, Trails, StarWave, Bugs); bench/floats prepared (dc2e075, Int snapshot of 6ab4117). | 08:30: CONVERTED all 18 examples (floats ea29140): every one type-checks and compiles whole under the jit; Snake's Float rules give the Int compiled.js's states at all 1,800 robot steps. FOUND (a helper): the interpreter's float_mod is the fraction of a/b times b, inexact unless b is a power of two, where the jit's is JS's exact %; so no float_mod (but Checkers' /2), floor forms instead; astrology's older float_mod(x, 360.) differs between the two. FOUND: the library's interpreted calls read a parameter typed by an alias (let robot : Game -> Float) untyped, whole numbers as Ints, and stop on Int 1 == 1. (Snake's robot, Gnome world's records); FIX trial/912-interp-aliases 4cf718671c (CI static green, Deploy done). bench/floats (71c2fd1) running: each game Int (ints/) and Float, interpreted, jit, compiled.js, plain JS, on one runner; compare-compiled and node checks. | 08:56: BENCH GREEN. bench/floats run 46279716223 (library trial/912-interp-aliases 75f06dc1a8, the alias fix redone: elaboration drops TyAlias, so aliases are read from the program as written): all 14 games' answers in Floats the same, jit and interpreted. Floats/Ints compiled 0.97 (bench/floats-jit run 46280141721, no interpreter in the process, 5 rounds; Star wave 0.85 .. Bugs 1.31, Bugs only as called), interpreted 1.02. jit/plain JS 4.0 (Pinball 1.1 .. Star wave 15); interpreter/jit 3,670. The first bench run (46278627992, before the fix) not used: its Float processes ran the broken interpreter first and everything after was slowed, plain JS too. compare-compiled and node checks still running. | 11:24: checks: compare-compiled 0 differ in all 16 (run 46279716223); node checks in short games (run 46294196842) all pass but Dig's, which fails alike in Ints (interpreted step returns an unevaluated term). RELEASE HELD: every page but Snake and Gnome world interprets edited rules and ?interpreted with hazeljs 0.0.4 (npm), which reads whole numbers from JS as Int: in Floats the Petri net refuses every event (default mode) and the Tarot's Choice spread sticks; I Ching and astrology fine. WAITING ON MATTHEW: which library the pages interpret with before 0.0.163. | 12:36: Matthew: \"Yes, merge it\": hazeljs fast-forwarded to the alias fix (fa3c219b49 -> 75f06dc1a8, src/web/HazelLibCore.re only); Hazel's Deploy green (build.hazel.org/hazeljs); the package's Build hazel-lib.js running (hazelgrove/hazeljs run 46301440999, with the editor) for 0.0.15; then CHANGELOG, version, README, the Install and Verify checks, and Matthew's npm publish; then the pages pinned to 0.0.15 and the Floats released. | 12:57: hazeljs 0.0.15 ready for npm: built from 75f06dc1a8 (hazelgrove/hazeljs run 46301440999, byte for byte Hazel's deploy; Hazel CI green, run 46301236058); editor-in-package 45dede0 (CHANGELOG, jitProgramSaved typed, list shapes $n); Node checks: Float by let type, alias record, pair, all equal to jit (0.0.14 stuck on all three); Install and Verify checks running. Pages: floats d874df0 (local) points 19 pages and sw.js at hazeljs@0.0.15, release 0.0.163; pushed after Matthew's npm publish and a pane check.",
-   "log": [
-    {
-     "at": "2026-11-29T07:58-07:00",
-     "from": "matthew",
-     "chars": 639,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T07:58-07:00",
-     "from": "claude",
-     "chars": 5432,
-     "asks": true,
-     "words": 957,
-     "read_s": 241,
-     "listen_s": 359,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:08-07:00",
-     "from": "claude",
-     "chars": 777,
-     "asks": false,
-     "words": 121,
-     "read_s": 31,
-     "listen_s": 45,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:09-07:00",
-     "from": "matthew",
-     "chars": 1044,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:09-07:00",
-     "from": "matthew",
-     "chars": 6137,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:10-07:00",
-     "from": "matthew",
-     "chars": 6664,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:11-07:00",
-     "from": "matthew",
-     "chars": 6453,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:11-07:00",
-     "from": "claude",
-     "chars": 174,
-     "asks": false,
-     "words": 29,
-     "read_s": 7,
-     "listen_s": 11,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:12-07:00",
-     "from": "matthew",
-     "chars": 6242,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:12-07:00",
-     "from": "claude",
-     "chars": 187,
-     "asks": false,
-     "words": 31,
-     "read_s": 8,
-     "listen_s": 12,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:13-07:00",
-     "from": "matthew",
-     "chars": 6858,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:15-07:00",
-     "from": "claude",
-     "chars": 385,
-     "asks": false,
-     "words": 65,
-     "read_s": 16,
-     "listen_s": 24,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:17-07:00",
-     "from": "matthew",
-     "chars": 6692,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:37-07:00",
-     "from": "claude",
-     "chars": 5241,
-     "asks": false,
-     "words": 866,
-     "read_s": 218,
-     "listen_s": 325,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T08:56-07:00",
-     "from": "claude",
-     "chars": 5932,
-     "asks": false,
-     "words": 980,
-     "read_s": 247,
-     "listen_s": 368,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T09:49-07:00",
-     "from": "matthew",
-     "chars": 43,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T09:50-07:00",
-     "from": "claude",
-     "chars": 1946,
-     "asks": false,
-     "words": 337,
-     "read_s": 85,
-     "listen_s": 126,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T11:25-07:00",
-     "from": "claude",
-     "chars": 4173,
-     "asks": true,
-     "words": 722,
-     "read_s": 182,
-     "listen_s": 271,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T11:25-07:00",
-     "from": "claude",
-     "chars": 275,
-     "asks": false,
-     "words": 49,
-     "read_s": 12,
-     "listen_s": 18,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:29-07:00",
-     "from": "matthew",
-     "chars": 13,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:29-07:00",
-     "from": "matthew",
-     "chars": 85,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:30-07:00",
-     "from": "claude",
-     "chars": 356,
-     "asks": false,
-     "words": 63,
-     "read_s": 16,
-     "listen_s": 24,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:31-07:00",
-     "from": "matthew",
-     "chars": 82,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:31-07:00",
-     "from": "matthew",
-     "chars": 48,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:31-07:00",
-     "from": "claude",
-     "chars": 164,
-     "asks": false,
-     "words": 25,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:38-07:00",
-     "from": "claude",
-     "chars": 5099,
-     "asks": false,
-     "words": 889,
-     "read_s": 224,
-     "listen_s": 333,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T12:58-07:00",
-     "from": "claude",
-     "chars": 4626,
-     "asks": false,
-     "words": 779,
-     "read_s": 196,
-     "listen_s": 292,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-11-29T13:01-07:00",
-     "from": "claude",
-     "chars": 987,
-     "asks": true,
-     "words": 172,
-     "read_s": 43,
-     "listen_s": 64,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 913,
    "area": "Hazel reports: the current state of hazel-jit (Gnome world and the other examples against plain JS and the interpreter; value and computation forms after the jit; Int against Float; next steps for values in mixed mode and for computation forms, mutual tail recursion as loops)",
    "added": "2026-11-29",
@@ -23038,6 +22749,44 @@
      "model": "claude-opus-5-5",
      "effort": "xhigh",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-29T14:15-07:00",
+     "from": "matthew",
+     "chars": 17,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-29T14:16-07:00",
+     "from": "matthew",
+     "chars": 9,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-29T14:16-07:00",
+     "from": "claude",
+     "chars": 968,
+     "asks": true,
+     "words": 152,
+     "read_s": 38,
+     "listen_s": 57,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-29T14:17-07:00",
+     "from": "claude",
+     "chars": 1087,
+     "asks": false,
+     "words": 187,
+     "read_s": 47,
+     "listen_s": 70,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -24788,9 +24537,19 @@
   }
  ],
  "next_ticket": 914,
- "current_ticket": 912,
- "current_note": "12:57: ^ticket(912): hazeljs 0.0.15 built and checked; its Install/Verify checks running; then Matthew's npm publish; pages 0.0.163 ready on floats",
+ "current_ticket": 853,
+ "current_note": "14:29: ^ticket(912) closed (done); ^ticket(853) is next in the queue",
  "closed_tickets": [
+  {
+   "id": 912,
+   "area": "hazeljs-examples: the other examples' numbers as Floats (use Float in), every answer the same, for more efficient numbers and a fairer comparison with plain JS",
+   "added": "2026-11-29",
+   "text": "Write the 14 games' and the readings' numbers as Floats under use Float in, every answer the same as the Int rules' and plain JS's.",
+   "source": "Matthew, 2026-11-29 ~08:00, in chat: \"okay, let's re-author the other hazeljs examples to use Float over Int, so we get…",
+   "status": "done",
+   "closed": "2026-11-29",
+   "outcome": "The 14 games' and the four readings' numbers are Floats under use Float in, every answer the same as the Int rules' (bench/floats, compare-compiled: 0 differ in 16). Live in…"
+  },
   {
    "id": 910,
    "area": "Hazel: a JSNum type, JavaScript's own numbers (IEEE doubles), so code can say it is exactly as precise as JS and hazel-jit compiles it to plain JS numbers; a PR against dev, and hazel-jit extended as if it were merged",
@@ -32452,7 +32211,7 @@
   852,
   889
  ],
- "current_since": "2026-11-29T08:06-07:00",
+ "current_since": "2026-11-29T14:29-07:00",
  "next_meeting": {
   "report": 66,
   "with": "Cyrus",
@@ -32465,10 +32224,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7363,
-  "words": 1625621,
-  "read_hours_est": 113.8,
-  "listen_hours_est": 169.3,
+  "replies": 7364,
+  "words": 1626281,
+  "read_hours_est": 113.9,
+  "listen_hours_est": 169.4,
   "read_s_avg": 56,
   "listen_s_avg": 83,
   "days": {
@@ -32863,9 +32622,9 @@
     "chars": 42803
    },
    "2026-11-29": {
-    "replies": 19,
-    "words": 6715,
-    "chars": 39473
+    "replies": 20,
+    "words": 7375,
+    "chars": 43271
    }
   }
  },
