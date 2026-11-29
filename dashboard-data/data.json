@@ -409,6 +409,38 @@
  ],
  "tickets": [
   {
+   "id": 912,
+   "area": "hazeljs-examples: the other examples' numbers as Floats (use Float in), every answer the same, for more efficient numbers and a fairer comparison with plain JS",
+   "added": "2026-11-29",
+   "opened": "2026-11-29T08:06-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazeljs-examples",
+    "hazel-jit"
+   ],
+   "source": "Matthew, 2026-11-29 ~08:00, in chat: \"okay, let's re-author the other hazeljs examples to use Float over Int, so we get more efficient numbers, and a more fair comparison to plain JS. Then, let's write a report about the current state of the JIT.\"",
+   "url": "",
+   "text": "<b>Write the 14 games' and the readings' numbers as Floats under use Float in, every answer the same as the Int rules' and plain JS's.</b> Branch floats in hazeljs-examples; checked by bench/floats (each game's run in Ints and in Floats on one runner, four ways: interpreted, jit, compiled.js, plain JS; compare-compiled and each example's node check).",
+   "progress": "08:06: verified use Float in (literals re-kinded by analysis, patterns too; nth's index stays Int; string_of_float not compiled by the jit and prints 3 as \"3.\"); exact Float forms for Int division and remainder; six helpers converting (Dig; Go, Checkers; the Mahjongs; Minesweeper, Solitaire, readings; Pinball, Bricks, Downhill; Snake, Trails, StarWave, Bugs); bench/floats prepared (dc2e075, Int snapshot of 6ab4117)."
+  },
+  {
+   "id": 913,
+   "area": "Hazel reports: the current state of hazel-jit (Gnome world and the other examples against plain JS and the interpreter; value and computation forms after the jit; Int against Float; next steps for values in mixed mode and for computation forms, mutual tail recursion as loops)",
+   "added": "2026-11-29",
+   "opened": "2026-11-29T08:06-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel-jit",
+    "report"
+   ],
+   "source": "Matthew, 2026-11-29 ~08:00, in chat: \"okay, let's re-author the other hazeljs examples to use Float over Int, so we get more efficient numbers, and a more fair comparison to plain JS. Then, let's write a report about the current state of the JIT.\" Sections, his: Gnome against plain JS and the interpreter; the other examples likewise; post-JIT representation of values; of computation forms (recursive functions, calls, pattern matching ...); Int against Float post JIT; and (a second message) next steps for value forms to avoid conversion in mixed mode (\"does interpreter use our value forms? that seems ideal, is it possible?\") and for computation forms (\"How can we support mutual recursion as loops? (mutual tail recursion as loops)\").",
+   "url": "",
+   "text": "<b>A report on hazel-jit's current state, with Matthew's seven sections.</b>",
+   "progress": "08:06: minted; waits on ^ticket(912)'s measurements."
+  },
+  {
    "id": 911,
    "area": "hazel-jit: the compiled code's own costs that Gnome world's planning shows (the fuel check at every call, builtins looked up at each call, == through $R.eq), on an experiment branch off hazel-jit",
    "added": "2026-11-28",
@@ -24452,9 +24484,9 @@
    ]
   }
  ],
- "next_ticket": 912,
- "current_ticket": 911,
- "current_note": "07:57: ^ticket(911) trial green, 0.906 on the 14 games; Gnome world 0.0.162 planning 43 -> 15 ms; waiting on Matthew: merge the trial into hazel-jit and hazeljs?",
+ "next_ticket": 914,
+ "current_ticket": 912,
+ "current_note": "08:06: ^ticket(912) the examples in Floats (six helpers converting); then ^ticket(913), the report on the jit's state",
  "closed_tickets": [
   {
    "id": 910,
@@ -32117,7 +32149,7 @@
   852,
   889
  ],
- "current_since": "2026-11-28T19:38-07:00",
+ "current_since": "2026-11-29T08:06-07:00",
  "next_meeting": {
   "report": 66,
   "with": "Cyrus",
@@ -32130,8 +32162,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7345,
-  "words": 1619863,
+  "replies": 7346,
+  "words": 1619888,
   "read_hours_est": 113.4,
   "listen_hours_est": 168.7,
   "read_s_avg": 56,
@@ -32528,9 +32560,9 @@
     "chars": 42803
    },
    "2026-11-29": {
-    "replies": 1,
-    "words": 957,
-    "chars": 5432
+    "replies": 2,
+    "words": 982,
+    "chars": 5611
    }
   }
  },
