@@ -424,7 +424,7 @@
    "source": "Matthew, 2026-11-29 ~15:15, in chat: \"yes, let's prototype everything from https://matthewhammer.org/hazel/reports/073/#cells on a trial branch and create report 74 with our findings, as we get them. Another WIP report.\"",
    "url": "",
    "text": "<b>Prototype all five steps of ^report(73)'s proposal on trial/915-cells (off hazeljs 75f06dc1a8):</b> arrays that cross as themselves; Cell(T) and Act(T) with get/set/pure/then/each, the interpreter's store and the jit's action mode; the water written as an action and timed as rung 5; syntax; mutable fields, run with a scope, resuming after holes. Findings as they come in ^report(74), published WIP.",
-   "progress": "15:17: worktree ~/hazel-cells on trial/915-cells from hazeljs 75f06dc1a8; surveying the type, builtin, interpreter and jit code.",
+   "progress": "15:17: worktree ~/hazel-cells on trial/915-cells from hazeljs 75f06dc1a8; surveying the type, builtin, interpreter and jit code. | 15:44: STEPS 1-2 BUILT as builtins, CI fast/static green first try (hazel trial/915-cells 0179ea01f0, then ed9eb5ba5a: peek/size inline): Floats32/Bytes/Ints32/Cell/Act abstract builtin types; floats32/bytes/ints32, size, peek, cell, get, set, pure, bind (then is a keyword), each, run_act; interpreter steps actions over handle-kept arrays (BuiltinsAct.re); jit action mode (get/set of cell(a,i) -> a[i], bind -> const, each -> for loop, if -> if); converters pass typed arrays, run an Act result. Node: a page Float32Array written in place by a compiled action. STEP 3: node/WaterAct.hz (both passes as one action) agrees with the page's waterPasses to the bit (made-up world, 20 steps, 5,699 tiles changed); Node, made-up world: 3.3-4.2x the page's loop (5.2x before peek inline); by hand: plain ints 3.1x, no step 2.75x, no index checks 2.5x. Runner job cells-profile (examples trial/915-cells 282097e) running for the real state.",
    "log": []
   },
   {
@@ -24726,7 +24726,7 @@
  ],
  "next_ticket": 914,
  "current_ticket": 853,
- "current_note": "15:17: ^ticket(915): prototyping cells and actions on trial/915-cells; ^report(74) to follow",
+ "current_note": "15:44: ^ticket(915): cells and actions built (steps 1-2); the water as an action agrees to the bit, ~3.5x JS in Node; runner measuring; ^report(74) next",
  "closed_tickets": [
   {
    "id": 912,
@@ -32413,7 +32413,7 @@
   },
   "since": "2026-08-27",
   "replies": 7372,
-  "words": 1629176,
+  "words": 1629283,
   "read_hours_est": 114.1,
   "listen_hours_est": 169.7,
   "read_s_avg": 56,
@@ -32811,8 +32811,8 @@
    },
    "2026-11-29": {
     "replies": 28,
-    "words": 10270,
-    "chars": 59795
+    "words": 10377,
+    "chars": 60387
    }
   }
  },
