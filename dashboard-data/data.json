@@ -414,9 +414,7 @@
    "added": "2026-11-29",
    "opened": "2026-11-29T08:06-07:00",
    "status": "open",
-   "tags": [
-    "blocked on Matthew"
-   ],
+   "tags": [],
    "chips": [
     "hazeljs-examples",
     "hazel-jit"
@@ -424,7 +422,7 @@
    "source": "Matthew, 2026-11-29 ~08:00, in chat: \"okay, let's re-author the other hazeljs examples to use Float over Int, so we get more efficient numbers, and a more fair comparison to plain JS. Then, let's write a report about the current state of the JIT.\"",
    "url": "",
    "text": "<b>Write the 14 games' and the readings' numbers as Floats under use Float in, every answer the same as the Int rules' and plain JS's.</b> Branch floats in hazeljs-examples; checked by bench/floats (each game's run in Ints and in Floats on one runner, four ways: interpreted, jit, compiled.js, plain JS; compare-compiled and each example's node check).",
-   "progress": "08:06: verified use Float in (literals re-kinded by analysis, patterns too; nth's index stays Int; string_of_float not compiled by the jit and prints 3 as \"3.\"); exact Float forms for Int division and remainder; six helpers converting (Dig; Go, Checkers; the Mahjongs; Minesweeper, Solitaire, readings; Pinball, Bricks, Downhill; Snake, Trails, StarWave, Bugs); bench/floats prepared (dc2e075, Int snapshot of 6ab4117). | 08:30: CONVERTED all 18 examples (floats ea29140): every one type-checks and compiles whole under the jit; Snake's Float rules give the Int compiled.js's states at all 1,800 robot steps. FOUND (a helper): the interpreter's float_mod is the fraction of a/b times b, inexact unless b is a power of two, where the jit's is JS's exact %; so no float_mod (but Checkers' /2), floor forms instead; astrology's older float_mod(x, 360.) differs between the two. FOUND: the library's interpreted calls read a parameter typed by an alias (let robot : Game -> Float) untyped, whole numbers as Ints, and stop on Int 1 == 1. (Snake's robot, Gnome world's records); FIX trial/912-interp-aliases 4cf718671c (CI static green, Deploy done). bench/floats (71c2fd1) running: each game Int (ints/) and Float, interpreted, jit, compiled.js, plain JS, on one runner; compare-compiled and node checks. | 08:56: BENCH GREEN. bench/floats run 46279716223 (library trial/912-interp-aliases 75f06dc1a8, the alias fix redone: elaboration drops TyAlias, so aliases are read from the program as written): all 14 games' answers in Floats the same, jit and interpreted. Floats/Ints compiled 0.97 (bench/floats-jit run 46280141721, no interpreter in the process, 5 rounds; Star wave 0.85 .. Bugs 1.31, Bugs only as called), interpreted 1.02. jit/plain JS 4.0 (Pinball 1.1 .. Star wave 15); interpreter/jit 3,670. The first bench run (46278627992, before the fix) not used: its Float processes ran the broken interpreter first and everything after was slowed, plain JS too. compare-compiled and node checks still running. | 11:24: checks: compare-compiled 0 differ in all 16 (run 46279716223); node checks in short games (run 46294196842) all pass but Dig's, which fails alike in Ints (interpreted step returns an unevaluated term). RELEASE HELD: every page but Snake and Gnome world interprets edited rules and ?interpreted with hazeljs 0.0.4 (npm), which reads whole numbers from JS as Int: in Floats the Petri net refuses every event (default mode) and the Tarot's Choice spread sticks; I Ching and astrology fine. WAITING ON MATTHEW: which library the pages interpret with before 0.0.163.",
+   "progress": "08:06: verified use Float in (literals re-kinded by analysis, patterns too; nth's index stays Int; string_of_float not compiled by the jit and prints 3 as \"3.\"); exact Float forms for Int division and remainder; six helpers converting (Dig; Go, Checkers; the Mahjongs; Minesweeper, Solitaire, readings; Pinball, Bricks, Downhill; Snake, Trails, StarWave, Bugs); bench/floats prepared (dc2e075, Int snapshot of 6ab4117). | 08:30: CONVERTED all 18 examples (floats ea29140): every one type-checks and compiles whole under the jit; Snake's Float rules give the Int compiled.js's states at all 1,800 robot steps. FOUND (a helper): the interpreter's float_mod is the fraction of a/b times b, inexact unless b is a power of two, where the jit's is JS's exact %; so no float_mod (but Checkers' /2), floor forms instead; astrology's older float_mod(x, 360.) differs between the two. FOUND: the library's interpreted calls read a parameter typed by an alias (let robot : Game -> Float) untyped, whole numbers as Ints, and stop on Int 1 == 1. (Snake's robot, Gnome world's records); FIX trial/912-interp-aliases 4cf718671c (CI static green, Deploy done). bench/floats (71c2fd1) running: each game Int (ints/) and Float, interpreted, jit, compiled.js, plain JS, on one runner; compare-compiled and node checks. | 08:56: BENCH GREEN. bench/floats run 46279716223 (library trial/912-interp-aliases 75f06dc1a8, the alias fix redone: elaboration drops TyAlias, so aliases are read from the program as written): all 14 games' answers in Floats the same, jit and interpreted. Floats/Ints compiled 0.97 (bench/floats-jit run 46280141721, no interpreter in the process, 5 rounds; Star wave 0.85 .. Bugs 1.31, Bugs only as called), interpreted 1.02. jit/plain JS 4.0 (Pinball 1.1 .. Star wave 15); interpreter/jit 3,670. The first bench run (46278627992, before the fix) not used: its Float processes ran the broken interpreter first and everything after was slowed, plain JS too. compare-compiled and node checks still running. | 11:24: checks: compare-compiled 0 differ in all 16 (run 46279716223); node checks in short games (run 46294196842) all pass but Dig's, which fails alike in Ints (interpreted step returns an unevaluated term). RELEASE HELD: every page but Snake and Gnome world interprets edited rules and ?interpreted with hazeljs 0.0.4 (npm), which reads whole numbers from JS as Int: in Floats the Petri net refuses every event (default mode) and the Tarot's Choice spread sticks; I Ching and astrology fine. WAITING ON MATTHEW: which library the pages interpret with before 0.0.163. | 12:36: Matthew: \"Yes, merge it\": hazeljs fast-forwarded to the alias fix (fa3c219b49 -> 75f06dc1a8, src/web/HazelLibCore.re only); Hazel's Deploy green (build.hazel.org/hazeljs); the package's Build hazel-lib.js running (hazelgrove/hazeljs run 46301440999, with the editor) for 0.0.15; then CHANGELOG, version, README, the Install and Verify checks, and Matthew's npm publish; then the pages pinned to 0.0.15 and the Floats released.",
    "log": [
     {
      "at": "2026-11-29T07:58-07:00",
@@ -24703,7 +24701,7 @@
  ],
  "next_ticket": 914,
  "current_ticket": 912,
- "current_note": "11:24: ^report(72) republished; ^ticket(912) release held: the pages' interpreter (hazeljs 0.0.4) can't run the Float rules for the Petri net; blocked on Matthew",
+ "current_note": "12:36: ^ticket(912): alias fix merged into hazeljs; hazeljs 0.0.15 building for npm (Matthew publishes). ^report(72): its jit is today's, said plainly; every sentence now has a UUID for highlights",
  "closed_tickets": [
   {
    "id": 910,
@@ -32379,8 +32377,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7354,
-  "words": 1623063,
+  "replies": 7357,
+  "words": 1623222,
   "read_hours_est": 113.7,
   "listen_hours_est": 169.1,
   "read_s_avg": 56,
@@ -32777,9 +32775,9 @@
     "chars": 42803
    },
    "2026-11-29": {
-    "replies": 10,
-    "words": 4157,
-    "chars": 24522
+    "replies": 13,
+    "words": 4316,
+    "chars": 25462
    }
   }
  },
