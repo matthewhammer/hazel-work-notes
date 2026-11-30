@@ -24655,7 +24655,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
-   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting. | 11-30 07:39: STARTED on Matthew's \"Yes, start 908\": a helper ports one component (the clouds/sky layer likely) two ways, a display list of shape records and an action writing a command buffer into a Float32Array (Hazel trial/915-cells-speed), on hazeljs-examples trial/908-drawing (from trial/916-js-baseline); pixels compared to the all-JS component on a runner; timed per frame end to end and alone, as ratios to all-JS; ^report(75) drafted at 075-draft.",
+   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting. | 11-30 07:39: STARTED on Matthew's \"Yes, start 908\": a helper ports one component (the clouds/sky layer likely) two ways, a display list of shape records and an action writing a command buffer into a Float32Array (Hazel trial/915-cells-speed), on hazeljs-examples trial/908-drawing (from trial/916-js-baseline); pixels compared to the all-JS component on a runner; timed per frame end to end and alone, as ratios to all-JS; ^report(75) drafted at 075-draft. | 08:19: PART ONE DONE: the sky (gradient, sun, 1,320 clouds, far hills) in world/draw/Sky.hz two ways (display list; action writing a Float32Array command buffer), hazeljs-examples trial/908-drawing 525b0ce; every pixel the same as all-JS (runner, 18 sky frames + whole frames, 0 differ); sky alone 1.06-1.09x (buffer) and 1.15-1.21x (list), whole frames within noise (run 46447408132). ^report(75) PUBLISHED WIP (site a141bb86).",
    "log": [
     {
      "at": "2026-11-28T09:56-07:00",
@@ -25265,7 +25265,7 @@
  ],
  "next_ticket": 914,
  "current_ticket": 853,
- "current_note": "07:39: ^ticket(908): Gnome World's drawing in Hazel, part one (one component, two ways, against all-JS)",
+ "current_note": "08:19: ^ticket(908): part one (the sky) done, ^report(75) published",
  "closed_tickets": [
   {
    "id": 912,
@@ -32951,10 +32951,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7403,
-  "words": 1639894,
-  "read_hours_est": 114.8,
-  "listen_hours_est": 170.8,
+  "replies": 7404,
+  "words": 1640458,
+  "read_hours_est": 114.9,
+  "listen_hours_est": 170.9,
   "read_s_avg": 56,
   "listen_s_avg": 83,
   "days": {
@@ -33354,9 +33354,9 @@
     "chars": 90643
    },
    "2026-11-30": {
-    "replies": 15,
-    "words": 5304,
-    "chars": 30017
+    "replies": 16,
+    "words": 5868,
+    "chars": 33375
    }
   }
  },
