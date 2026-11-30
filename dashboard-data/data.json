@@ -24294,6 +24294,13 @@
      "model": "claude-opus-5-5",
      "effort": "xhigh",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T12:28-07:00",
+     "from": "matthew",
+     "chars": 380,
+     "asks": false,
+     "note": "from the transcripts"
     }
    ]
   },
@@ -26096,7 +26103,46 @@
    ],
    "source": "Matthew, 2026-11-30, in chat (his Slack reply to John, pasted)",
    "progress": "12:28: minted. NOTES: merges into today's hazel-jit (6661d5dea1: cells-and-actions merged, the jit's action mode) with no conflict in any file (git merge-tree). Next: read the diff; CI on the merge in a trial branch (John's branch untouched); try probes through mixed mode. | 12:45: NOTES (read the whole diff, +240 -25 in 5 files). HOW IT WORKS: compile_full ~targets compiles a probed term as $R.probe(id, $R.t++, [captured vars], term); each call pushes a frame ($R.enter after its argument, $R.leave after); with probes on, no tail-call loop and no native list builtins, so every call keeps a frame. HazelJitMixed collects the samples per compiled call and hands them to the interpreter through Builtins.run_time_samples; Transition takes them after the builtin and a new effect, RecordRunTimeSamples, mints them inside the call's frame and moves the step count past them. With no targets the compiled code is the same as before (the performance work is untouched); the interpreter's builtin step now reads one ref per builtin call (negligible). INTEGRATION: no conflict with today's hazel-jit; action mode compiles its parts through exp, so probes inside actions are recorded; a probe ON an action term in action mode records nothing (my side to handle). TESTS: #2872 commits none (its comparison was by hand); trial/2872-on-hazel-jit adds Test_HazelJit mixed_probes (5 programs: body, recursion, case variable, nested, local higher-order), interpreter's samples vs mixed's, CI running. TO MENTION: (1) commit the comparison as tests (offer mixed_probes); (2) its own known limits are stated well (untyped values, pattern probes, step numbers, frame names). Mine: HazelJitMixed's header says evaluation has no effects, stale since #2873's actions. | 12:50: checked and dropped a worry: Builtins.run_time_samples cannot reach an unrelated call. Compiled calls (made_at_run_time) are applied only in Transition's builtin step, which takes the samples right after; call clears them first and sets them only on success. | 13:05: trial/2872-on-hazel-jit 7d68b498ba (John's branch merged into hazel-jit 6661d5dea1, plus Test_HazelJit mixed_probes): Fast checks green, 4819 tests (CI run 46497087458). The five probe programs give the interpreter's samples (values and call stacks, in order) in mixed mode, no call falling back. The first run's one failure was my test printing a literal's whitespace, not the PR. VERDICT so far: works as described and fits today's hazel-jit; ask John to add the comparison as tests (mixed_probes is his to take). Draft 🤖 comment written, not posted (Matthew's OK first). | 12:46: Matthew: \"Post it\". Posted the 🤖 comment: https://github.com/hazelgrove/hazel/pull/2872#issuecomment-7289915797 (merges cleanly; mixed_probes on trial/2872-on-hazel-jit, five programs agree; asked John to add the tests; a probe on an action term itself is mine to handle). Waiting on John.",
-   "log": []
+   "log": [
+    {
+     "at": "2026-11-30T12:28-07:00",
+     "from": "matthew",
+     "chars": 308,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T12:30-07:00",
+     "from": "matthew",
+     "chars": 67,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T12:30-07:00",
+     "from": "claude",
+     "chars": 197,
+     "asks": false,
+     "words": 33,
+     "read_s": 8,
+     "listen_s": 12,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T12:37-07:00",
+     "from": "claude",
+     "chars": 3560,
+     "asks": true,
+     "words": 586,
+     "read_s": 148,
+     "listen_s": 220,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    }
+   ]
   }
  ],
  "next_ticket": 917,
@@ -33787,8 +33833,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7961,
-  "words": 1794838,
+  "replies": 7965,
+  "words": 1795423,
   "read_hours_est": 125.7,
   "listen_hours_est": 187.0,
   "read_s_avg": 57,
@@ -34190,9 +34236,9 @@
     "chars": 271929
    },
    "2026-11-30": {
-    "replies": 121,
-    "words": 33736,
-    "chars": 192859
+    "replies": 125,
+    "words": 34321,
+    "chars": 196400
    }
   }
  },
