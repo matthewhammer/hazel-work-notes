@@ -425,7 +425,34 @@
    "url": "",
    "text": "<b>Prototype all five steps of ^report(73)'s proposal on trial/915-cells (off hazeljs 75f06dc1a8):</b> arrays that cross as themselves; Cell(T) and Act(T) with get/set/pure/then/each, the interpreter's store and the jit's action mode; the water written as an action and timed as rung 5; syntax; mutable fields, run with a scope, resuming after holes. Findings as they come in ^report(74), published WIP.",
    "progress": "15:17: worktree ~/hazel-cells on trial/915-cells from hazeljs 75f06dc1a8; surveying the type, builtin, interpreter and jit code. | 15:44: STEPS 1-2 BUILT as builtins, CI fast/static green first try (hazel trial/915-cells 0179ea01f0, then ed9eb5ba5a: peek/size inline): Floats32/Bytes/Ints32/Cell/Act abstract builtin types; floats32/bytes/ints32, size, peek, cell, get, set, pure, bind (then is a keyword), each, run_act; interpreter steps actions over handle-kept arrays (BuiltinsAct.re); jit action mode (get/set of cell(a,i) -> a[i], bind -> const, each -> for loop, if -> if); converters pass typed arrays, run an Act result. Node: a page Float32Array written in place by a compiled action. STEP 3: node/WaterAct.hz (both passes as one action) agrees with the page's waterPasses to the bit (made-up world, 20 steps, 5,699 tiles changed); Node, made-up world: 3.3-4.2x the page's loop (5.2x before peek inline); by hand: plain ints 3.1x, no step 2.75x, no index checks 2.5x. Runner job cells-profile (examples trial/915-cells 282097e) running for the real state. | 16:17: RUNNER (cells-profile run 46319423344): the water as one action 0.94 ms a step vs the page 0.245 (3.8x; Water.hz 23.9x), to the bit, collector 0; ^report(74) PUBLISHED WIP (site 3d270176, reports 7de72d4). Full tests on ed9eb5ba5a green: 5,236 tests, 181 HazelJit incl. the six action agreement tests. 0e0c31b954 pushed (each counts a step every 1,024 turns), runner re-measuring (46322411699). Helpers on their own branches off trial/915-cells: trial/915-cells-types (Cell(T), Act(T), run's scope), trial/915-cells-interp (a page's typed arrays into interpreted actions and back), trial/915-cells-syntax (let x <- m in, a[i] := v, m; e). | 17:46: SYNTAX helper back: trial/915-cells-syntax 64103fa616 (let p <- m in e, a[i], a[i] := v, m; e by form; desugared to the builtins via BuiltinFun heads; editor forms + menhir; all CI green incl. full 5,267); sugared water to the bit, as fast. MERGED into trial/915-cells as f873539270 (one test conflict, both kept); fast/static green, deployed. FINDING: typed + sugared does not build (menhir lacks Name(T) types -> slow parser lacks let <-); the syntax helper is adding Name(T) to the fast parser on its branch. ^report(74) revised (site 99711409, reports 97e2d5f): sections on typed actions, the interpreter at the page, the syntax, three runner runs. | 19:17: ALL FIVE STEPS PROTOTYPED and merged into trial/915-cells (67bfa2e669): fast parser reads Name(T) (385c2ee255, typed water builds 0.39 s); HOLES (7aa1af6243: transactions undo a stopped run's writes; incremental reuse skips array-touching parts; compiled writes to a page's arrays not undone); FIELDS (602f9706b2: Obj(T), obj/field/fields, o[\"x\"] in place; run_in with ST(s,a), rejects scoped arrays, leaks via ?, plain cell, explicit type args); merge bug: field writes not in the undo log, fixed 68ea271bd7 (+ test 67bfa2e669: a field holds a hole). Fast checks green (4,863); full tests running. ^report(74) final revision published (site 7de5e58d, reports e60a703): sections 1-11 incl. 'what the prototype says of the proposal'. | 11-30 06:14: Matthew: \"Close the speed gap\". Full tests on 67bfa2e669 green (5,329). A helper works on trial/915-cells-speed (Hazel and hazeljs-examples): each cost measured in the page on the real state (reads, writes, int helpers, float_of_int, steps, wake_near's thunks), then jit changes where they pay, re-measured to the bit.",
-   "log": []
+   "log": [
+    {
+     "at": "2026-11-30T06:13-07:00",
+     "from": "matthew",
+     "chars": 19,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T06:16-07:00",
+     "from": "matthew",
+     "chars": 731,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T06:16-07:00",
+     "from": "claude",
+     "chars": 1668,
+     "asks": false,
+     "words": 291,
+     "read_s": 73,
+     "listen_s": 109,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    }
+   ]
   },
   {
    "id": 914,
@@ -32665,9 +32692,9 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7391,
-  "words": 1635662,
-  "read_hours_est": 114.5,
+  "replies": 7392,
+  "words": 1635885,
+  "read_hours_est": 114.6,
   "listen_hours_est": 170.4,
   "read_s_avg": 56,
   "listen_s_avg": 83,
@@ -33068,9 +33095,9 @@
     "chars": 90643
    },
    "2026-11-30": {
-    "replies": 3,
-    "words": 1072,
-    "chars": 6083
+    "replies": 4,
+    "words": 1295,
+    "chars": 7374
    }
   }
  },
