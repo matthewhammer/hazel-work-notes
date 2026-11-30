@@ -23533,6 +23533,56 @@
      "chars": 190,
      "asks": false,
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T09:48-07:00",
+     "from": "matthew",
+     "chars": 112,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T09:48-07:00",
+     "from": "claude",
+     "chars": 193,
+     "asks": false,
+     "words": 34,
+     "read_s": 9,
+     "listen_s": 13,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T09:48-07:00",
+     "from": "claude",
+     "chars": 193,
+     "asks": false,
+     "words": 34,
+     "read_s": 9,
+     "listen_s": 13,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T09:50-07:00",
+     "from": "matthew",
+     "chars": 310,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T09:52-07:00",
+     "from": "claude",
+     "chars": 1644,
+     "asks": false,
+     "words": 294,
+     "read_s": 74,
+     "listen_s": 110,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -24693,7 +24743,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
-   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting. | 11-30 07:39: STARTED on Matthew's \"Yes, start 908\": a helper ports one component (the clouds/sky layer likely) two ways, a display list of shape records and an action writing a command buffer into a Float32Array (Hazel trial/915-cells-speed), on hazeljs-examples trial/908-drawing (from trial/916-js-baseline); pixels compared to the all-JS component on a runner; timed per frame end to end and alone, as ratios to all-JS; ^report(75) drafted at 075-draft. | 08:19: PART ONE DONE: the sky (gradient, sun, 1,320 clouds, far hills) in world/draw/Sky.hz two ways (display list; action writing a Float32Array command buffer), hazeljs-examples trial/908-drawing 525b0ce; every pixel the same as all-JS (runner, 18 sky frames + whole frames, 0 differ); sky alone 1.06-1.09x (buffer) and 1.15-1.21x (list), whole frames within noise (run 46447408132). ^report(75) PUBLISHED WIP (site a141bb86).",
+   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting. | 11-30 07:39: STARTED on Matthew's \"Yes, start 908\": a helper ports one component (the clouds/sky layer likely) two ways, a display list of shape records and an action writing a command buffer into a Float32Array (Hazel trial/915-cells-speed), on hazeljs-examples trial/908-drawing (from trial/916-js-baseline); pixels compared to the all-JS component on a runner; timed per frame end to end and alone, as ratios to all-JS; ^report(75) drafted at 075-draft. | 08:19: PART ONE DONE: the sky (gradient, sun, 1,320 clouds, far hills) in world/draw/Sky.hz two ways (display list; action writing a Float32Array command buffer), hazeljs-examples trial/908-drawing 525b0ce; every pixel the same as all-JS (runner, 18 sky frames + whole frames, 0 differ); sky alone 1.06-1.09x (buffer) and 1.15-1.21x (list), whole frames within noise (run 46447408132). ^report(75) PUBLISHED WIP (site a141bb86). | 10:05: PART TWO DONE on Matthew's \"Yes, next component\": the ground's tiles in world/draw/Ground.hz, an action reading the world's arrays (mat, shape as they are; surf0 copied to Int32) and writing the canvas's own calls as numbers (a shared vocabulary, replayCalls), hazeljs-examples trial/908-drawing 63c8ac3. Every pixel the same (runner 46466130606: 15 views of the ground alone, whole frames with the ground and with the ground+sky in Hazel, 0 differ). The ground alone 1.06-1.08x all-JS; whole frames 1.00-1.03x (ground), 1.01-1.05x (ground+sky), all-JS again 0.99-1.02. Hazel's part 5.7-7.6x JS's own computing by samples, 40% of it float_mod through the builtins' table (c2 makes an array per call). First run 46465334815: Ground.hz overflowed Chrome's ~1 MB stack building (38 writes in a run); grouped a call at a time. ^report(75) part two PUBLISHED (site 2b78bdc8, reports b99283a), sections 9-12 after the btw session's section 8 (inside cx).",
    "log": [
     {
      "at": "2026-11-28T09:56-07:00",
@@ -25225,7 +25275,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "current_note": "10:05: parts one and two done (sky, ground), ^report(75) published; next: the Float builtins as JS's own in hazel-jit (float_mod as %), or the walls/tunnels/surface in the same buffer. Matthew also asked for a Gnome World tour report and a UI overhaul (planned next)."
   },
   {
    "id": 909,
@@ -33008,10 +33059,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7656,
-  "words": 1710857,
-  "read_hours_est": 119.8,
-  "listen_hours_est": 178.2,
+  "replies": 7658,
+  "words": 1711716,
+  "read_hours_est": 119.9,
+  "listen_hours_est": 178.3,
   "read_s_avg": 56,
   "listen_s_avg": 84,
   "days": {
@@ -33411,9 +33462,9 @@
     "chars": 181286
    },
    "2026-11-30": {
-    "replies": 42,
-    "words": 13011,
-    "chars": 74051
+    "replies": 44,
+    "words": 13870,
+    "chars": 79001
    }
   }
  },
