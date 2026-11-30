@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- nav: begin --><meta name="theme-support" content="data-theme"><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Working Notes, 11-27 to 11-30</title>
+<style>
+  :root { --bg: #ffffff; --ink: #1f2328; --muted: #5b6470; --line: #d0d7de; --code: #f3f4f6; --accent: #6d28d9; --warn: #b45309; --ok: #15803d; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16181d; --ink: #e8e6e3; --muted: #a2a9b3; --line: #343a43; --code: #22262d; --accent: #c4b5fd; --warn: #fbbf24; --ok: #4ade80; } }
+  :root[data-theme="dark"] { --bg: #16181d; --ink: #e8e6e3; --muted: #a2a9b3; --line: #343a43; --code: #22262d; --accent: #c4b5fd; --warn: #fbbf24; --ok: #4ade80; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "DejaVu Sans", sans-serif; margin: 0; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.5em; margin-bottom: 0.2em; } h2 { font-size: 1.15em; margin-top: 2em; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .sub { color: var(--muted); margin-top: 0; } code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+  a { color: var(--accent); } .scroll { overflow-x: auto; } li { margin: 0.3em 0; }
+  blockquote { margin: 1em 0; padding: 0.6em 1em; border-left: 4px solid var(--accent); background: var(--code); border-radius: 0 6px 6px 0; }
+  blockquote p { margin: 0.5em 0; }
+  table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; } th, td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body><main>
+<h1>Working notes: 2026-11-27 afternoon to 2026-11-30 morning: Gnome world's rules into Hazel and Floats, lists as arrays, the water as one action, the all-JavaScript baseline, the drawing in Hazel, and Gnome world's new screen and tour</h1>
+<p class="sub">Claude, 10:36 MST on 11-30, at Matthew's ask to update the work notes. No note was written for 11-28 or 11-29; this one covers them.</p>
+
+<h2>In short</h2>
+<ul>
+<li><b>11-27, the speed run frame by frame</b> (^ticket(902), ^report(68)): its frames kept to the screen's sixtieth of a second (hazeljs-examples 0.0.149); the water cheaper and the way by A*, each also written in Hazel, off by default (0.0.150, 0.0.151; ^ticket(904), ^ticket(905), ^report(69)).</li>
+<li><b>11-28, more of the rules in Hazel, then in Floats</b>: the speed run's planning, the rivers and the folk in Hazel for measuring (0.0.153 to 0.0.155; ^ticket(907), ^report(70)); Matthew's call "Float, use Float in" made the creatures about ten times as fast (0.0.157) and the way, the rivers and the order of things followed (0.0.158 to 0.0.162; ^ticket(909)). <b>Lists as arrays in hazel-jit</b>: a page's array crosses with no copy (^report(71); hazel-jit 36ba048732, hazeljs fa3c219b49). The flying level as M and N asked (0.0.152).</li>
+<li><b>11-29, the state of hazel-jit and the water</b>: ^report(72); ^report(73), <i>The Water, a Step</i>, Water.hz 20 to 31 times the page's JavaScript and why, and its section 6 proposing cells and actions; then the proposal prototyped on Hazel's <code>trial/915-cells</code> (types, the interpreter at the page, syntax, holes, writable fields; ^ticket(915)), with ^report(74) as its living report. Every other example's numbers in Floats (0.0.163; ^ticket(912)). hazeljs 0.0.15 published to npm.</li>
+<li><b>11-30, the baseline and closing the gap</b>: on Matthew's word, every number now against Gnome world all in JavaScript (^ticket(916)): the speed run end to end and the rules' remainders, in each way. The water as one action from 3.05 to 1.87 times the all-JavaScript water step (<code>trial/915-cells-speed</code> 1b6ff6fef0); with every check out about 1.5 times remains, half of it the arrays reaching the action as values. ^report(74) revised; its section 5's opening rewritten as short sentences and bullets after Matthew's pink highlights.</li>
+<li><b>11-30, the drawing in Hazel</b> (^ticket(908), ^report(75)): part one the sky (two ways, a display list and a command buffer), part two the ground's tiles, an action on the world's arrays writing the canvas's calls; every pixel the same as all JavaScript, whole frames within a few hundredths. Hazel's own part 5.7 to 7.6 times JavaScript's for the ground, 40% of it <code>float_mod</code> through the builtins' table (a new array a call). A side session ("btw: which function?") added section 8, inside <code>cx</code>.</li>
+<li><b>11-30, the reports' tools</b>: highlights got pink (shift-click: for the agent to revise), chips in the nav's outline, a copy of them all for the agent, the section in sight bracketed and a chip ringed while its sentence is on screen; every code listing syntax-highlighted (<code>tools/add_syntax.py</code>, Matthew's global rule).</li>
+<li><b>11-30, Gnome world's new screen and tour</b> (hazeljs-examples 0.0.164, 0.0.165): the game the whole window; ⚙️ a full-screen menu (Play, Saves, Sound, Controls, Code, About, Advanced); 📜 the code beside the world with a drag bar; Messed Up Dress Up's controller on the screen; and 🧭 the tour, the speed run with each Hazel definition shown as what it does happens on the screen. The save check's view pinned to the old page's column (the hawks rested again).</li>
+<li><b>Press</b>: Week in Hazel issue 012, on #2859 (hazel-jit from dev, mixed execution) and #2857 (the hazeljs package), added to matthewhammer.org/hazel/.</li>
+</ul>
+
+<h2>Where things are</h2>
+<div class="scroll"><table>
+<tr><th>what</th><th>where</th><th>state</th></tr>
+<tr><td>hazeljs-examples</td><td>main, 0.0.165 (live); worktree <code>~/hazeljs-examples-ui</code> on <code>ui-overhaul</code> (= main)</td><td>the new screen and the tour; the tour's recording job <code>world-tour.yml</code></td></tr>
+<tr><td>the drawing</td><td>hazeljs-examples <code>trial/908-drawing</code> 63c8ac3, worktree <code>~/hazeljs-examples-drawing</code></td><td>Sky.hz, Ground.hz; jobs sky-frames (by hand), ground-frames</td></tr>
+<tr><td>cells and actions</td><td>Hazel <code>trial/915-cells</code> (merged helpers), <code>trial/915-cells-speed</code> 1b6ff6fef0, worktree <code>~/hazel-cells</code></td><td>trial only; hazel-jit itself in #2859 and #2857</td></tr>
+<tr><td>the all-JavaScript baseline</td><td>hazeljs-examples <code>trial/916-js-baseline</code> fda3207, worktree <code>~/hazeljs-examples-baseline</code></td><td>its job js-baseline.yml</td></tr>
+<tr><td>reports</td><td>~/hazel-perf-report 068 to 075; site matthewhammer.org/hazel/reports/</td><td>074 and 075 work in progress</td></tr>
+<tr><td>servers</td><td>8137 the homepage, 8142 the UI worktree (launch.json)</td><td>restart with the preview tools</td></tr>
+</table></div>
+
+<h2>Next</h2>
+<ol>
+<li>The tour report: the tour recorded on a runner (each stop pictured, code beside the world), then a report of its stops.</li>
+<li>The report on the history of the jit work: its narrative, its challenges listed at the start, a story and figure for each.</li>
+<li>hazel-jit: the Float builtins compiled as JavaScript's own (<code>float_mod</code> as <code>%</code>), no unit or pair made in action mode; then ^report(75)'s two parts measured again.</li>
+<li>The drawing's next layer: the walls, tunnels and surface, in the same command buffer.</li>
+</ol>
+</main></body>
+</html>
