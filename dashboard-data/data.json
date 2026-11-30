@@ -23400,6 +23400,44 @@
      "model": "claude-opus-5-5",
      "effort": "xhigh",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T07:23-07:00",
+     "from": "matthew",
+     "chars": 141,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T07:23-07:00",
+     "from": "matthew",
+     "chars": 3,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T07:23-07:00",
+     "from": "claude",
+     "chars": 1380,
+     "asks": false,
+     "words": 249,
+     "read_s": 63,
+     "listen_s": 93,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-11-30T07:24-07:00",
+     "from": "claude",
+     "chars": 841,
+     "asks": false,
+     "words": 157,
+     "read_s": 40,
+     "listen_s": 59,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -24560,7 +24598,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
-   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting.",
+   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting. | 11-30 07:39: STARTED on Matthew's \"Yes, start 908\": a helper ports one component (the clouds/sky layer likely) two ways, a display list of shape records and an action writing a command buffer into a Float32Array (Hazel trial/915-cells-speed), on hazeljs-examples trial/908-drawing (from trial/916-js-baseline); pixels compared to the all-JS component on a runner; timed per frame end to end and alone, as ratios to all-JS; ^report(75) drafted at 075-draft.",
    "log": [
     {
      "at": "2026-11-28T09:56-07:00",
@@ -25151,7 +25189,7 @@
  ],
  "next_ticket": 914,
  "current_ticket": 853,
- "current_note": "06:14: ^ticket(915): closing the action's speed gap on trial/915-cells-speed (measure each cost on the runner first)",
+ "current_note": "07:39: ^ticket(908): Gnome World's drawing in Hazel, part one (one component, two ways, against all-JS)",
  "closed_tickets": [
   {
    "id": 912,
@@ -32837,10 +32875,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 7401,
-  "words": 1638950,
+  "replies": 7403,
+  "words": 1639894,
   "read_hours_est": 114.8,
-  "listen_hours_est": 170.7,
+  "listen_hours_est": 170.8,
   "read_s_avg": 56,
   "listen_s_avg": 83,
   "days": {
@@ -33240,9 +33278,9 @@
     "chars": 90643
    },
    "2026-11-30": {
-    "replies": 13,
-    "words": 4360,
-    "chars": 24533
+    "replies": 15,
+    "words": 5304,
+    "chars": 30017
    }
   }
  },
