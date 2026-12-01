@@ -422,7 +422,7 @@
     "report"
    ],
    "source": "Matthew, 2026-12-01: \"let's write a report about this call feature, where it fits, what it does, how much of our \\\"JS into Hazel\\\" task it unlocks, and some concrete examples of Hazel and post JITJS.\" (after \"Close the 12% gap\": the gap measured, its fix not yet made)",
-   "progress": "2026-12-01: minted; the gap's cause measured first: Hazel builds a colour's text 30x slower than JS (string_of_int and int_of_float through the builtins' table, each Int op a runtime call with 64-bit checks).\n2026-12-01 09:07: ^report(78) PUBLISHED (site db6471c0, reports 3b2a065), work in progress: where call fits among the action builtins, what it does, the jit's JavaScript for a dot, the birds' ellipse three ways (JS, buffer, call) and a pebble's update through field cells (from Hazel.compileProgram); what it unlocks (with cells, 95.4% of the game's own JS still to port needs nothing Hazel lacks; all of the drawing left and the update); the birds measured (1.07-1.16x the buffer per round); the gap's cause (colour text 30x JS: string_of_int through the builtins' table, Int sums checked for 64 bits) and three ways to close it, none made.",
+   "progress": "2026-12-01: minted; the gap's cause measured first: Hazel builds a colour's text 30x slower than JS (string_of_int and int_of_float through the builtins' table, each Int op a runtime call with 64-bit checks).\n2026-12-01 09:07: ^report(78) PUBLISHED (site db6471c0, reports 3b2a065), work in progress: where call fits among the action builtins, what it does, the jit's JavaScript for a dot, the birds' ellipse three ways (JS, buffer, call) and a pebble's update through field cells (from Hazel.compileProgram); what it unlocks (with cells, 95.4% of the game's own JS still to port needs nothing Hazel lacks; all of the drawing left and the update); the birds measured (1.07-1.16x the buffer per round); the gap's cause (colour text 30x JS: string_of_int through the builtins' table, Int sums checked for 64 bits) and three ways to close it, none made.\n2026-12-01 09:24: Matthew: \"Fix it in the jit\". Measured first: the jit's colour code on its own runtime is 1.6x a JS template (the 30x was a benchmark artifact, withdrawn in ^report(78)); three jit edits would save 0.065 of ~0.35 ms. With each colour's text from the page's table through call (BirdsCallH.hz), the birds by call take 0.94x the buffer over eleven rounds (run 46688490103), every pixel the same: the gap was a new string per colour. Made: builtins written as String/Number (1b2b4b4513). Matthew asked why call can't reach 100%: callbacks; tested that a Hazel function handed through call can be called back (one-line adapter); then \"let's prioritize that\": callback(f) on trial/908-call (d6640733e7 after two type fixes), world/page/Keys.hz (the keyboard installed by Hazel with callback, ?keys=hazel), node/keys-check.mjs; waiting on the build. Also: reports 20-73 closed (each a Since this report section, tools/close_reports.py), 74-78 the open set.",
    "log": [
     {
      "at": "2026-12-01T08:59-07:00",
@@ -448,6 +448,37 @@
      "from": "matthew",
      "chars": 175,
      "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T09:09-07:00",
+     "from": "matthew",
+     "chars": 17,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T09:09-07:00",
+     "from": "claude",
+     "chars": 4204,
+     "asks": true,
+     "words": 740,
+     "read_s": 187,
+     "listen_s": 278,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T09:12-07:00",
+     "from": "claude",
+     "chars": 625,
+     "asks": false,
+     "words": 104,
+     "read_s": 26,
+     "listen_s": 39,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
      "note": "from the transcripts"
     }
    ]
@@ -27318,7 +27349,7 @@
  ],
  "next_ticket": 923,
  "current_ticket": 922,
- "current_note": "09:07: ^report(78) published; the 12% gap's cause is in it (colour text), its fix not yet made",
+ "current_note": "09:24: callback built on trial/908-call; the keyboard in Hazel (Keys.hz) waits on the build for its check",
  "closed_tickets": [
   {
    "id": 921,
@@ -35029,8 +35060,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8641,
-  "words": 1982081,
+  "replies": 8642,
+  "words": 1982332,
   "read_hours_est": 138.8,
   "listen_hours_est": 206.5,
   "read_s_avg": 58,
@@ -35437,9 +35468,9 @@
     "chars": 499719
    },
    "2026-12-01": {
-    "replies": 42,
-    "words": 7320,
-    "chars": 42344
+    "replies": 43,
+    "words": 7571,
+    "chars": 43781
    }
   }
  },
