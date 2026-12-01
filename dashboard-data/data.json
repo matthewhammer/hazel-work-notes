@@ -473,7 +473,7 @@
     "gnome world"
    ],
    "source": "Matthew, 2026-12-01: \"if we need something other than a simple mutable cell, please let me know\"; \"like for doing the draw commands themselves?\"; \"We may need a monadic/effectful way to issue method calls on an object\"; \"Yes, trial call\"; then, on ^report(77)'s sentence about it: \"let's work on this next\".",
-   "progress": "2026-12-01: tested on the page's library: Obj(T) field cells write a page's objects in place (setters on the prototype too, so ctx.fillStyle); no builtin calls a method. trial/908-call (879f564575, off hazeljs): call in BuiltinsAct, the jit's runtime and action mode (o[k](...args), a written tuple spread), a test in Test_HazelLib. Next: the built library in Node, then Birds by direct calls, timed.",
+   "progress": "2026-12-01: tested on the page's library: Obj(T) field cells write a page's objects in place (setters on the prototype too, so ctx.fillStyle); no builtin calls a method. trial/908-call (879f564575, off hazeljs): call in BuiltinsAct, the jit's runtime and action mode (o[k](...args), a written tuple spread), a test in Test_HazelLib. Next: the built library in Node, then Birds by direct calls, timed.\n2026-12-01 07:46: BirdsCall.hz made from Birds.hz by world/draw/make_call.py (96 calls, 50 property sets); call by call the same as the JS in Node, exactly (doubles, no pairs). Chrome (run 46670626916, the trial library via ?libat): every pixel the same in 24 frames; 100 birds: JS 2.50 ms, buffer+replay 2.81 (1.13x), direct calls 4.19 (1.68x). In Node against a do-nothing canvas, direct calls cost what writing the buffer does (0.79 vs 0.80 ms; replay 0.20 more), so the extra is the real canvas: the jit tests a field by reading it, and a canvas's fillStyle getter writes the colour out as text, ~5,000 times a frame. Trial c0a08efa93 tests with `in`; rerunning. Found on the way: cdp.mjs's /json/new drops what follows an & in a check's address (the page had ?test=1 alone).",
    "log": [
     {
      "at": "2026-12-01T07:21-07:00",
@@ -27246,7 +27246,7 @@
  ],
  "next_ticket": 922,
  "current_ticket": 919,
- "current_note": "07:34: the call trial: Node test of trial/908-call's built library, then the birds by direct calls against the buffer",
+ "current_note": "07:46: call trial: direct calls 1.68x vs the buffer's 1.13x in Chrome; testing the cause (field writes read the canvas's getters), Hazel rebuilding",
  "closed_tickets": [
   {
    "id": 918,
