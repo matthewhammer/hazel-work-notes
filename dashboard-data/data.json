@@ -409,6 +409,110 @@
  ],
  "tickets": [
   {
+   "id": 921,
+   "area": "^report(76): a tour of all the drawing code, after the current tour",
+   "text": "<b>Extend ^report(76) with a tour of every drawing part's Hazel, after its tour of the rules: each part's code beside the picture it draws.</b>",
+   "added": "2026-12-01",
+   "opened": "2026-12-01T07:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world",
+    "report"
+   ],
+   "source": "Matthew, 2026-12-01: \"let's extend this one with a tour of all of the drawing code, after the current tour given there.\"",
+   "progress": "2026-12-01: queued after the call trial."
+  },
+  {
+   "id": 920,
+   "area": "Gnome world: the update around the rules, into Hazel, writing the page's objects in place (pebbles first)",
+   "text": "<b>Port the JavaScript around the Hazel rules each step (pebbles, boulders, beavers, smoke, coins, hurt, travel...), each held to the JavaScript, using Obj(T) field cells to write the page's own records in place.</b>",
+   "added": "2026-12-01",
+   "opened": "2026-12-01T07:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-01: \"Port the update next\"; \"if we need to extend our approach to mutable cells to other update effects, please consider that.\"",
+   "progress": "2026-12-01: tick() read; pebbles chosen first (no dice, reads mat/fix/wat, writes records, each pebble sees the ones before); tested that a list of page objects as [Obj(P)] is written in place (every field must already exist: a pebble's floor needs a value from the start). Paused for ^ticket(919), which decides how effects are done."
+  },
+  {
+   "id": 919,
+   "area": "Hazel: call(o, m, args), a host's method called as an action, on trial (trial/908-call); measured on the birds against the buffer",
+   "text": "<b>Add the one thing cells cannot do: call a method on a page's object, as an action the jit compiles to <code>o.m(...)</code>.</b> Then draw the birds by direct calls and time them against the buffer and replay (most of the birds' 1.56x).",
+   "added": "2026-12-01",
+   "opened": "2026-12-01T07:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel",
+    "hazel-jit",
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-01: \"if we need something other than a simple mutable cell, please let me know\"; \"like for doing the draw commands themselves?\"; \"We may need a monadic/effectful way to issue method calls on an object\"; \"Yes, trial call\"; then, on ^report(77)'s sentence about it: \"let's work on this next\".",
+   "progress": "2026-12-01: tested on the page's library: Obj(T) field cells write a page's objects in place (setters on the prototype too, so ctx.fillStyle); no builtin calls a method. trial/908-call (879f564575, off hazeljs): call in BuiltinsAct, the jit's runtime and action mode (o[k](...args), a written tuple spread), a test in Test_HazelLib. Next: the built library in Node, then Birds by direct calls, timed.",
+   "log": [
+    {
+     "at": "2026-12-01T07:21-07:00",
+     "from": "matthew",
+     "chars": 76,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T07:22-07:00",
+     "from": "claude",
+     "chars": 250,
+     "asks": false,
+     "words": 38,
+     "read_s": 10,
+     "listen_s": 14,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T07:22-07:00",
+     "from": "claude",
+     "chars": 250,
+     "asks": false,
+     "words": 38,
+     "read_s": 10,
+     "listen_s": 14,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    }
+   ]
+  },
+  {
+   "id": 917,
+   "area": "^report(77): Gnome world's Hazel, its structure, and the way to a livelit (living)",
+   "text": "<b>A report on the structure of Gnome world's Hazel, the JavaScript left in the page, and how to get to a livelit of the whole game</b> (model-view-update, the PRs in order).",
+   "added": "2026-12-01",
+   "opened": "2026-12-01T07:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world",
+    "hazel",
+    "report"
+   ],
+   "source": "Matthew, 2026-11-30: \"after finishing the ports of the drawing code, let's look at the remaining JS code, and think about how we can move as much as possible into Hazel, the goal is to....in a later step.... have a livelit for this entire Gnome World game\"; 12-01: \"can we update it, and the blurb?\"; \"let's illustrate the code we have: Columns for JS and for Hazel, Rows for components\".",
+   "progress": "2026-11-30: published at Gnome world 0.0.198 (survey of world/app.js, the shape to move to, the gaps, the PRs).\n2026-12-01 07:34: revised at 0.0.208: 077/survey.py saved (reproduces 0.0.198's survey exactly); 25.7% of app.js has a Hazel counterpart, 42.2% is the game's own code still to port; a new section, what Hazel needs from the browser (cells write the page's objects in place; a method call is the missing piece, 53.8% of the JS with no counterpart); Figure 2, JS and Hazel side by side, component by component; blurb rewritten. Matthew asked how much JS has no counterpart (\"You said ~80% above, which seems wrong\"): answered, and the report's lumping of glue with twins fixed.",
+   "log": [
+    {
+     "at": "2026-12-01T07:21-07:00",
+     "from": "matthew",
+     "chars": 32,
+     "asks": false,
+     "note": "from the transcripts"
+    }
+   ]
+  },
+  {
    "id": 915,
    "area": "Hazel: cells and actions (^report(73) section 6), prototyped on trial/915-cells; findings in ^report(74), WIP",
    "added": "2026-11-29",
@@ -26342,7 +26446,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
-   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting. | 11-30 07:39: STARTED on Matthew's \"Yes, start 908\": a helper ports one component (the clouds/sky layer likely) two ways, a display list of shape records and an action writing a command buffer into a Float32Array (Hazel trial/915-cells-speed), on hazeljs-examples trial/908-drawing (from trial/916-js-baseline); pixels compared to the all-JS component on a runner; timed per frame end to end and alone, as ratios to all-JS; ^report(75) drafted at 075-draft. | 08:19: PART ONE DONE: the sky (gradient, sun, 1,320 clouds, far hills) in world/draw/Sky.hz two ways (display list; action writing a Float32Array command buffer), hazeljs-examples trial/908-drawing 525b0ce; every pixel the same as all-JS (runner, 18 sky frames + whole frames, 0 differ); sky alone 1.06-1.09x (buffer) and 1.15-1.21x (list), whole frames within noise (run 46447408132). ^report(75) PUBLISHED WIP (site a141bb86). | 10:05: PART TWO DONE on Matthew's \"Yes, next component\": the ground's tiles in world/draw/Ground.hz, an action reading the world's arrays (mat, shape as they are; surf0 copied to Int32) and writing the canvas's own calls as numbers (a shared vocabulary, replayCalls), hazeljs-examples trial/908-drawing 63c8ac3. Every pixel the same (runner 46466130606: 15 views of the ground alone, whole frames with the ground and with the ground+sky in Hazel, 0 differ). The ground alone 1.06-1.08x all-JS; whole frames 1.00-1.03x (ground), 1.01-1.05x (ground+sky), all-JS again 0.99-1.02. Hazel's part 5.7-7.6x JS's own computing by samples, 40% of it float_mod through the builtins' table (c2 makes an array per call). First run 46465334815: Ground.hz overflowed Chrome's ~1 MB stack building (38 writes in a run); grouped a call at a time. ^report(75) part two PUBLISHED (site 2b78bdc8, reports b99283a), sections 9-12 after the btw session's section 8 (inside cx).",
+   "progress": "09:59: minted; starts once ^ticket(907)'s report is out. | 10:08: Matthew asked whether the drawing can use the livelits' Html module, and whether hazeljs needs Modules II parts 1-3 for it; answered in chat (it is on the livelit branches only; its module form needs part 1; strings for every attribute). Plan notes: scratchpad ticket-908-plan.md. | 10:19: Matthew chose the vocabulary: \"Typed, in the preamble\". Then (11-28): \"It makes sense to do all of the drawing and physics porting of JS into Hazel using these numbers [JSNum], not the other Hazel number types.\" So 908 waits on ^ticket(910)'s JSNum in the hazeljs build. | 10:25: Matthew decided (^ticket(910)): \"Float, use Float in\": the drawing and physics ports use Float under `use Float in`, not a new type. 908 is no longer waiting. | 11-30 07:39: STARTED on Matthew's \"Yes, start 908\": a helper ports one component (the clouds/sky layer likely) two ways, a display list of shape records and an action writing a command buffer into a Float32Array (Hazel trial/915-cells-speed), on hazeljs-examples trial/908-drawing (from trial/916-js-baseline); pixels compared to the all-JS component on a runner; timed per frame end to end and alone, as ratios to all-JS; ^report(75) drafted at 075-draft. | 08:19: PART ONE DONE: the sky (gradient, sun, 1,320 clouds, far hills) in world/draw/Sky.hz two ways (display list; action writing a Float32Array command buffer), hazeljs-examples trial/908-drawing 525b0ce; every pixel the same as all-JS (runner, 18 sky frames + whole frames, 0 differ); sky alone 1.06-1.09x (buffer) and 1.15-1.21x (list), whole frames within noise (run 46447408132). ^report(75) PUBLISHED WIP (site a141bb86). | 10:05: PART TWO DONE on Matthew's \"Yes, next component\": the ground's tiles in world/draw/Ground.hz, an action reading the world's arrays (mat, shape as they are; surf0 copied to Int32) and writing the canvas's own calls as numbers (a shared vocabulary, replayCalls), hazeljs-examples trial/908-drawing 63c8ac3. Every pixel the same (runner 46466130606: 15 views of the ground alone, whole frames with the ground and with the ground+sky in Hazel, 0 differ). The ground alone 1.06-1.08x all-JS; whole frames 1.00-1.03x (ground), 1.01-1.05x (ground+sky), all-JS again 0.99-1.02. Hazel's part 5.7-7.6x JS's own computing by samples, 40% of it float_mod through the builtins' table (c2 makes an array per call). First run 46465334815: Ground.hz overflowed Chrome's ~1 MB stack building (38 writes in a run); grouped a call at a time. ^report(75) part two PUBLISHED (site 2b78bdc8, reports b99283a), sections 9-12 after the btw session's section 8 (inside cx).\n2026-11-29 to 12-01: parts three to twenty-seven, Gnome world 0.0.181 to 0.0.208 (main 818ea93), each a choice in ⚙️ Hazel/JS Balance and every pixel the same as the JavaScript in Chrome: the open water, walls, tunnels, the land's top, rooms, fixtures, lodges, works, plants and lilies, the dark, weather, bits, magic, flowers, props; then the creatures (Matthew, 11-30: \"Let's do this next, within our limits for 5 hour and week\"): caverns, frogs and bugs, birds, squirrels and beavers, rabbits, villagers, carpet and jellyfish, the gnome both ways; and (Matthew, 12-01: \"Finish creature leftovers\") Clover ridden and the sky flocks. Most parts 1.0-1.5x the JS's time. \n2026-12-01 07:34: ^report(75) revised as a whole (Matthew: \"let's update this one too (revise, not just adding more content)\"): the 27 parts in one table, what porting them taught, the sky and ground in depth, each later part's account folded, what is left (houses, trees, items, draw(), the HUD, lightning).",
    "log": [
     {
      "at": "2026-11-28T09:56-07:00",
@@ -26873,9 +26977,40 @@
      "model": "claude-opus-5-5",
      "effort": "xhigh",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T07:22-07:00",
+     "from": "matthew",
+     "chars": 109,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T07:22-07:00",
+     "from": "claude",
+     "chars": 166,
+     "asks": false,
+     "words": 28,
+     "read_s": 7,
+     "listen_s": 10,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T07:22-07:00",
+     "from": "claude",
+     "chars": 166,
+     "asks": false,
+     "words": 28,
+     "read_s": 7,
+     "listen_s": 10,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
     }
    ],
-   "current_note": "10:05: parts one and two done (sky, ground), ^report(75) published; next: the Float builtins as JS's own in hazel-jit (float_mod as %), or the walls/tunnels/surface in the same buffer. Matthew also asked for a Gnome World tour report and a UI overhaul (planned next)."
+   "current_note": "07:34: 27 parts done to 0.0.208; left: houses, trees, items, draw(), HUD, lightning; how to draw them waits on ^ticket(919)'s call trial."
   },
   {
    "id": 909,
@@ -27026,10 +27161,20 @@
    ]
   }
  ],
- "next_ticket": 917,
- "current_ticket": 853,
- "current_note": "08:19: ^ticket(908): part one (the sky) done, ^report(75) published",
+ "next_ticket": 922,
+ "current_ticket": 919,
+ "current_note": "07:34: the call trial: Node test of trial/908-call's built library, then the birds by direct calls against the buffer",
  "closed_tickets": [
+  {
+   "id": 918,
+   "area": "Hazel reports: every series card's blurb at most 50 words, enforced",
+   "added": "2026-12-01",
+   "text": "Cap the series cards' blurbs at 50 words, rewrite the long ones, and make a long one impossible to publish.",
+   "source": "Matthew, 2026-12-01: \"let's enforce a word limit on the blurbs here: https://matthewhammer.org/hazel/reports/…",
+   "status": "done",
+   "closed": "2026-12-01",
+   "outcome": "Every series card's blurb at most 50 words: blurbs.json the one source, report builds and og_previews refuse a longer one; 61 rewritten, published"
+  },
   {
    "id": 912,
    "area": "hazeljs-examples: the other examples' numbers as Floats (use Float in), every answer the same, for more efficient numbers and a fairer comparison with plain JS",
@@ -34655,6 +34800,11 @@
   }
  ],
  "queue": [
+  919,
+  920,
+  921,
+  917,
+  908,
   853,
   858,
   859,
@@ -34701,7 +34851,7 @@
   852,
   889
  ],
- "current_since": "2026-11-29T14:29-07:00",
+ "current_since": "2026-12-01T07:34-07:00",
  "next_meeting": {
   "report": 66,
   "with": "Cyrus",
@@ -34714,8 +34864,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8632,
-  "words": 1979434,
+  "replies": 8633,
+  "words": 1979530,
   "read_hours_est": 138.6,
   "listen_hours_est": 206.2,
   "read_s_avg": 58,
@@ -35122,9 +35272,9 @@
     "chars": 499719
    },
    "2026-12-01": {
-    "replies": 33,
-    "words": 4673,
-    "chars": 27018
+    "replies": 34,
+    "words": 4769,
+    "chars": 27579
    }
   }
  },
