@@ -409,6 +409,22 @@
  ],
  "tickets": [
   {
+   "id": 923,
+   "area": "^report(79): the type system our JIT work and the npm package use, and what Modules II parts 1-3 (and beyond) would change",
+   "text": "<b>Survey what our Hazel for the jit and hazeljs uses of Hazel's types and modules now, how much the lack of Modules II parts 1-3 limits it, what we would do differently with them, and what else we would want (type parameters for real monad types).</b>",
+   "added": "2026-12-01",
+   "opened": "2026-12-01T10:10-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel",
+    "hazel-jit",
+    "report"
+   ],
+   "source": "Matthew, 2026-12-01: \"Let's create a report about the type system we are using for this JIT work, and the npm package. In particular, Cyrus talks about getting Modules II, parts 1--3 merged into dev soon. How much are we limited by not having those module features? What additional module features could and would help (type params for real monad types?) Please survey what we are doing now. What we would do differently, if Modules II parts 1--3 were assumed (e.g., in dev today), and what else we'd want, beyond those features.\"",
+   "progress": "2026-12-01: surveyed (#2493 part 1 approved and mergeable, #2494 and #2495 drafts, by Alexander; none in #2873/#2859/#2857; no type parameters through part 9); counted the drawing modules' repetition and separate builds."
+  },
+  {
    "id": 922,
    "area": "^report(78): Hazel's call, a host's method as an action: where it fits, what it does, how much of the JS-into-Hazel work it unlocks, with Hazel and its compiled JavaScript",
    "text": "<b>A report on the call feature (^ticket(919)'s trial): where it fits among the action builtins, what it does in the interpreter and the jit, how much of Gnome world's JavaScript it unlocks, the birds measured, and concrete examples of Hazel and the jit's JavaScript.</b>",
@@ -727,7 +743,28 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-01: \"Port the update next\"; \"if we need to extend our approach to mutable cells to other update effects, please consider that.\"",
-   "progress": "2026-12-01: tick() read; pebbles chosen first (no dice, reads mat/fix/wat, writes records, each pebble sees the ones before); tested that a list of page objects as [Obj(P)] is written in place (every field must already exist: a pebble's floor needs a value from the start). Paused for ^ticket(919), which decides how effects are done.\n2026-12-01 10:07: Matthew: \"back to Gnome World as 100% Hazel goal\", \"ok, continue\". The pebbles in Hazel: world/step/Pebbles.hz (Float, field cells on the page's own pebbles, each seeing those before it), pebbles' floor -1 from the start; node/pebbles-check.mjs: 2,400 steps over six worlds, every pebble's every field the same, exactly. A Balance choice (🪨, ?pebbles=act); 0.0.209 pushed to trial/908-ports, its checks running before main. Trap found: `fix` is a keyword."
+   "progress": "2026-12-01: tick() read; pebbles chosen first (no dice, reads mat/fix/wat, writes records, each pebble sees the ones before); tested that a list of page objects as [Obj(P)] is written in place (every field must already exist: a pebble's floor needs a value from the start). Paused for ^ticket(919), which decides how effects are done.\n2026-12-01 10:07: Matthew: \"back to Gnome World as 100% Hazel goal\", \"ok, continue\". The pebbles in Hazel: world/step/Pebbles.hz (Float, field cells on the page's own pebbles, each seeing those before it), pebbles' floor -1 from the start; node/pebbles-check.mjs: 2,400 steps over six worlds, every pebble's every field the same, exactly. A Balance choice (🪨, ?pebbles=act); 0.0.209 pushed to trial/908-ports, its checks running before main. Trap found: `fix` is a keyword.",
+   "log": [
+    {
+     "at": "2026-12-01T09:53-07:00",
+     "from": "matthew",
+     "chars": 44,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-01T09:54-07:00",
+     "from": "claude",
+     "chars": 2185,
+     "asks": false,
+     "words": 395,
+     "read_s": 100,
+     "listen_s": 148,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    }
+   ]
   },
   {
    "id": 919,
@@ -27578,7 +27615,7 @@
    ]
   }
  ],
- "next_ticket": 923,
+ "next_ticket": 924,
  "current_ticket": 920,
  "current_note": "10:07: the pebbles in Hazel, every pebble the same; 0.0.209's checks running; a report on the type system and Modules II being surveyed",
  "closed_tickets": [
@@ -35227,6 +35264,7 @@
   }
  ],
  "queue": [
+  923,
   920,
   922,
   919,
@@ -35291,10 +35329,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8654,
-  "words": 1984689,
+  "replies": 8656,
+  "words": 1984929,
   "read_hours_est": 139.0,
-  "listen_hours_est": 206.7,
+  "listen_hours_est": 206.8,
   "read_s_avg": 58,
   "listen_s_avg": 86,
   "days": {
@@ -35699,9 +35737,9 @@
     "chars": 499719
    },
    "2026-12-01": {
-    "replies": 55,
-    "words": 9928,
-    "chars": 57359
+    "replies": 57,
+    "words": 10168,
+    "chars": 58706
    }
   }
  },
