@@ -30586,192 +30586,6 @@
    "progress": "13:38 begun; 13:55 published WIP: https://matthewhammer.org/hazel/reports/082/ (design: try_act, construct + host, js_string/js_number/to_fixed, defined/field_or, obj_with; each its type, jit code, what it unblocks). Next: build them on trial/908-call (926 first)."
   },
   {
-   "id": 926,
-   "area": "Hazel: catch a host's exception in an action (try_act)",
-   "text": "<b>try_act(act, fallback)</b>: run the action; if a host call in it throws (not one of hazel-jit's own invalid operations), answer the fallback. Unblocks the canvas host's newCanvas and purgePictures (the browser refusing a canvas). trial/908-call: BuiltinsAct.re and HazelJit.re.",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T13:38-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": " 14:40: built on trial/908-call (f69f6611e9), served at build.hazel.org/trial/908-call/hazel-lib.js, tried in Node: answers as designed. Waiting on the merge into hazeljs (#2857) for the page.",
-   "log": [
-    {
-     "at": "2026-12-02T13:29-07:00",
-     "from": "claude",
-     "chars": 2631,
-     "asks": false,
-     "words": 451,
-     "read_s": 114,
-     "listen_s": 169,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:33-07:00",
-     "from": "matthew",
-     "chars": 10,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:33-07:00",
-     "from": "matthew",
-     "chars": 39,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:35-07:00",
-     "from": "claude",
-     "chars": 1344,
-     "asks": false,
-     "words": 234,
-     "read_s": 59,
-     "listen_s": 88,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:36-07:00",
-     "from": "matthew",
-     "chars": 68,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:37-07:00",
-     "from": "claude",
-     "chars": 2552,
-     "asks": true,
-     "words": 415,
-     "read_s": 105,
-     "listen_s": 156,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:38-07:00",
-     "from": "matthew",
-     "chars": 94,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:38-07:00",
-     "from": "matthew",
-     "chars": 129,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:38-07:00",
-     "from": "matthew",
-     "chars": 22,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:38-07:00",
-     "from": "claude",
-     "chars": 298,
-     "asks": false,
-     "words": 52,
-     "read_s": 13,
-     "listen_s": 20,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T13:48-07:00",
-     "from": "claude",
-     "chars": 4319,
-     "asks": true,
-     "words": 681,
-     "read_s": 172,
-     "listen_s": 255,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T15:01-07:00",
-     "from": "matthew",
-     "chars": 10,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 927,
-   "area": "Hazel: construct a host's objects (construct, host globals)",
-   "text": "<b>construct(c, args)</b> (JavaScript's new) and <b>host(name)</b> (a global, such as Map, Array, Proxy): new arrays and maps of the page's own, and the booklet's line canvas (a Proxy whose traps are callbacks). Unblocks build()'s fresh lists, lineCtx, the make hand-overs' arrays.",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T13:38-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": " 14:40: built on trial/908-call (f69f6611e9), served at build.hazel.org/trial/908-call/hazel-lib.js, tried in Node: answers as designed. Waiting on the merge into hazeljs (#2857) for the page."
-  },
-  {
-   "id": 928,
-   "area": "Hazel: numbers and strings as JavaScript writes and reads them",
-   "text": "<b>string_of_float</b> as JavaScript's String, a number read from a string as Number (hex with 0x), and toFixed: the cache keys, colours (hexRGB, groundCol), the HUD's numbers, without a page call.",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T13:38-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": " 14:40: built on trial/908-call (f69f6611e9), served at build.hazel.org/trial/908-call/hazel-lib.js, tried in Node: answers as designed. Waiting on the merge into hazeljs (#2857) for the page."
-  },
-  {
-   "id": 929,
-   "area": "Hazel: a field that may be missing or null",
-   "text": "<b>defined(o, name)</b> and reading with a default: the page's objects whose fields come and go (Clover's hop, a gnome's climbPack, a squirrel's angle, a lodge's river). Unblocks the update's drivers (gnomeStep, jellyStep, carpetStep, the squirrels', Clover's).",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T13:38-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": " 14:40: built on trial/908-call (f69f6611e9), served at build.hazel.org/trial/908-call/hazel-lib.js, tried in Node: answers as designed. Waiting on the merge into hazeljs (#2857) for the page."
-  },
-  {
-   "id": 930,
-   "area": "Hazel: copy an object with fields changed (spread)",
-   "text": "<b>obj_with(o, record)</b>: a new object with o's fields and the record's over them, as {...o, ...r}: the gnome's step answers copied back (S.g = {...g, climbPack}), the respawn, the tail's assign.",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T13:38-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": " 14:40: built on trial/908-call (f69f6611e9), served at build.hazel.org/trial/908-call/hazel-lib.js, tried in Node: answers as designed. Waiting on the merge into hazeljs (#2857) for the page."
-  },
-  {
    "id": 931,
    "area": "Gnome world: the making to 100% (build, the hand-overs, shapeSurface)",
    "text": "<b>The rest of making the world in Hazel</b>: build() itself (the order a world is made in), the make* hand-overs (Hazel building the answers' objects), shapeSurface's clear columns. Done today: rootSet, greatTree, village, pods (0.0.333-336).",
@@ -30799,13 +30613,92 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": ""
+   "progress": "15:34: the canvas host is Hazel's: draw/Canvas.hz (newCanvas, dropCanvas, the pool, purgePictures; 0.0.337, fixed 0.0.338) and draw/Line.hz (lineCtx, its colors' tests; 0.0.338), each held to the JavaScript by node/canvas-check.mjs and node/line-check.mjs, and trees and gnomes drawn through the line canvas give the same pixels both ways in a browser. Drawing's JavaScript left: about 2k (lineScene, stonesIn, groundCol, sway, carpetBob, ladderTree, hexRGB, three small consts)."
+  },
+  {
+   "id": 932,
+   "area": "hazel-jit: a host's object argument that is null or undefined has the boundary go through the other arguments without end",
+   "text": "<b>A part called with an Obj(T) argument that is null, undefined or a number</b> (draw/Canvas.hz drop(d, null)) has hazel-jit's boundary convert the other arguments deeply; an object that refers to itself (the page's world S) overflows the stack (OCaml Stack_overflow, thrown as an array). Found by 0.0.337's world run; the page hands an empty object instead (0.0.338). Fix it in the jit's boundary (hazel-jit, then merge up).",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T15:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel",
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
+   "progress": "15:34: reproduced in the browser pane (drop(d, null) with d.world = S overflows; with d.world acyclic, or the canvas {}, it does not) and in node/canvas-check.mjs (its world now refers to itself). Worked around in the page; the jit not yet changed."
+  },
+  {
+   "id": 933,
+   "area": "Hazel: the host builtins down the stack (cells-and-actions, hazel-jit)",
+   "text": "<b>try_act, try_catch, host, construct, defined, field_or, obj_with, js_string, js_number, to_fixed</b> are on hazeljs (#2857) only, cherry-picked from trial/908-call (their call and callback came by #2875). Their builtins' types belong on cells-and-actions (#2873) and their jit code on hazel-jit (#2859), merged up, as the stack's rule says.",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T15:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
+   "progress": "15:34: on hazeljs as 7fef30e66f (b40ef8cb04..7fef30e66f); the stack's lower branches not yet changed."
   }
  ],
- "next_ticket": 932,
- "current_ticket": 926,
- "current_note": "The nine builtins built and tried on trial/908-call; asking Matthew whether to merge them into hazeljs (#2857) so Gnome world can use them.",
+ "next_ticket": 934,
+ "current_ticket": 924,
+ "current_note": "Drawing to 100%: the canvas host is Hazel's (0.0.337-338); lineScene and the small helpers (about 2k) next; 0.0.338's CI running.",
  "closed_tickets": [
+  {
+   "id": 930,
+   "area": "Hazel: copy an object with fields changed (spread)",
+   "added": "2026-12-02",
+   "text": "obj_with(o, record)",
+   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\";…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "obj_with built and merged into hazeljs (#2857), tried in Node; the update's drivers (920) are its first users"
+  },
+  {
+   "id": 929,
+   "area": "Hazel: a field that may be missing or null",
+   "added": "2026-12-02",
+   "text": "defined(o, name)",
+   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\";…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "defined and field_or built, merged into hazeljs (#2857) and used: a canvas's fields that may be missing, a field read as it is where a host's undefined would be () (0.0.337-338)"
+  },
+  {
+   "id": 928,
+   "area": "Hazel: numbers and strings as JavaScript writes and reads them",
+   "added": "2026-12-02",
+   "text": "string_of_float",
+   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\";…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "js_string, js_number and to_fixed built, merged into hazeljs (#2857) and used: the pool's keys, a canvas's trouble note (0.0.337); the small helpers that need them are 924's"
+  },
+  {
+   "id": 927,
+   "area": "Hazel: construct a host's objects (construct, host globals)",
+   "added": "2026-12-02",
+   "text": "construct(c, args)",
+   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\";…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "host and construct built, merged into hazeljs (#2857) and used: the pool's lists (Array), the canvases (host document), the line canvas's Proxy (0.0.337-338)"
+  },
+  {
+   "id": 926,
+   "area": "Hazel: catch a host's exception in an action (try_act)",
+   "added": "2026-12-02",
+   "text": "try_act(act, fallback)",
+   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\";…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "try_act built, merged into hazeljs (#2857, with try_catch, which hands the handler the exception's message) and used: draw/Canvas.hz catches a browser refusing a canvas's context…"
+  },
   {
    "id": 921,
    "area": "^report(76): a tour of all the drawing code, after the current tour",
@@ -38461,14 +38354,11 @@
   }
  ],
  "queue": [
-  926,
-  927,
-  928,
-  929,
-  930,
-  920,
-  931,
   924,
+  932,
+  920,
+  933,
+  931,
   923,
   922,
   919,
@@ -38520,7 +38410,7 @@
   852,
   889
  ],
- "current_since": "2026-12-02T13:55-07:00",
+ "current_since": "2026-12-02T15:34-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -38534,7 +38424,7 @@
   },
   "since": "2026-08-27",
   "replies": 8812,
-  "words": 2026204,
+  "words": 2026482,
   "read_hours_est": 141.9,
   "listen_hours_est": 211.1,
   "read_s_avg": 58,
@@ -38947,8 +38837,8 @@
    },
    "2026-12-02": {
     "replies": 82,
-    "words": 21377,
-    "chars": 124045
+    "words": 21655,
+    "chars": 125720
    }
   }
  },
