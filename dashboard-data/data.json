@@ -30613,7 +30613,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": "15:34: the canvas host is Hazel's: draw/Canvas.hz (newCanvas, dropCanvas, the pool, purgePictures; 0.0.337, fixed 0.0.338) and draw/Line.hz (lineCtx, its colors' tests; 0.0.338), each held to the JavaScript by node/canvas-check.mjs and node/line-check.mjs, and trees and gnomes drawn through the line canvas give the same pixels both ways in a browser. Drawing's JavaScript left: about 2k (lineScene, stonesIn, groundCol, sway, carpetBob, ladderTree, hexRGB, three small consts)."
+   "progress": "15:34: the canvas host is Hazel's: draw/Canvas.hz (newCanvas, dropCanvas, the pool, purgePictures; 0.0.337, fixed 0.0.338) and draw/Line.hz (lineCtx, its colors' tests; 0.0.338), each held to the JavaScript by node/canvas-check.mjs and node/line-check.mjs, and trees and gnomes drawn through the line canvas give the same pixels both ways in a browser. Drawing's JavaScript left: about 2k (lineScene, stonesIn, groundCol, sway, carpetBob, ladderTree, hexRGB, three small consts). 15:53: 0.0.339-340: the small helpers by Hazel (draw/Small.hz: stones, ground colors, sway, carpet bob, ladder tree, painting budget; node/small-check.mjs, 7,718 answers the same); the 🌰 shares to a tenth (Matthew: \"add a decimal point so we show 99.7%\"). Left in drawing: lineScene (483) and two declarations of its state (124): 99.98%."
   },
   {
    "id": 932,
@@ -30643,11 +30643,25 @@
    ],
    "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
    "progress": "15:34: on hazeljs as 7fef30e66f (b40ef8cb04..7fef30e66f); the stack's lower branches not yet changed."
+  },
+  {
+   "id": 934,
+   "area": "Gnome world: Clover in the stone, and her digging",
+   "text": "<b>Clover, dashing, went into the gnomes' stone and stuck there, and her dig marks were not continuous.</b> The stone: fixed in 0.0.341 (a slope let a gnome on into the tile ahead in the air, where slope_at never lifts it). Her digging: pushing into diggable ground she hops at the wall and never digs (on foot, the gnome digs a continuous tunnel); a change to her hop is Matthew's call.",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T15:53-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+   "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call."
   }
  ],
- "next_ticket": 934,
+ "next_ticket": 935,
  "current_ticket": 924,
- "current_note": "Drawing to 100%: the canvas host is Hazel's (0.0.337-338); lineScene and the small helpers (about 2k) next; 0.0.338's CI running.",
+ "current_note": "Drawing to 100%: lineScene (try_finally builtin, then the port) and the two state declarations; Clover's digging (934) next, his call.",
  "closed_tickets": [
   {
    "id": 930,
@@ -38355,6 +38369,7 @@
  ],
  "queue": [
   924,
+  934,
   932,
   920,
   933,
@@ -38410,7 +38425,7 @@
   852,
   889
  ],
- "current_since": "2026-12-02T15:34-07:00",
+ "current_since": "2026-12-02T15:56-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
