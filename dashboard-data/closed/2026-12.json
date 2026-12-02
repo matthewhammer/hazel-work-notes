@@ -1,5 +1,31 @@
 [
  {
+  "id": 924,
+  "area": "Gnome world: the drawing's last 1% (the canvas host)",
+  "text": "<b>newCanvas, purgePictures, dropCanvas, lineCtx and lineScene</b> (about 7k): waiting on 926 (catching the browser refusing a canvas) and 927 (constructing the line canvas's Proxy); the small helpers (sway, carpetBob, hexRGB, groundCol) on 928 and a frame-cost judgement. Drawing reads 99% at 0.0.336.",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T13:38-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world",
+   "hazel"
+  ],
+  "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
+  "progress": "15:34: the canvas host is Hazel's: draw/Canvas.hz (newCanvas, dropCanvas, the pool, purgePictures; 0.0.337, fixed 0.0.338) and draw/Line.hz (lineCtx, its colors' tests; 0.0.338), each held to the JavaScript by node/canvas-check.mjs and node/line-check.mjs, and trees and gnomes drawn through the line canvas give the same pixels both ways in a browser. Drawing's JavaScript left: about 2k (lineScene, stonesIn, groundCol, sway, carpetBob, ladderTree, hexRGB, three small consts). 15:53: 0.0.339-340: the small helpers by Hazel (draw/Small.hz: stones, ground colors, sway, carpet bob, ladder tree, painting budget; node/small-check.mjs, 7,718 answers the same); the 🌰 shares to a tenth (Matthew: \"add a decimal point so we show 99.7%\"). Left in drawing: lineScene (483) and two declarations of its state (124): 99.98%.",
+  "closed": "2026-12-02",
+  "closed_at": "2026-12-02T16:30-07:00",
+  "outcome": "The drawing all Hazel at 0.0.342 (618k Hazel, 0 JavaScript): the canvas host (Canvas.hz), line art and its scenes (Line.hz, with try_catch and try_finally), the small helpers (Small.hz), each held to its JavaScript by a node check; CI 52 of 52 green; the cache declarations counted with their siblings among the helpers",
+  "metrics": {
+   "open_minutes": 173,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 930,
   "area": "Hazel: copy an object with fields changed (spread)",
   "text": "<b>obj_with(o, record)</b>: a new object with o's fields and the record's over them, as {...o, ...r}: the gnome's step answers copied back (S.g = {...g, climbPack}), the respawn, the tail's assign.",
@@ -426,6 +452,18 @@
     "words": 372,
     "read_s": 94,
     "listen_s": 140,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T16:03-07:00",
+    "from": "claude",
+    "chars": 185,
+    "asks": false,
+    "words": 29,
+    "read_s": 7,
+    "listen_s": 11,
     "model": "claude-opus-5-5",
     "effort": "high",
     "note": "from the transcripts"

@@ -764,7 +764,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-01: \"Port the update next\"; \"if we need to extend our approach to mutable cells to other update effects, please consider that.\"",
-   "progress": "2026-12-01: tick() read; pebbles chosen first (no dice, reads mat/fix/wat, writes records, each pebble sees the ones before); tested that a list of page objects as [Obj(P)] is written in place (every field must already exist: a pebble's floor needs a value from the start). Paused for ^ticket(919), which decides how effects are done.\n2026-12-01 10:07: Matthew: \"back to Gnome World as 100% Hazel goal\", \"ok, continue\". The pebbles in Hazel: world/step/Pebbles.hz (Float, field cells on the page's own pebbles, each seeing those before it), pebbles' floor -1 from the start; node/pebbles-check.mjs: 2,400 steps over six worlds, every pebble's every field the same, exactly. A Balance choice (🪨, ?pebbles=act); 0.0.209 pushed to trial/908-ports, its checks running before main. Trap found: `fix` is a keyword.\n2026-12-01 10:14: 0.0.209 on main (21b4053): world aot, pebbles check, the world save check and Pages green. Next of the update: boulders' JS around Boulder.hz, the smoke and sparks, beavers' easing. 2026-12-01 10:53: pebbles live at 0.0.209 (world/step/Pebbles.hz); boulders live at 0.0.210 (world/step/Boulders.hz: the whole step as an action on the page's boulders, answering wobbles/landings/hits for the page's sounds; node/boulders-check.mjs exact over 3,000 steps, 17 landings, 187 hits; CI green). ^report(77) revised at 0.0.210 with its blurb; fly-check's boulderJS slice fixed. Next: beavers, smoke and sparks, hurt and travel. 2026-12-01 11:25: caverns' bats and fish live at 0.0.211 (world/step/Caves.hz, ?cavelife=act; his yes to a dice ring shared with the JavaScript and sqrt for hypot; node/cavelife-check.mjs exact over 9,000 steps; CI green, all checks). ^report(77) revised at 0.0.211 with its blurb. Next: beavers, smoke and sparks, hurt, travel. 2026-12-01 afternoon: 0.0.213 carpet/jellyfish fixed (names declared twice since 0.0.205); 0.0.214 Clover dash, ?all=, CI world run both ways; 0.0.215-216 the balance switch; 0.0.217 roots in the step; CI runs green both ways (60 checkpoints) and the three-way run again (23 of 23); 0.0.218 parts built one at a time; 0.0.219 HUD background line, code panel lists drawing and update. ^report(77) rewritten (his title); ^report(80) new: 100% Hazel status, what's left, challenges, changes to Hazel.\n2026-12-01 later: boulders (0.0.210), caves' life (0.0.211), beavers (0.0.212, piles kept on the trees) ported, each with its CI check; the 🎛️ Mixture / 🟨 All JavaScript / 🌰 Most Hazel switch (0.0.215-0.0.225, applied in place with its own pinwheel); the CI world run, all JS against Most Hazel, every 200 steps the same. Left: hurt, travel, digging, the camera, smoke, coins.\n2026-12-02 00:45: next, by Matthew's order, the world update: hurt, travel, digging, the camera, smoke, coins, the creatures' steps; ETA told 3-5 h.\n2026-12-01 18:33: 0.0.251 pushed: the coins and rainbow clouds a step takes, in Hazel (world/step/Takes.hz): coins taken, rainbows gone and back, written in place; the page counts them and makes the sounds, sparks and bursts. node/takes-check.mjs: 10,800 steps, every field the same (in CI). Next: the vortex, then the folk's steps.\n2026-12-01 19:32: 0.0.252 vortex, 0.0.253 camera, 0.0.254 leaves, 0.0.255 hearts back (+ fix: 0.0.250 had stopped hearts coming back under Hazel). Making the world begun (his ask): world/make/Ground.hz, 0.0.260 land/stones/water, 0.0.261 places under ground (the page's die handed over and back), 0.0.263 rivers, 0.0.264 gems, boulders, slopes; 0.0.262 kept top Int16 (save bytes). node/make-check.mjs; in the page both levels' digests identical either way.\n2026-12-01 20:15: making the world (his ask, \"keep porting\", \"don't pause to ask again\"): 0.0.265-0.0.274, six programs in world/make (Ground, Caverns, Village, Finish, Plants, Wild): caverns and ponds, villages' tiles, great trees' ladders and bridges, the hand-placed level, the last scans, rabbits, river plants, villagers, the wild (frogs, insects, birds), the vortex. Hazel hands back lists of records (plain objects, exact numbers). Making 67% (HUD). Every release checked by node/make-check.mjs and in the page (both levels and new seeds: the whole world's digest the same either way). 2026-12-02: 0.0.275 the big trees' crowns as the world knows them (make/Crowns.hz: the climbing mask, the squirrels' ways; node/crowns-check.mjs), 0.0.276 a fallen tree's limbs and pieces (step/Fall.hz; node/fall-check.mjs). 0.0.277: modules of any size build in the page (lets regrouped into blocks; #2874's type chain still open). 0.0.278: the frogs' minds write the page's frogs in place (step/Frogs.hz; node/frogs-check.mjs), the first of the creatures' minds; 0.0.279 the wild bunnies' too (step/Bunnies.hz; node/bunnies-check.mjs). Reports 77 and 80 revised to 0.0.279 (Most Hazel 63%). Fixed: the fall, trees and make checks' page stand-ins, failing since 0.0.276/0.0.278 unseen. Left: build's own glue and the update's effects (sounds, words, new particles), which wait on call (hazelgrove/hazel#2875, needs Matthew's word to merge).\n\n2026-12-02 (06:00-08:00): 0.0.298-0.0.308. In Hazel: vortex/hurt/camera (Takes, Drift), the birds' step (step/Birds.hz, ducks and swans in place), Hazel MAKES OBJECTS (obj + call push: words, sparks, banners, rainbow bursts, leaves, chimney smoke, jellyfish bursts, a gem found and the party); the works drawn by Tunnels.hz from a per-tile grid (WK). Drawing cost (Matthew in Firefox: 77 ms drawing, 'maybe a memory leak', 'restarting helped'): node/draw-parts.mjs on his save found ~60 new canvases a second while digging; root patches repainted in place (0.0.302) and a 16 Mpx canvas pool (0.0.305) cut new canvases 85%. Update left: glue around the rules calls (gnome, carpet, jelly, tick) needs one program (#2874); null fields (Clover's hop). 2026-12-02 10:33: draw()'s own drawing all out of it, each with a Hazel twin held call for call: 0.0.315 the stair tree's hollow (draw/Hollow.hz), 0.0.316 the edge pointers, 0.0.317 the floating words and swimming marks (draw/Pointers.hz, node/pointers-check.mjs); 68% Hazel overall. draw()'s orchestration waits on the approach with Cyrus. 2026-12-02 PM: the frame (Frame.hz, 0.0.326), placing pictures (Sprites.hz, 0.0.327), the crowns' boxes (0.0.328), the step (Tick.hz, 0.0.329), honest filings (0.0.330-331), the picture cache (Cache.hz, 0.0.332), roots set (0.0.333), great trees (0.0.334), villages (0.0.335), pods (0.0.336); the bar: drawing 99%, update 81%, making 88%, all 71%. The rest waits on 926-930.",
+   "progress": "2026-12-01: tick() read; pebbles chosen first (no dice, reads mat/fix/wat, writes records, each pebble sees the ones before); tested that a list of page objects as [Obj(P)] is written in place (every field must already exist: a pebble's floor needs a value from the start). Paused for ^ticket(919), which decides how effects are done.\n2026-12-01 10:07: Matthew: \"back to Gnome World as 100% Hazel goal\", \"ok, continue\". The pebbles in Hazel: world/step/Pebbles.hz (Float, field cells on the page's own pebbles, each seeing those before it), pebbles' floor -1 from the start; node/pebbles-check.mjs: 2,400 steps over six worlds, every pebble's every field the same, exactly. A Balance choice (🪨, ?pebbles=act); 0.0.209 pushed to trial/908-ports, its checks running before main. Trap found: `fix` is a keyword.\n2026-12-01 10:14: 0.0.209 on main (21b4053): world aot, pebbles check, the world save check and Pages green. Next of the update: boulders' JS around Boulder.hz, the smoke and sparks, beavers' easing. 2026-12-01 10:53: pebbles live at 0.0.209 (world/step/Pebbles.hz); boulders live at 0.0.210 (world/step/Boulders.hz: the whole step as an action on the page's boulders, answering wobbles/landings/hits for the page's sounds; node/boulders-check.mjs exact over 3,000 steps, 17 landings, 187 hits; CI green). ^report(77) revised at 0.0.210 with its blurb; fly-check's boulderJS slice fixed. Next: beavers, smoke and sparks, hurt and travel. 2026-12-01 11:25: caverns' bats and fish live at 0.0.211 (world/step/Caves.hz, ?cavelife=act; his yes to a dice ring shared with the JavaScript and sqrt for hypot; node/cavelife-check.mjs exact over 9,000 steps; CI green, all checks). ^report(77) revised at 0.0.211 with its blurb. Next: beavers, smoke and sparks, hurt, travel. 2026-12-01 afternoon: 0.0.213 carpet/jellyfish fixed (names declared twice since 0.0.205); 0.0.214 Clover dash, ?all=, CI world run both ways; 0.0.215-216 the balance switch; 0.0.217 roots in the step; CI runs green both ways (60 checkpoints) and the three-way run again (23 of 23); 0.0.218 parts built one at a time; 0.0.219 HUD background line, code panel lists drawing and update. ^report(77) rewritten (his title); ^report(80) new: 100% Hazel status, what's left, challenges, changes to Hazel.\n2026-12-01 later: boulders (0.0.210), caves' life (0.0.211), beavers (0.0.212, piles kept on the trees) ported, each with its CI check; the 🎛️ Mixture / 🟨 All JavaScript / 🌰 Most Hazel switch (0.0.215-0.0.225, applied in place with its own pinwheel); the CI world run, all JS against Most Hazel, every 200 steps the same. Left: hurt, travel, digging, the camera, smoke, coins.\n2026-12-02 00:45: next, by Matthew's order, the world update: hurt, travel, digging, the camera, smoke, coins, the creatures' steps; ETA told 3-5 h.\n2026-12-01 18:33: 0.0.251 pushed: the coins and rainbow clouds a step takes, in Hazel (world/step/Takes.hz): coins taken, rainbows gone and back, written in place; the page counts them and makes the sounds, sparks and bursts. node/takes-check.mjs: 10,800 steps, every field the same (in CI). Next: the vortex, then the folk's steps.\n2026-12-01 19:32: 0.0.252 vortex, 0.0.253 camera, 0.0.254 leaves, 0.0.255 hearts back (+ fix: 0.0.250 had stopped hearts coming back under Hazel). Making the world begun (his ask): world/make/Ground.hz, 0.0.260 land/stones/water, 0.0.261 places under ground (the page's die handed over and back), 0.0.263 rivers, 0.0.264 gems, boulders, slopes; 0.0.262 kept top Int16 (save bytes). node/make-check.mjs; in the page both levels' digests identical either way.\n2026-12-01 20:15: making the world (his ask, \"keep porting\", \"don't pause to ask again\"): 0.0.265-0.0.274, six programs in world/make (Ground, Caverns, Village, Finish, Plants, Wild): caverns and ponds, villages' tiles, great trees' ladders and bridges, the hand-placed level, the last scans, rabbits, river plants, villagers, the wild (frogs, insects, birds), the vortex. Hazel hands back lists of records (plain objects, exact numbers). Making 67% (HUD). Every release checked by node/make-check.mjs and in the page (both levels and new seeds: the whole world's digest the same either way). 2026-12-02: 0.0.275 the big trees' crowns as the world knows them (make/Crowns.hz: the climbing mask, the squirrels' ways; node/crowns-check.mjs), 0.0.276 a fallen tree's limbs and pieces (step/Fall.hz; node/fall-check.mjs). 0.0.277: modules of any size build in the page (lets regrouped into blocks; #2874's type chain still open). 0.0.278: the frogs' minds write the page's frogs in place (step/Frogs.hz; node/frogs-check.mjs), the first of the creatures' minds; 0.0.279 the wild bunnies' too (step/Bunnies.hz; node/bunnies-check.mjs). Reports 77 and 80 revised to 0.0.279 (Most Hazel 63%). Fixed: the fall, trees and make checks' page stand-ins, failing since 0.0.276/0.0.278 unseen. Left: build's own glue and the update's effects (sounds, words, new particles), which wait on call (hazelgrove/hazel#2875, needs Matthew's word to merge).\n\n2026-12-02 (06:00-08:00): 0.0.298-0.0.308. In Hazel: vortex/hurt/camera (Takes, Drift), the birds' step (step/Birds.hz, ducks and swans in place), Hazel MAKES OBJECTS (obj + call push: words, sparks, banners, rainbow bursts, leaves, chimney smoke, jellyfish bursts, a gem found and the party); the works drawn by Tunnels.hz from a per-tile grid (WK). Drawing cost (Matthew in Firefox: 77 ms drawing, 'maybe a memory leak', 'restarting helped'): node/draw-parts.mjs on his save found ~60 new canvases a second while digging; root patches repainted in place (0.0.302) and a 16 Mpx canvas pool (0.0.305) cut new canvases 85%. Update left: glue around the rules calls (gnome, carpet, jelly, tick) needs one program (#2874); null fields (Clover's hop). 2026-12-02 10:33: draw()'s own drawing all out of it, each with a Hazel twin held call for call: 0.0.315 the stair tree's hollow (draw/Hollow.hz), 0.0.316 the edge pointers, 0.0.317 the floating words and swimming marks (draw/Pointers.hz, node/pointers-check.mjs); 68% Hazel overall. draw()'s orchestration waits on the approach with Cyrus. 2026-12-02 PM: the frame (Frame.hz, 0.0.326), placing pictures (Sprites.hz, 0.0.327), the crowns' boxes (0.0.328), the step (Tick.hz, 0.0.329), honest filings (0.0.330-331), the picture cache (Cache.hz, 0.0.332), roots set (0.0.333), great trees (0.0.334), villages (0.0.335), pods (0.0.336); the bar: drawing 99%, update 81%, making 88%, all 71%. The rest waits on 926-930. 16:27: his order: the update first, then the making (931), then the bot (935). 0.0.342: update 81% (91k Hazel, 21k JS in 40 functions: travel, waterTailHazel, bunniesStep, villagersStep, gnomeStep, jellyStep, ...).",
    "log": [
     {
      "at": "2026-12-01T09:53-07:00",
@@ -30620,21 +30620,6 @@
    "progress": ""
   },
   {
-   "id": 924,
-   "area": "Gnome world: the drawing's last 1% (the canvas host)",
-   "text": "<b>newCanvas, purgePictures, dropCanvas, lineCtx and lineScene</b> (about 7k): waiting on 926 (catching the browser refusing a canvas) and 927 (constructing the line canvas's Proxy); the small helpers (sway, carpetBob, hexRGB, groundCol) on 928 and a frame-cost judgement. Drawing reads 99% at 0.0.336.",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T13:38-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": "15:34: the canvas host is Hazel's: draw/Canvas.hz (newCanvas, dropCanvas, the pool, purgePictures; 0.0.337, fixed 0.0.338) and draw/Line.hz (lineCtx, its colors' tests; 0.0.338), each held to the JavaScript by node/canvas-check.mjs and node/line-check.mjs, and trees and gnomes drawn through the line canvas give the same pixels both ways in a browser. Drawing's JavaScript left: about 2k (lineScene, stonesIn, groundCol, sway, carpetBob, ladderTree, hexRGB, three small consts). 15:53: 0.0.339-340: the small helpers by Hazel (draw/Small.hz: stones, ground colors, sway, carpet bob, ladder tree, painting budget; node/small-check.mjs, 7,718 answers the same); the 🌰 shares to a tenth (Matthew: \"add a decimal point so we show 99.7%\"). Left in drawing: lineScene (483) and two declarations of its state (124): 99.98%."
-  },
-  {
    "id": 932,
    "area": "hazel-jit: a host's object argument that is null or undefined has the boundary go through the other arguments without end",
    "text": "<b>A part called with an Obj(T) argument that is null, undefined or a number</b> (draw/Canvas.hz drop(d, null)) has hazel-jit's boundary convert the other arguments deeply; an object that refers to itself (the page's world S) overflows the stack (OCaml Stack_overflow, thrown as an array). Found by 0.0.337's world run; the page hands an empty object instead (0.0.338). Fix it in the jit's boundary (hazel-jit, then merge up).",
@@ -30730,12 +30715,37 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 935,
+   "area": "Gnome world: the speed run's bot to 100% Hazel",
+   "text": "<b>The bot's JavaScript left (about 15k: botPlan, its moves, the speed run's timing) into Hazel</b>, each held to its JavaScript; after the update (920) and the making (931).",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T16:27-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-02: \"okay, let's do the world update, and world build next, followed by bot\"",
+   "progress": "16:27: queued after 920 and 931; the bot at 71% at 0.0.342."
   }
  ],
- "next_ticket": 935,
- "current_ticket": 924,
- "current_note": "Drawing to 100%: lineScene (try_finally builtin, then the port) and the two state declarations; Clover's digging (934) next, his call.",
+ "next_ticket": 936,
+ "current_ticket": 920,
+ "current_note": "The update to 100%: the drivers left (about 21k), one module and check at a time; then the making, then the bot.",
  "closed_tickets": [
+  {
+   "id": 924,
+   "area": "Gnome world: the drawing's last 1% (the canvas host)",
+   "added": "2026-12-02",
+   "text": "newCanvas, purgePictures, dropCanvas, lineCtx and lineScene",
+   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\";…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "The drawing all Hazel at 0.0.342 (618k Hazel, 0 JavaScript): the canvas host (Canvas.hz), line art and its scenes (Line.hz, with try_catch and try_finally), the small helpers…"
+  },
   {
    "id": 930,
    "area": "Hazel: copy an object with fields changed (spread)",
@@ -38441,12 +38451,12 @@
   }
  ],
  "queue": [
-  924,
+  920,
+  931,
+  935,
   934,
   932,
-  920,
   933,
-  931,
   923,
   922,
   919,
@@ -38498,7 +38508,7 @@
   852,
   889
  ],
- "current_since": "2026-12-02T15:56-07:00",
+ "current_since": "2026-12-02T16:27-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -38511,8 +38521,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8819,
-  "words": 2027330,
+  "replies": 8824,
+  "words": 2027952,
   "read_hours_est": 142.0,
   "listen_hours_est": 211.2,
   "read_s_avg": 58,
@@ -38924,9 +38934,9 @@
     "chars": 172171
    },
    "2026-12-02": {
-    "replies": 89,
-    "words": 22503,
-    "chars": 130691
+    "replies": 94,
+    "words": 23125,
+    "chars": 134359
    }
   }
  },
