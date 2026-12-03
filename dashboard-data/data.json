@@ -29788,49 +29788,6 @@
    "progress": "13:38 begun; 13:55 published WIP: https://matthewhammer.org/hazel/reports/082/ (design: try_act, construct + host, js_string/js_number/to_fixed, defined/field_or, obj_with; each its type, jit code, what it unblocks). Next: build them on trial/908-call (926 first)."
   },
   {
-   "id": 931,
-   "area": "Gnome world: the making to 100% (build, the hand-overs, shapeSurface)",
-   "text": "<b>The rest of making the world in Hazel</b>: build() itself (the order a world is made in), the make* hand-overs (Hazel building the answers' objects), shapeSurface's clear columns. Done today: rootSet, greatTree, village, pods (0.0.333-336).",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T13:38-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
-   "progress": " 17:15: next, his order: the making's 14k (build 6.5k, makeHand, shapeSurface, the make* hand-overs). 17:32: 0.0.351 build() itself (Build.hz), 0.0.352 the hand-overs (Hands.hz: land, under, rivers, gems, boulders, wet): the making's JavaScript 14.0k to 4.0k (caverns, ponds, finder, dry, shapeSurface, makeHand, setLevel, ensureRoots, riverAt, villagerAway, planLerp left).",
-   "log": [
-    {
-     "at": "2026-12-02T17:37-07:00",
-     "from": "claude",
-     "chars": 10031,
-     "asks": false,
-     "words": 1693,
-     "read_s": 427,
-     "listen_s": 635,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T19:22-07:00",
-     "from": "matthew",
-     "chars": 7,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-02T19:22-07:00",
-     "from": "matthew",
-     "chars": 51,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 932,
    "area": "hazel-jit: a host's object argument that is null or undefined has the boundary go through the other arguments without end",
    "text": "<b>A part called with an Obj(T) argument that is null, undefined or a number</b> (draw/Canvas.hz drop(d, null)) has hazel-jit's boundary convert the other arguments deeply; an object that refers to itself (the page's world S) overflows the stack (OCaml Stack_overflow, thrown as an array). Found by 0.0.337's world run; the page hands an empty object instead (0.0.338). Fix it in the jit's boundary (hazel-jit, then merge up).",
@@ -29928,42 +29885,299 @@
    ]
   },
   {
-   "id": 935,
-   "area": "Gnome world: the speed run's bot to 100% Hazel",
-   "text": "<b>The bot's JavaScript left (about 15k: botPlan, its moves, the speed run's timing) into Hazel</b>, each held to its JavaScript; after the update (920) and the making (931).",
+   "id": 936,
+   "area": "Gnome world: the 🧩 small game helpers to Hazel (the part misc)",
+   "text": "<b>Matthew: \"Let's try to convert that code to Hazel, after we categorize it more\"; \"make tickets, enqueue them, and then do them.\"</b> The small game helpers left in JavaScript (13k at 0.0.357): batch 1 done in 0.0.357 (step/Misc.hz, draw/Misc.hz: caveLife, holdRiver, dropStones, lerpOn/Off, tailToggle, skyLightning, skyClouds). Next: refile the painters' callers (housePaint, treesPaint, partyDraw) to glue and the loader's (letsIn, blockedSpec) to starting Hazel; then the picture strips, the views handed to parts, perches, rides, roots' dirty marks; per-tile ones folded into the Hazel parts that call them. <b>0.0.365:</b> batch 2 (the tail's wag, storminess, a great tree's lean and its ladder's, a house's door, a tree's reach, the tile size, perches) and the way's tile codes inside RunWay.hz; helpers refiled (glue, rides, starting Hazel, making): 5.9k left. <b>Crash 12-02 21:14:</b> batch 5's helpers (treeFields, dropChunk, dirtyRootsX/At, worksGridFrom, workSet, hasFinder) are back in step/Misc.hz, uncommitted; their wiring into world/app.js and the canvas, placed and roots checks was lost with the stash and needs redoing.",
    "added": "2026-12-02",
-   "opened": "2026-12-02T16:27-07:00",
+   "opened": "2026-12-02T20:22-07:00",
    "status": "open",
    "tags": [],
    "chips": [
-    "gnome world",
-    "hazel"
+    "gnome world"
    ],
-   "source": "Matthew, 2026-12-02: \"okay, let's do the world update, and world build next, followed by bot\"",
-   "progress": "16:27: queued after 920 and 931; the bot at 71% at 0.0.342.",
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+   "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call.",
    "log": [
     {
-     "at": "2026-12-02T16:26-07:00",
+     "at": "2026-12-02T20:18-07:00",
      "from": "matthew",
-     "chars": 70,
+     "chars": 165,
      "asks": false,
      "note": "from the transcripts"
     },
     {
-     "at": "2026-12-02T16:26-07:00",
+     "at": "2026-12-02T20:18-07:00",
      "from": "matthew",
-     "chars": 20,
+     "chars": 69,
      "asks": false,
      "note": "from the transcripts"
     },
     {
-     "at": "2026-12-02T16:26-07:00",
+     "at": "2026-12-02T20:18-07:00",
      "from": "claude",
-     "chars": 337,
+     "chars": 3143,
      "asks": false,
-     "words": 57,
-     "read_s": 14,
-     "listen_s": 21,
+     "words": 542,
+     "read_s": 137,
+     "listen_s": 203,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:18-07:00",
+     "from": "claude",
+     "chars": 163,
+     "asks": false,
+     "words": 28,
+     "read_s": 7,
+     "listen_s": 10,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:18-07:00",
+     "from": "claude",
+     "chars": 124,
+     "asks": false,
+     "words": 24,
+     "read_s": 6,
+     "listen_s": 9,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:19-07:00",
+     "from": "matthew",
+     "chars": 96,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:34-07:00",
+     "from": "matthew",
+     "chars": 45,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:34-07:00",
+     "from": "claude",
+     "chars": 128,
+     "asks": false,
+     "words": 23,
+     "read_s": 6,
+     "listen_s": 9,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:53-07:00",
+     "from": "claude",
+     "chars": 1722,
+     "asks": false,
+     "words": 298,
+     "read_s": 75,
+     "listen_s": 112,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:54-07:00",
+     "from": "matthew",
+     "chars": 40,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:54-07:00",
+     "from": "matthew",
+     "chars": 81,
+     "asks": false,
+     "note": "from the transcripts"
+    }
+   ]
+  },
+  {
+   "id": 937,
+   "area": "Gnome world: the 📋 constant tables to Hazel",
+   "text": "<b>Matthew: \"is it possible to port the data and tables to Hazel too?\" ... \"ok, good plan.\"</b> The plan: each constant table (ITEM, BIRD, TREE_LOOK, RIDES, CLOUD_DEPTHS, STRIP_T, ACT, ...) defined in Hazel and read by the page once Hazel is up; the JavaScript copy kept for the twins and the first moments, counted with the twins. The state (S, BOT, the tile arrays) stays. Dead ones (LIB_JIT, NO_HOP?) checked and deleted.",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T20:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+   "progress": "",
+   "log": [
+    {
+     "at": "2026-12-02T20:32-07:00",
+     "from": "matthew",
+     "chars": 101,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:34-07:00",
+     "from": "matthew",
+     "chars": 14,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:34-07:00",
+     "from": "claude",
+     "chars": 256,
+     "asks": false,
+     "words": 40,
+     "read_s": 10,
+     "listen_s": 15,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    }
+   ]
+  },
+  {
+   "id": 938,
+   "area": "Gnome world: the 🗺️ tour, agenda and about to Hazel",
+   "text": "The automated tour's stops (TOUR_STOPS), the agenda's drawing (agendaDraw, AGENDA), the heroes and about pages: 9k of page code, to Hazel as the HUD's drawing was (draw/Hud.hz style: calls replayed, DOM through host calls).",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T20:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+   "progress": "",
+   "log": []
+  },
+  {
+   "id": 939,
+   "area": "Gnome world: the 🎚️ Hazel/JS switches to Hazel",
+   "text": "⚙️ Balance and each part's 📦 box (hzHint 9.8k, BALANCE, applyBalance, refreshBalance, the part names), 42k: the menu's DOM built and kept by Hazel through host calls; the JavaScript kept only where the page needs it before Hazel is up.",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T20:34-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+   "progress": "",
+   "log": []
+  },
+  {
+   "id": 942,
+   "area": "Gnome world: input events as a Hazel type, routed in Hazel",
+   "text": "<b>Matthew: \"in the spirit of having a fully Hazel-based account of what we want to massage into a livelit, I want to capture a game-specific Hazel type for input events, and have routing logic in Hazel to handle them when updating game state\".</b> A sum type of the game's inputs (keys, the pad's buttons, touches, menu buttons) in Hazel; the page's listeners only turn the device's raw events into its values; Hazel's router decides what each does to the game's state. <b>Done so far:</b> 0.0.359, page/Input.hz: the Input type (Press/Release of Left, Right, Up, Down, Dig, Dash; Do of ToggleMap, Build, Mount, MountCarpet, Listen; LetGoAll), the keys, the on-screen pad, the build and mount buttons and the window's blur decoded into it, one router; 0.0.360, a game controller in play (padPlay; ListenOnly, Pause). Left: the controller's other modes (🎯 set, 🎓 teach, the ride screen, paused) and the touch controller.",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T20:37-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+   "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call.",
+   "log": [
+    {
+     "at": "2026-12-02T20:33-07:00",
+     "from": "claude",
+     "chars": 2282,
+     "asks": false,
+     "words": 400,
+     "read_s": 101,
+     "listen_s": 150,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:36-07:00",
+     "from": "matthew",
+     "chars": 730,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:36-07:00",
+     "from": "matthew",
+     "chars": 53,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:37-07:00",
+     "from": "matthew",
+     "chars": 34,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:37-07:00",
+     "from": "claude",
+     "chars": 153,
+     "asks": false,
+     "words": 25,
+     "read_s": 6,
+     "listen_s": 9,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    }
+   ]
+  },
+  {
+   "id": 943,
+   "area": "Gnome world: music as Hazel data (MIDI-like)",
+   "text": "<b>Matthew: \"we have music that it would be fun to see represented with hazel data types that describe MIDI sound data.\"</b> A Hazel type for the music: notes (pitch, start, length, velocity), tracks and their instruments, tempo and swing, sections of chords and lead lines; the chip's tunes (shared/chip.js TUNES, written as lines like \"c5 . e5 . g5 -\") as Hazel values, and the steps each song plays computed by Hazel (as stepsOf does); the WebAudio chip plays what Hazel hands it. Sound out itself stays JavaScript. <b>Done:</b> 0.0.362, world/sound/: Tunes.hz (the five tunes as Hazel values of Tune, written out from shared/chip.js by node/tunes-to-hazel.mjs), Music.hz (each played as Notes on every sixteenth: voice, MIDI keys, length, loudness, echo; the bands ska, funk, reggae, dub), the part 🎵 music (the chip plays Hazel's steps). node/music-check.mjs: 4177 notes, the same as the chip's own.",
+   "added": "2026-12-02",
+   "opened": "2026-12-02T20:37-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+   "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call.",
+   "log": [
+    {
+     "at": "2026-12-02T20:36-07:00",
+     "from": "matthew",
+     "chars": 53,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:37-07:00",
+     "from": "matthew",
+     "chars": 137,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:37-07:00",
+     "from": "matthew",
+     "chars": 34,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-02T20:37-07:00",
+     "from": "claude",
+     "chars": 160,
+     "asks": false,
+     "words": 29,
+     "read_s": 7,
+     "listen_s": 11,
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
@@ -29971,10 +30185,60 @@
    ]
   }
  ],
- "next_ticket": 936,
- "current_ticket": 931,
- "current_note": "The making to 100% (4.0k left at 0.0.352); then the bot (15.4k), then Clover's digging (934).",
+ "next_ticket": 945,
+ "current_ticket": 936,
+ "current_note": "21:09: ^ticket(944) closed (done); ^ticket(943) is next in the queue",
  "closed_tickets": [
+  {
+   "id": 944,
+   "area": "Gnome world: sound effects and the music's choice in Hazel",
+   "added": "2026-12-02",
+   "text": "Each sound effect (dig/sound.js and the world's: its tones, noise bursts and runs of notes) as a Hazel value the chip plays; which tune plays where (MUSIC by place, the DJ's choice, the dub when wet,…",
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "0.0.363 and 0.0.364 (CI green): which tune plays where (sound/Dj.hz: Place, the DJ as a state updated by a pure next answering Cues, mixed in by the page) and the sound effects as…"
+  },
+  {
+   "id": 941,
+   "area": "Gnome world: \"the page\" split by what it is; what stays JavaScript by nature",
+   "added": "2026-12-02",
+   "text": "Matthew: \"I would like to break apart 'the page: HUD, ...' into separate things, especially if some things can easily be ported to Hazel or already are, and some things cannot --- like some aspects of handling raw input, or sound.\"",
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "0.0.358 (CI green): the page split into the HUD, input, the rides and toggles, sound, menus, loading and files, and the tour's own code; notes for what stays JavaScript by nature…"
+  },
+  {
+   "id": 940,
+   "area": "Dashboard: Gnome world's progress toward 100% Hazel",
+   "added": "2026-12-02",
+   "text": "Matthew: \"keep the dashboard up to date with our progress towards 100% Hazel (or as much as possible).\"",
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "The dashboard's 🌰 section (update.py share_section_html, from the latest release's world/hazel-share.json): each category's Hazel and JavaScript, sorted most Hazel first, what…"
+  },
+  {
+   "id": 935,
+   "area": "Gnome world: the speed run's bot to 100% Hazel",
+   "added": "2026-12-02",
+   "text": "The bot's JavaScript left (about 15k: botPlan, its moves, the speed run's timing) into Hazel",
+   "source": "Matthew, 2026-12-02: \"okay, let's do the world update, and world build next, followed by bot\"",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "The speed run's bot at 100% Hazel at 0.0.355: the part runbot (step/Run.hz, RunEnd.hz, RunPlan.hz, RunWay.hz, four programs within the compile's stack); runbot check (4 worlds,…"
+  },
+  {
+   "id": 931,
+   "area": "Gnome world: the making to 100% (build, the hand-overs, shapeSurface)",
+   "added": "2026-12-02",
+   "text": "The rest of making the world in Hazel",
+   "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\";…",
+   "status": "done",
+   "closed": "2026-12-02",
+   "outcome": "The making at 100% Hazel at 0.0.354: make/Build.hz (build itself) and make/Hands.hz (its hand-overs, a level made by hand, the slopes, rivers, levels, villagers in water, roots);…"
+  },
   {
    "id": 920,
    "area": "Gnome world: the update around the rules, into Hazel, writing the page's objects in place (pebbles first)",
@@ -37700,8 +37964,11 @@
   }
  ],
  "queue": [
-  931,
-  935,
+  936,
+  942,
+  937,
+  938,
+  939,
   934,
   932,
   933,
@@ -37756,7 +38023,7 @@
   852,
   889
  ],
- "current_since": "2026-12-02T17:32-07:00",
+ "current_since": "2026-12-02T21:09-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -37769,10 +38036,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8826,
-  "words": 2029936,
-  "read_hours_est": 142.2,
-  "listen_hours_est": 211.5,
+  "replies": 8849,
+  "words": 2033714,
+  "read_hours_est": 142.4,
+  "listen_hours_est": 211.8,
   "read_s_avg": 58,
   "listen_s_avg": 86,
   "days": {
@@ -38182,9 +38449,9 @@
     "chars": 172171
    },
    "2026-12-02": {
-    "replies": 96,
-    "words": 25109,
-    "chars": 146206
+    "replies": 119,
+    "words": 28887,
+    "chars": 168250
    }
   }
  },
