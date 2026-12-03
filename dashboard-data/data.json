@@ -30859,7 +30859,7 @@
    "text": "<b>Review #2794</b> (https://github.com/hazelgrove/hazel/pull/2794, modules-ii/path-types): Modules II part 1b: types shown through module paths. +876/-174, draft.",
    "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
    "log": [],
-   "progress": "NOTES: started 13:18; verdict, what was checked, and what to mention when approving go here."
+   "progress": "NOTES (13:37): #2794 at 99081f99d1, CI green. Verdict: changes requested, small. The six 11-03 inline comments addressed (fixes now e5c4a903b0, fbce5e7550, 40065e4456, e137c95ea2). CONFIRMED on the preview: a case arm's binder path leaks: fun m -> case m | n => (n.x : n.T) end, then a later n, gives 'n.T inconsistent with Int' (the fun version: no problems); with the later n's T = Int and a Bool module passed: no errors, evaluates true + 1 (branch_fresh_syn, Statics.re:2692, uses raw arm types). CONFIRMED: extend_ctx (Typ.re:1408) closes a shadowed root only for a signature type, so g : ? -> Bool (part 1's code). Nits from reading: avoid catch-alls, unreachable free_vars arm, docs/modules.md:255. Draft: scratchpad review-2794.md."
   },
   {
    "id": 952,
