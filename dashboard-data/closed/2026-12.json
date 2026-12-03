@@ -1,5 +1,598 @@
 [
  {
+  "id": 945,
+  "area": "Gnome world: a release's precompiled parts lag its page by ~2 minutes",
+  "text": "Each release goes live about 2 minutes before the parts aot job's commit of world/parts-aot.json does (0.0.367: page 07:33:10, parts 07:35:06 MST). A page loaded in between, for instance by taking the \"newer version\" offer at once, JIT-compiles the changed parts itself: Matthew's 07:45 screenshot, misc 48 of 63, 10.8 s, 40 fps, worst frame 289 ms. Not a cache: sw.js is network-first and parts-aot.json is fetched no-cache. Proposed fix: shared/offline.js offers a newer version only once the live parts-aot.json was compiled for it (the aot job writes the version it compiled into the file). <b>Blocked on Matthew:</b> asked 07:47, \"hold the newer-version offer until the precompiled parts catch up?\" <b>Matthew, 12-03 ~08:30:</b> yes, hold it.",
+  "added": "2026-12-03",
+  "opened": "2026-12-03T07:47-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-03 07:45, with a screenshot of 0.0.367 JIT-compiling misc: \"have you published a new version recently? eta to do so?\"",
+  "progress": "",
+  "log": [
+   {
+    "at": "2026-12-03T07:45-07:00",
+    "from": "matthew",
+    "chars": 56,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T07:46-07:00",
+    "from": "claude",
+    "chars": 1441,
+    "asks": true,
+    "words": 255,
+    "read_s": 64,
+    "listen_s": 96,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-03",
+  "closed_at": "2026-12-03T09:12-07:00",
+  "outcome": "0.0.376: the 🆕 offer waits (five minutes at most) until world/parts-aot-version.json, written by the parts aot job each run, names the new version (window.HazelReadyFor in Gnome world; shared/offline.js asks it); the job's rebase now keeps its own files (two runs had collided on the new file)",
+  "metrics": {
+   "open_minutes": 85,
+   "matthew_messages": 1,
+   "questions_to_matthew": 1,
+   "chars_exchanged": 1497,
+   "tokens_est": 374,
+   "sync_minutes_est": 1.0,
+   "replies": 1,
+   "claude_words": 255,
+   "read_minutes_est": 1.1,
+   "listen_minutes_est": 1.6,
+   "read_s_avg": 64,
+   "listen_s_avg": 96,
+   "models": {
+    "Opus 5.5 · Xhigh": 1.0
+   }
+  }
+ },
+ {
+  "id": 944,
+  "area": "Gnome world: sound effects and the music's choice in Hazel",
+  "text": "Each sound effect (dig/sound.js and the world's: its tones, noise bursts and runs of notes) as a Hazel value the chip plays; which tune plays where (MUSIC by place, the DJ's choice, the dub when wet, the crossfade) decided in Hazel from the game's state, routed as the input events are (^ticket(942)). <b>Done (which tune plays where):</b> 0.0.363, world/sound/Dj.hz: Place, the DJ as a state (Dj) updated each step by a pure next answering Cues (Mix of a tune, its dub); the page keeps the DJ and mixes the Cues in. Checked over 3000 steps. <b>Left:</b> the sound effects (dig/sound.js's SFX) as Hazel values.",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T20:37-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+  "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call.",
+  "log": [
+   {
+    "at": "2026-12-02T20:36-07:00",
+    "from": "matthew",
+    "chars": 53,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:37-07:00",
+    "from": "matthew",
+    "chars": 34,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:38-07:00",
+    "from": "claude",
+    "chars": 237,
+    "asks": false,
+    "words": 41,
+    "read_s": 10,
+    "listen_s": 15,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:39-07:00",
+    "from": "matthew",
+    "chars": 171,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:40-07:00",
+    "from": "matthew",
+    "chars": 119,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:40-07:00",
+    "from": "claude",
+    "chars": 371,
+    "asks": false,
+    "words": 64,
+    "read_s": 16,
+    "listen_s": 24,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:40-07:00",
+    "from": "claude",
+    "chars": 111,
+    "asks": false,
+    "words": 19,
+    "read_s": 5,
+    "listen_s": 7,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:41-07:00",
+    "from": "claude",
+    "chars": 483,
+    "asks": false,
+    "words": 82,
+    "read_s": 21,
+    "listen_s": 31,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:42-07:00",
+    "from": "claude",
+    "chars": 183,
+    "asks": false,
+    "words": 29,
+    "read_s": 7,
+    "listen_s": 11,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:43-07:00",
+    "from": "matthew",
+    "chars": 294,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:43-07:00",
+    "from": "matthew",
+    "chars": 174,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:43-07:00",
+    "from": "claude",
+    "chars": 197,
+    "asks": false,
+    "words": 40,
+    "read_s": 10,
+    "listen_s": 15,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:46-07:00",
+    "from": "claude",
+    "chars": 1108,
+    "asks": false,
+    "words": 178,
+    "read_s": 45,
+    "listen_s": 67,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:47-07:00",
+    "from": "matthew",
+    "chars": 223,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:47-07:00",
+    "from": "matthew",
+    "chars": 90,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:47-07:00",
+    "from": "claude",
+    "chars": 254,
+    "asks": false,
+    "words": 43,
+    "read_s": 11,
+    "listen_s": 16,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:47-07:00",
+    "from": "claude",
+    "chars": 125,
+    "asks": false,
+    "words": 20,
+    "read_s": 5,
+    "listen_s": 8,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-02",
+  "closed_at": "2026-12-02T21:09-07:00",
+  "outcome": "0.0.363 and 0.0.364 (CI green): which tune plays where (sound/Dj.hz: Place, the DJ as a state updated by a pure next answering Cues, mixed in by the page) and the sound effects as Hazel values (sound/Sfx.hz: 30 effects as Tones, Hisses and Runs of MIDI notes, played from data by DigSound.events); the dig's own two stay JavaScript (a count shared with the music's drum fill)",
+  "metrics": {
+   "open_minutes": 32,
+   "matthew_messages": 8,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 4227,
+   "tokens_est": 1056,
+   "sync_minutes_est": 11.0,
+   "replies": 9,
+   "claude_words": 516,
+   "read_minutes_est": 2.2,
+   "listen_minutes_est": 3.2,
+   "read_s_avg": 14,
+   "listen_s_avg": 22,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
+  "id": 941,
+  "area": "Gnome world: \"the page\" split by what it is; what stays JavaScript by nature",
+  "text": "<b>Matthew: \"I would like to break apart 'the page: HUD, ...' into separate things, especially if some things can easily be ported to Hazel or already are, and some things cannot --- like some aspects of handling raw input, or sound.\"</b> The page's 96k split in the HUD's 🌰 bubble: raw input, the input's meaning, sound, saves and files, menus, the HUD's drawing, the Hazel/JS switch; and a group that stays JavaScript by nature (loading Hazel, the switch, the device's raw events, audio out, files).",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T20:37-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+  "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call.",
+  "log": [
+   {
+    "at": "2026-12-02T20:36-07:00",
+    "from": "matthew",
+    "chars": 730,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:36-07:00",
+    "from": "matthew",
+    "chars": 53,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:37-07:00",
+    "from": "matthew",
+    "chars": 34,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:37-07:00",
+    "from": "claude",
+    "chars": 153,
+    "asks": false,
+    "words": 25,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-02",
+  "closed_at": "2026-12-02T20:47-07:00",
+  "outcome": "0.0.358 (CI green): the page split into the HUD, input, the rides and toggles, sound, menus, loading and files, and the tour's own code; notes for what stays JavaScript by nature (raw input listeners, audio out, fetch and files, loading Hazel)",
+  "metrics": {
+   "open_minutes": 11,
+   "matthew_messages": 3,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 970,
+   "tokens_est": 242,
+   "sync_minutes_est": 1.0,
+   "replies": 1,
+   "claude_words": 25,
+   "read_minutes_est": 0.1,
+   "listen_minutes_est": 0.1,
+   "read_s_avg": 6,
+   "listen_s_avg": 9,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
+  "id": 940,
+  "area": "Dashboard: Gnome world's progress toward 100% Hazel",
+  "text": "<b>Matthew: \"keep the dashboard up to date with our progress towards 100% Hazel (or as much as possible).\"</b> A section on the dashboard from hazeljs-examples' world/hazel-share.json: each category's Hazel and JavaScript, what is left, and what stays JavaScript by nature; rebuilt by update.py from the latest release, so each release shows.",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T20:37-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+  "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call.",
+  "log": [
+   {
+    "at": "2026-12-02T20:30-07:00",
+    "from": "claude",
+    "chars": 5149,
+    "asks": false,
+    "words": 902,
+    "read_s": 227,
+    "listen_s": 338,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:36-07:00",
+    "from": "matthew",
+    "chars": 730,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:36-07:00",
+    "from": "matthew",
+    "chars": 53,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:37-07:00",
+    "from": "matthew",
+    "chars": 34,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:37-07:00",
+    "from": "claude",
+    "chars": 153,
+    "asks": false,
+    "words": 25,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-02",
+  "closed_at": "2026-12-02T20:47-07:00",
+  "outcome": "The dashboard's 🌰 section (update.py share_section_html, from the latest release's world/hazel-share.json): each category's Hazel and JavaScript, sorted most Hazel first, what stays JavaScript by nature, and the mix bar of all the code (Hazel gold, JavaScript blue); rebuilt after each release",
+  "metrics": {
+   "open_minutes": 11,
+   "matthew_messages": 3,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 6119,
+   "tokens_est": 1529,
+   "sync_minutes_est": 7.0,
+   "replies": 2,
+   "claude_words": 927,
+   "read_minutes_est": 3.9,
+   "listen_minutes_est": 5.8,
+   "read_s_avg": 116,
+   "listen_s_avg": 174,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
+  "id": 935,
+  "area": "Gnome world: the speed run's bot to 100% Hazel",
+  "text": "<b>The bot's JavaScript left (about 15k: botPlan, its moves, the speed run's timing) into Hazel</b>, each held to its JavaScript; after the update (920) and the making (931).",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T16:27-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world",
+   "hazel"
+  ],
+  "source": "Matthew, 2026-12-02: \"okay, let's do the world update, and world build next, followed by bot\"",
+  "progress": "16:27: queued after 920 and 931; the bot at 71% at 0.0.342.",
+  "log": [
+   {
+    "at": "2026-12-02T16:26-07:00",
+    "from": "matthew",
+    "chars": 70,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T16:26-07:00",
+    "from": "matthew",
+    "chars": 20,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T16:26-07:00",
+    "from": "claude",
+    "chars": 337,
+    "asks": false,
+    "words": 57,
+    "read_s": 14,
+    "listen_s": 21,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-02",
+  "closed_at": "2026-12-02T20:22-07:00",
+  "outcome": "The speed run's bot at 100% Hazel at 0.0.355: the part runbot (step/Run.hz, RunEnd.hz, RunPlan.hz, RunWay.hz, four programs within the compile's stack); runbot check (4 worlds, 234 states, 4145 calls the same); timeSpeedRun filed with the checks; CI green (62 runs)",
+  "metrics": {
+   "open_minutes": 235,
+   "matthew_messages": 2,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 427,
+   "tokens_est": 106,
+   "sync_minutes_est": 0.0,
+   "replies": 1,
+   "claude_words": 57,
+   "read_minutes_est": 0.2,
+   "listen_minutes_est": 0.3,
+   "read_s_avg": 14,
+   "listen_s_avg": 21,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
+  "id": 931,
+  "area": "Gnome world: the making to 100% (build, the hand-overs, shapeSurface)",
+  "text": "<b>The rest of making the world in Hazel</b>: build() itself (the order a world is made in), the make* hand-overs (Hazel building the answers' objects), shapeSurface's clear columns. Done today: rootSet, greatTree, village, pods (0.0.333-336).",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T13:38-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world",
+   "hazel"
+  ],
+  "source": "Matthew, 2026-12-02: \"Work on those features --- make a WIP report with a design and move forward while I read that\"; \"update the dashboard too\"; \"create tickets and enqueue them for what we are planning, and what we are doing\"",
+  "progress": " 17:15: next, his order: the making's 14k (build 6.5k, makeHand, shapeSurface, the make* hand-overs). 17:32: 0.0.351 build() itself (Build.hz), 0.0.352 the hand-overs (Hands.hz: land, under, rivers, gems, boulders, wet): the making's JavaScript 14.0k to 4.0k (caverns, ponds, finder, dry, shapeSurface, makeHand, setLevel, ensureRoots, riverAt, villagerAway, planLerp left).",
+  "log": [
+   {
+    "at": "2026-12-02T17:37-07:00",
+    "from": "claude",
+    "chars": 10031,
+    "asks": false,
+    "words": 1693,
+    "read_s": 427,
+    "listen_s": 635,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:22-07:00",
+    "from": "matthew",
+    "chars": 7,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:22-07:00",
+    "from": "matthew",
+    "chars": 51,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:30-07:00",
+    "from": "claude",
+    "chars": 1936,
+    "asks": false,
+    "words": 312,
+    "read_s": 79,
+    "listen_s": 117,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:33-07:00",
+    "from": "claude",
+    "chars": 259,
+    "asks": false,
+    "words": 45,
+    "read_s": 11,
+    "listen_s": 17,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:34-07:00",
+    "from": "matthew",
+    "chars": 24,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:38-07:00",
+    "from": "matthew",
+    "chars": 14,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:38-07:00",
+    "from": "claude",
+    "chars": 22,
+    "asks": false,
+    "words": 3,
+    "read_s": 1,
+    "listen_s": 1,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T19:40-07:00",
+    "from": "claude",
+    "chars": 926,
+    "asks": false,
+    "words": 158,
+    "read_s": 40,
+    "listen_s": 59,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-02",
+  "closed_at": "2026-12-02T20:10-07:00",
+  "outcome": "The making at 100% Hazel at 0.0.354: make/Build.hz (build itself) and make/Hands.hz (its hand-overs, a level made by hand, the slopes, rivers, levels, villagers in water, roots); hands, build and make checks; CI green (61 runs + the make check's fix)",
+  "metrics": {
+   "open_minutes": 392,
+   "matthew_messages": 4,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 13270,
+   "tokens_est": 3317,
+   "sync_minutes_est": 18.0,
+   "replies": 5,
+   "claude_words": 2211,
+   "read_minutes_est": 9.3,
+   "listen_minutes_est": 13.8,
+   "read_s_avg": 112,
+   "listen_s_avg": 166,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
   "id": 920,
   "area": "Gnome world: the update around the rules, into Hazel, writing the page's objects in place (pebbles first)",
   "text": "<b>Port the JavaScript around the Hazel rules each step (pebbles, boulders, beavers, smoke, coins, hurt, travel...), each held to the JavaScript, using Obj(T) field cells to write the page's own records in place.</b>",

@@ -29828,7 +29828,7 @@
     "gnome world"
    ],
    "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
-   "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call.",
+   "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call. 12-03 09:3x: measured on GitHub (world-run, dry pockets): pushing → on foot 6 of 6 dug; on Clover 0 → 6 of 6 after the fix; dashing on Clover, every tile in turn (211-222). Two causes: she hopped whenever she moved on the ground, so the step's side dig (ground only) never fired (fix: no hop with diggable ground just ahead, Ride.pre wall); and climbing across went at the pad's dx x 210, her dash making 1260 a step, so she skipped tiles (fix: climbing at climbing speed, World.hz and plain.js). Released in 0.0.377.",
    "log": [
     {
      "at": "2026-12-02T15:43-07:00",
@@ -30435,45 +30435,50 @@
    ]
   },
   {
-   "id": 945,
-   "area": "Gnome world: a release's precompiled parts lag its page by ~2 minutes",
-   "text": "Each release goes live about 2 minutes before the parts aot job's commit of world/parts-aot.json does (0.0.367: page 07:33:10, parts 07:35:06 MST). A page loaded in between, for instance by taking the \"newer version\" offer at once, JIT-compiles the changed parts itself: Matthew's 07:45 screenshot, misc 48 of 63, 10.8 s, 40 fps, worst frame 289 ms. Not a cache: sw.js is network-first and parts-aot.json is fetched no-cache. Proposed fix: shared/offline.js offers a newer version only once the live parts-aot.json was compiled for it (the aot job writes the version it compiled into the file). <b>Blocked on Matthew:</b> asked 07:47, \"hold the newer-version offer until the precompiled parts catch up?\" <b>Matthew, 12-03 ~08:30:</b> yes, hold it.",
+   "id": 946,
+   "area": "Gnome world: the glue between the page and Hazel, compressed or redesigned at the campaign's fixed point",
+   "text": "The page's side of calling Hazel is 0.152M of JavaScript (451 functions at 0.0.376): ~70k dispatchers and call adapters (every part switchable with its JS twin), ~41k building parts (specs, holders, keysInstall, drawPortsBuild), ~26k tables handed to Hazel (drawsOf, buildsOf...), ~13k replaying draw buffers (replayCalls 9.8k), ~3k switch checks. Matthew, 12-03: \"we can compress/redesign the glue when we reach a fixed point on the campaign to maximal Hazel\". Ways it goes: retire a trusted part's JS twin (its dispatchers and switch go), merge small parts into fewer programs (build specs and holders go), draw parts calling the canvas directly now that Hazel calls host functions (the replay goes).",
    "added": "2026-12-03",
-   "opened": "2026-12-03T07:47-07:00",
+   "opened": "2026-12-03T09:20-07:00",
    "status": "open",
    "tags": [],
    "chips": [
     "gnome world"
    ],
-   "source": "Matthew, 2026-12-03 07:45, with a screenshot of 0.0.367 JIT-compiling misc: \"have you published a new version recently? eta to do so?\"",
+   "source": "Matthew, 2026-12-03: \"why is there so much glue code?\" ... \"we can compress/redesign the glue when we reach a fixed point on the campaign to maximal Hazel\"",
    "progress": "",
-   "log": [
-    {
-     "at": "2026-12-03T07:45-07:00",
-     "from": "matthew",
-     "chars": 56,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-03T07:46-07:00",
-     "from": "claude",
-     "chars": 1441,
-     "asks": true,
-     "words": 255,
-     "read_s": 64,
-     "listen_s": 96,
-     "model": "claude-opus-5-5",
-     "effort": "xhigh",
-     "note": "from the transcripts"
-    }
-   ]
+   "log": []
+  },
+  {
+   "id": 947,
+   "area": "Gnome world: the HUD's JavaScript to Hazel (0.0285M left)",
+   "text": "Matthew, 12-03: \"let's focus on HUD first\". The HUD row's JavaScript left at 0.0.376 (0.0285M; most of its drawing is already draw/Hud.hz): hud, shareBubble, frameBody, drawStatus, hazelShareBy, drawPerf, cellWords, drawPortsNote, SHARE_CATS and the rest, to Hazel as the drawing went (calls replayed, DOM through host calls), each with its JS twin and a check, both ways the same. Scope (Matthew, 12-03): saves and file I/O are not part of it for now (the livelit version will use something else, not files); menus next if they seem doable (wanted as livelits too). How close, at ~09:20: ~17k moved this morning (~7k an hour); without saves and files, ~80k can still move (the HUD ~20k, the switches' menu and hints ~17k, menus ~13k, the tour ~12k, data tables ~9k, the rest ~10k): 11-17 hours of session work.",
+   "added": "2026-12-03",
+   "opened": "2026-12-03T09:25-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-03: \"let's focus on HUD first, recall that saves and file I/O are not part of our scope for now. not sure about the menu system yet, but if it seems doable, let's do it. It'll be something we want as livelits, eventually, too.\"",
+   "progress": "12-03 ~09:40 survey (0.0.377): draw/Hud.hz already draws the map marks, banner, status, cell, air, notes and the 📊 box (twins hudMapMarksJS ... perfBoxJS). JavaScript left in the HUD row (0.0285M): hud 4.7k (the frame's HUD, orchestrating), shareBubble 3.6k (the 🌰 bubble's drawing), frameBody 2.2k, hazelShareBy 2.2k (the share by category: data logic, a good first port), drawStatus 2.1k and cellWords 1.4k (the status line's and the cell's words: text logic), drawPerf 1.8k, drawPortsNote 1.1k, SHARE_CATS 0.9k (data), hazelShare 0.9k, readNote 0.7k, hudMap 0.6k, notes (hazelPartsNote, waterNote, powerNote, gemWords), layout (hudPlace, hudBox, timedDraw). Plan: first the pure logic (hazelShareBy with SHARE_CATS, cellWords, drawStatus's texts, the notes) into draw/Hud.hz or a page module with twins and a node check; then the bubble's and perf drawing as Hud.hz draws (calls replayed); hud/frameBody last (orchestration). Watch the HUD part's top-level lets (keep definitions short: see the input program's stack lesson).",
+   "log": []
   }
  ],
  "next_ticket": 945,
- "current_ticket": 942,
+ "current_ticket": 934,
  "current_note": "21:09: ^ticket(944) closed (done); ^ticket(943) is next in the queue",
  "closed_tickets": [
+  {
+   "id": 945,
+   "area": "Gnome world: a release's precompiled parts lag its page by ~2 minutes",
+   "added": "2026-12-03",
+   "text": "Each release goes live about 2 minutes before the parts aot job's commit of world/parts-aot.json does (0.0.367: page 07:33:10, parts 07:35:06 MST). A page loaded in between, for instance by taking…",
+   "source": "Matthew, 2026-12-03 07:45, with a screenshot of 0.0.367 JIT-compiling misc: \"have you published a new version recently?…",
+   "status": "done",
+   "closed": "2026-12-03",
+   "outcome": "0.0.376: the 🆕 offer waits (five minutes at most) until world/parts-aot-version.json, written by the parts aot job each run, names the new version (window.HazelReadyFor in Gnome…"
+  },
   {
    "id": 944,
    "area": "Gnome world: sound effects and the music's choice in Hazel",
@@ -38249,8 +38254,8 @@
   }
  ],
  "queue": [
-  945,
   934,
+  947,
   936,
   942,
   937,
@@ -38307,7 +38312,8 @@
   700,
   863,
   852,
-  889
+  889,
+  946
  ],
  "current_since": "2026-12-02T21:09-07:00",
  "next_meeting": {
