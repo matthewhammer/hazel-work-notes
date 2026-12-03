@@ -479,15 +479,15 @@ def share_section_html():
             pct = 100 * hz / max(1, hz + js)
             return (f'<tr><td>{e(label)}</td><td class="num">{pct:.1f}%</td><td><span style="display:inline-block;width:{1.6 * pct:.0f}px;height:8px;background:#c8a24a"></span>'
                     f'<span style="display:inline-block;width:{1.6 * (100 - pct):.0f}px;height:8px;background:#444"></span></td>'
-                    f'<td class="num">{hz / 1000:.0f}k</td><td class="num">{js / 1000:.1f}k</td><td style="white-space:nowrap">{mix_bar(key, order, key == "*all*")}</td><td>{e(note)}</td></tr>')
+                    f'<td class="num">{hz / 1e6:.3f}M</td><td class="num">{js / 1e6:.3f}M</td><td style="white-space:nowrap">{mix_bar(key, order, key == "*all*")}</td><td>{e(note)}</td></tr>')
         order = sorted([(k, lab) for k, lab in SHARE_CATS if k != "glue"], key=lambda kl: -(by.get(kl[0], [0, 0])[0] / max(1, sum(by.get(kl[0], [0, 0])))))   # (Matthew: the partly Hazel above the 0%: most Hazel first, ties as listed)
         glue = by.get("glue", [0, 0])[1]
         bar_order = order + [("glue", "🔌 calling Hazel")]   # (the glue's JavaScript in every row's bar, last, as in the game's bubble)
         glue_row = (f'<tr><td>🔌 calling Hazel, the glue between them (goal: none)</td><td class="num">{100 * glue / max(1, hz_all + js_all):.1f}%</td><td></td>'
-                    f'<td class="num">0k</td><td class="num">{glue / 1000:.1f}k</td><td style="white-space:nowrap">{mix_bar("glue", bar_order)}</td><td>its share of all the code running, counted in the line below</td></tr>')
+                    f'<td class="num">0.000M</td><td class="num">{glue / 1e6:.3f}M</td><td style="white-space:nowrap">{mix_bar("glue", bar_order)}</td><td>its share of all the code running, counted in the line below</td></tr>')
         rows = "".join(share_row(lab, *by.get(k, [0, 0]), SHARE_NATURE.get(k, ""), k, bar_order) for k, lab in order) + glue_row + share_row("all the code running", hz_all, js_all, "", "*all*", bar_order)   # (Matthew, 12-03: the whole last, so the JS column adds up)
         share_section = f"""<h2 id="hazel-share">🌰 Gnome world toward 100% Hazel: {e(sh.get("version", "?"))}</h2>
-    <p class="note">Every Hazel part on (the HUD's 🌰 Most Hazel), in characters of code with comments left out, from <code>world/hazel-share.json</code> of the latest release (node/hazel-share.mjs). All the code running: <b>{100 * hz_all / max(1, hz_all + js_all):.1f}% Hazel</b> ({hz_all / 1000:.0f}k Hazel, {js_all / 1000:.0f}k JavaScript, of which {glue / 1000:.0f}k is 🔌 calling Hazel, the glue between them, goal: none; counted as the game's 🌰 bubble counts it). Tickets: {tk(940)} this table, {tk(941)} the page split, {tk(942)} input as a Hazel type, {tk(936)} {tk(937)} {tk(938)} {tk(939)} the rest.</p>
+    <p class="note">Every Hazel part on (the HUD's 🌰 Most Hazel), in characters of code with comments left out, from <code>world/hazel-share.json</code> of the latest release (node/hazel-share.mjs). In millions of characters (M), three places (Matthew, 12-03). All the code running: <b>{100 * hz_all / max(1, hz_all + js_all):.1f}% Hazel</b> ({hz_all / 1e6:.3f}M Hazel, {js_all / 1e6:.3f}M JavaScript, of which {glue / 1e6:.3f}M is 🔌 calling Hazel, the glue between them, goal: none; counted as the game's 🌰 bubble counts it). Tickets: {tk(940)} this table, {tk(941)} the page split, {tk(942)} input as a Hazel type, {tk(936)} {tk(937)} {tk(938)} {tk(939)} the rest.</p>
     <table class="share"><tr><th>Category</th><th>Hazel</th><th></th><th>Hazel</th><th>JS left</th><th>its part of all the code: Hazel gold, JavaScript blue</th><th>Note</th></tr>
     {rows}
     </table>
