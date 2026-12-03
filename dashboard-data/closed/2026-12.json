@@ -1,5 +1,106 @@
 [
  {
+  "id": 934,
+  "area": "Gnome world: Clover in the stone, and her digging",
+  "text": "<b>Clover, dashing, went into the gnomes' stone and stuck there, and her dig marks were not continuous.</b> The stone: fixed in 0.0.341 (a slope let a gnome on into the tile ahead in the air, where slope_at never lifts it). Her digging: pushing into diggable ground she hops at the wall and never digs (on foot, the gnome digs a continuous tunnel); a change to her hop is Matthew's call. <b>Matthew, 12-03 ~08:30:</b> yes, she digs when pushed into diggable ground.",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T15:53-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+  "progress": "15:53: reproduced in the browser (dashing at every spot with stone ahead: inside it at one), fixed in World.hz and plain.js (0.0.341, rules-aot rebuilt), none now. Digging: measured (on foot: 6 of 6 tiles dug pushing; on Clover: 0 of 6); waiting on Matthew whether she should stop hopping and dig. 15:56: parked until drawing reaches 100%, his call. 12-03 09:3x: measured on GitHub (world-run, dry pockets): pushing → on foot 6 of 6 dug; on Clover 0 → 6 of 6 after the fix; dashing on Clover, every tile in turn (211-222). Two causes: she hopped whenever she moved on the ground, so the step's side dig (ground only) never fired (fix: no hop with diggable ground just ahead, Ride.pre wall); and climbing across went at the pad's dx x 210, her dash making 1260 a step, so she skipped tiles (fix: climbing at climbing speed, World.hz and plain.js). Released in 0.0.377.",
+  "log": [
+   {
+    "at": "2026-12-02T15:43-07:00",
+    "from": "matthew",
+    "chars": 180,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T15:43-07:00",
+    "from": "matthew",
+    "chars": 125,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T15:43-07:00",
+    "from": "claude",
+    "chars": 506,
+    "asks": false,
+    "words": 94,
+    "read_s": 24,
+    "listen_s": 35,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T15:53-07:00",
+    "from": "matthew",
+    "chars": 92,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T15:53-07:00",
+    "from": "matthew",
+    "chars": 70,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T15:57-07:00",
+    "from": "claude",
+    "chars": 415,
+    "asks": false,
+    "words": 72,
+    "read_s": 18,
+    "listen_s": 27,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T08:58-07:00",
+    "from": "claude",
+    "chars": 1556,
+    "asks": false,
+    "words": 281,
+    "read_s": 71,
+    "listen_s": 105,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-03",
+  "closed_at": "2026-12-03T09:26-07:00",
+  "outcome": "Clover no longer passes into or lodges in the gnomes' stone (0.0.341), and she digs when pushed into diggable ground (0.0.377: no hop with diggable ground ahead; climbing across a wall no longer scaled by her pad's dx). Measured by world-run's dig check: pushing on Clover digs 6 of 6 tiles, as on foot; both ways (JS and Hazel rules) alike. CI green at 0.0.378 (0.0.377's own checks ran before its rules were precompiled).",
+  "metrics": {
+   "open_minutes": 1054,
+   "matthew_messages": 4,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 2944,
+   "tokens_est": 736,
+   "sync_minutes_est": 4.0,
+   "replies": 3,
+   "claude_words": 447,
+   "read_minutes_est": 1.9,
+   "listen_minutes_est": 2.8,
+   "read_s_avg": 38,
+   "listen_s_avg": 56,
+   "models": {
+    "Opus 5.5 · High": 0.67,
+    "Opus 5.5 · Xhigh": 0.33
+   }
+  }
+ },
+ {
   "id": 945,
   "area": "Gnome world: a release's precompiled parts lag its page by ~2 minutes",
   "text": "Each release goes live about 2 minutes before the parts aot job's commit of world/parts-aot.json does (0.0.367: page 07:33:10, parts 07:35:06 MST). A page loaded in between, for instance by taking the \"newer version\" offer at once, JIT-compiles the changed parts itself: Matthew's 07:45 screenshot, misc 48 of 63, 10.8 s, 40 fps, worst frame 289 ms. Not a cache: sw.js is network-first and parts-aot.json is fetched no-cache. Proposed fix: shared/offline.js offers a newer version only once the live parts-aot.json was compiled for it (the aot job writes the version it compiled into the file). <b>Blocked on Matthew:</b> asked 07:47, \"hold the newer-version offer until the precompiled parts catch up?\" <b>Matthew, 12-03 ~08:30:</b> yes, hold it.",
