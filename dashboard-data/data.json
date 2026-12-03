@@ -30770,11 +30770,102 @@
    "source": "split from ^ticket(947) when it closed, 2026-12-03",
    "progress": "",
    "log": []
+  },
+  {
+   "id": 950,
+   "added": "2026-12-03",
+   "opened": "2026-12-03T13:18-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "review",
+    "modules"
+   ],
+   "area": "hazel review: #2493, Modules II part 1: first-class signature types and module values (7h3kk1d)",
+   "text": "<b>Review #2493</b> (https://github.com/hazelgrove/hazel/pull/2493, modules-ii/1-sig-types): Modules II part 1: first-class signature types and module values. +10248/-3084; approved by disconcision 09-16; Alexander's agent reviewed through 11-03; since then three small commits and the 12-03 Core port.",
+   "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
+   "log": [
+    {
+     "at": "2026-12-03T13:03-07:00",
+     "from": "matthew",
+     "chars": 16,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T13:05-07:00",
+     "from": "matthew",
+     "chars": 39,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T13:05-07:00",
+     "from": "claude",
+     "chars": 48,
+     "asks": false,
+     "words": 8,
+     "read_s": 2,
+     "listen_s": 3,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    }
+   ],
+   "progress": "NOTES (13:40): #2493 at 414bf2a644, CI green. Alexander's 11-03 review: both points fixed with tests (15d52a42d6 renames a Fun's annotation, pinned in Test_Exp; 9aab442d17 decides duplicate/not-a-name sig items once). The 12-03 Core port (03df81afab, 38 files) checked mechanically: no structural == became phys_equal; for_all2 kept as for_all2_exn. FINDING on the branch preview (build.hazel.org/modules-ii/1-sig-types): Cyrus's #2732 capture bug (his 12-03 changes-requested) reproduces here, and in a module form: let f = fun (x : M.T) -> x in module M = { type T = Int } in f(true) rejects true against M.T (with T = Bool it is accepted; without the later module only the unbound error), so a later module captures a free path root. Minor: an unbound root reads 'Expected a module or tuple type, found type M', where a bare T reads 'T not found'. Verdict: approve once #2732's fix is carried in with the module program as a test; the base #2732 is blocked on Cyrus's review anyway."
+  },
+  {
+   "id": 951,
+   "added": "2026-12-03",
+   "opened": "2026-12-03T13:18-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "review",
+    "modules"
+   ],
+   "area": "hazel review: #2794, Modules II part 1b: types shown through module paths (7h3kk1d)",
+   "text": "<b>Review #2794</b> (https://github.com/hazelgrove/hazel/pull/2794, modules-ii/path-types): Modules II part 1b: types shown through module paths. +876/-174, draft.",
+   "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
+   "log": [],
+   "progress": "NOTES: started 13:18; verdict, what was checked, and what to mention when approving go here."
+  },
+  {
+   "id": 952,
+   "added": "2026-12-03",
+   "opened": "2026-12-03T13:18-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "review",
+    "modules"
+   ],
+   "area": "hazel review: #2494, Modules II part 2: sealing at explicit coercion sites (7h3kk1d)",
+   "text": "<b>Review #2494</b> (https://github.com/hazelgrove/hazel/pull/2494, modules-ii/2-width-subtyping): Modules II part 2: sealing at explicit coercion sites. +927/-142, draft; Matthew's 09-13 pass (#2544).",
+   "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
+   "log": [],
+   "progress": "NOTES: started 13:18; verdict, what was checked, and what to mention when approving go here."
+  },
+  {
+   "id": 953,
+   "added": "2026-12-03",
+   "opened": "2026-12-03T13:18-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "review",
+    "modules"
+   ],
+   "area": "hazel review: #2495, Modules II part 3: abstract type members, sealing, path types (7h3kk1d)",
+   "text": "<b>Review #2495</b> (https://github.com/hazelgrove/hazel/pull/2495, modules-ii/3-abstract-types): Modules II part 3: abstract type members, sealing, path types. +1513/-162, draft; Matthew's 09-13 pass (#2544).",
+   "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
+   "log": [],
+   "progress": "NOTES: started 13:18; verdict, what was checked, and what to mention when approving go here."
   }
  ],
- "next_ticket": 950,
- "current_ticket": 938,
- "current_note": "0.0.388: the speed run's agenda and the tour's tables in Hazel; the tour row 8.6k JS left (tourOn, tourWatch, tourCode, tourShow...).",
+ "next_ticket": 954,
+ "current_ticket": 950,
+ "current_note": "13:19: Reviewing Modules II part 1 (#2493): the commits since the 11-03 review, and the Core port",
  "closed_tickets": [
   {
    "id": 937,
@@ -38601,6 +38692,10 @@
   }
  ],
  "queue": [
+  950,
+  951,
+  952,
+  953,
   948,
   936,
   942,
@@ -38660,7 +38755,7 @@
   889,
   946
  ],
- "current_since": "2026-12-03T10:46-07:00",
+ "current_since": "2026-12-03T13:19-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -38674,7 +38769,7 @@
   },
   "since": "2026-08-27",
   "replies": 8901,
-  "words": 2047509,
+  "words": 2047722,
   "read_hours_est": 143.4,
   "listen_hours_est": 213.3,
   "read_s_avg": 58,
@@ -39092,8 +39187,8 @@
    },
    "2026-12-03": {
     "replies": 52,
-    "words": 13493,
-    "chars": 79340
+    "words": 13706,
+    "chars": 80578
    }
   }
  },
