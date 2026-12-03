@@ -1,5 +1,351 @@
 [
  {
+  "id": 937,
+  "area": "Gnome world: the 📋 constant tables to Hazel",
+  "text": "<b>Matthew: \"is it possible to port the data and tables to Hazel too?\" ... \"ok, good plan.\"</b> The plan: each constant table (ITEM, BIRD, TREE_LOOK, RIDES, CLOUD_DEPTHS, STRIP_T, ACT, ...) defined in Hazel and read by the page once Hazel is up; the JavaScript copy kept for the twins and the first moments, counted with the twins. The state (S, BOT, the tile arrays) stays. Dead ones (LIB_JIT, NO_HOP?) checked and deleted. <b>12-03 08:27 inventory (0.0.375, data row 14.1k):</b> the movable constant tables are a long tail: ITEM 2.6k, BIRD 1.1k, TAIL 1.0k, then TREE_LOOK, CAT_TAIL, STRIP_T, ACT, ACT_CODE, RIDES, CLOUD_DEPTHS, RABBIT_FUR, RABBIT_POSE, BANDS, HUE, HAWK_MODE, BIRD_KIND, BIRD_MODE, FLY_KIND, BUG_KIND, KIT, TILE_NAMES, GEMS, HOUSE_ROOM, PETAL, SAVE_KIND (~100-400 each; ~8-9k in all); the rest is live state that stays (S, BOT, mat, dist, cv, the caches, PLAN, WATER...). Dead: NO_HOP (only its own definition). Also for here: the controller's tables (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, PAD_FROM_TEACH, PAD_USUAL, TOUCH) from ^ticket(942). Open design point before starting: one precompiled data part (parts-aot) the page reads once Hazel is up, the JS copies kept for the first moments and counted with the twins, as planned. <b>Matthew, 12-03 ~08:30:</b> yes, as planned (one precompiled data part, the JS copies kept for the first moments and counted as twins).",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T20:34-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
+  "progress": " 09:42: Matthew: \"divide this row into two, so that we can get to 100% on one of them, and leave the other as 0\". 0.0.380 splits it: 📋 constants, the game's tables (9.1k, this ticket's goal: 100%) and 🗄️ the page's state (4.8k, stays JavaScript, blue). LIB_JIT counted with starting Hazel.",
+  "log": [
+   {
+    "at": "2026-12-02T20:32-07:00",
+    "from": "matthew",
+    "chars": 101,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:34-07:00",
+    "from": "matthew",
+    "chars": 14,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-02T20:34-07:00",
+    "from": "claude",
+    "chars": 256,
+    "asks": false,
+    "words": 40,
+    "read_s": 10,
+    "listen_s": 15,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:38-07:00",
+    "from": "matthew",
+    "chars": 162,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:42-07:00",
+    "from": "claude",
+    "chars": 2655,
+    "asks": true,
+    "words": 482,
+    "read_s": 122,
+    "listen_s": 181,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T10:27-07:00",
+    "from": "claude",
+    "chars": 8508,
+    "asks": false,
+    "words": 1464,
+    "read_s": 369,
+    "listen_s": 549,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T10:28-07:00",
+    "from": "matthew",
+    "chars": 146,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-03",
+  "closed_at": "2026-12-03T10:46-07:00",
+  "outcome": "The game's constant tables in Hazel: world/data/Tables.hz, a part of its own (0.0.387, the tour's tables joined in 0.0.388), 31 tables as Hazel values written by node/data-tables.mjs from the page's literals, each of the page's tables filled again from Hazel's once the part is built; node/data-check.mjs (CI green) compares every table, fields in order. The 📋 constants row: 64 characters of JavaScript left (OLD_BEARDS, a Set, which crosses badly); the rest of what had been in it sorted to state, saves, starting Hazel and glue. NO_HOP, unused, deleted.",
+  "metrics": {
+   "open_minutes": 853,
+   "matthew_messages": 4,
+   "questions_to_matthew": 1,
+   "chars_exchanged": 11842,
+   "tokens_est": 2960,
+   "sync_minutes_est": 7.0,
+   "replies": 3,
+   "claude_words": 1986,
+   "read_minutes_est": 8.3,
+   "listen_minutes_est": 12.4,
+   "read_s_avg": 167,
+   "listen_s_avg": 248,
+   "models": {
+    "Opus 5.5 · Xhigh": 0.67,
+    "Opus 5.5 · High": 0.33
+   }
+  }
+ },
+ {
+  "id": 947,
+  "area": "Gnome world: the HUD's JavaScript to Hazel (0.0285M left)",
+  "text": "Matthew, 12-03: \"let's focus on HUD first\". The HUD row's JavaScript left at 0.0.376 (0.0285M; most of its drawing is already draw/Hud.hz): hud, shareBubble, frameBody, drawStatus, hazelShareBy, drawPerf, cellWords, drawPortsNote, SHARE_CATS and the rest, to Hazel as the drawing went (calls replayed, DOM through host calls), each with its JS twin and a check, both ways the same. Scope (Matthew, 12-03): saves and file I/O are not part of it for now (the livelit version will use something else, not files); menus next if they seem doable (wanted as livelits too). How close, at ~09:20: ~17k moved this morning (~7k an hour); without saves and files, ~80k can still move (the HUD ~20k, the switches' menu and hints ~17k, menus ~13k, the tour ~12k, data tables ~9k, the rest ~10k): 11-17 hours of session work.",
+  "added": "2026-12-03",
+  "opened": "2026-12-03T09:25-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-03: \"let's focus on HUD first, recall that saves and file I/O are not part of our scope for now. not sure about the menu system yet, but if it seems doable, let's do it. It'll be something we want as livelits, eventually, too.\"",
+  "progress": "12-03 ~09:40 survey (0.0.377): draw/Hud.hz already draws the map marks, banner, status, cell, air, notes and the 📊 box (twins hudMapMarksJS ... perfBoxJS). JavaScript left in the HUD row (0.0285M): hud 4.7k (the frame's HUD, orchestrating), shareBubble 3.6k (the 🌰 bubble's drawing), frameBody 2.2k, hazelShareBy 2.2k (the share by category: data logic, a good first port), drawStatus 2.1k and cellWords 1.4k (the status line's and the cell's words: text logic), drawPerf 1.8k, drawPortsNote 1.1k, SHARE_CATS 0.9k (data), hazelShare 0.9k, readNote 0.7k, hudMap 0.6k, notes (hazelPartsNote, waterNote, powerNote, gemWords), layout (hudPlace, hudBox, timedDraw). Plan: first the pure logic (hazelShareBy with SHARE_CATS, cellWords, drawStatus's texts, the notes) into draw/Hud.hz or a page module with twins and a node check; then the bubble's and perf drawing as Hud.hz draws (calls replayed); hud/frameBody last (orchestration). Watch the HUD part's top-level lets (keep definitions short: see the input program's stack lesson). 0.0.378 (12-03 ~09:55): the cell's words (cellWords) in world/draw/HudText.hz, a second program of the HUD part (Hud.hz had 39 top-level lets); node/hudtext-check.mjs 3,000 gnomes the same; HUD base 0.0285M to 0.0273M. Next in HudText.hz: drawStatus's texts, the notes (hazelPartsNote, waterNote, powerNote, gemWords, drawPortsNote), then hazelShareBy with SHARE_CATS. 09:42: 0.0.380, the status line's words in Hazel (HudText.hz hudWords: the speed run's, hearts, gems, what is had and ridden, wind, where and the place; hud()'s code the twin hudWordsJS; hudtext-check: 4,000 states, all the same). The HUD row 49.7% to 58.6% with every part on. Next: drawStatus's texts and the notes, then the bubble and perf drawing. 09:57: 0.0.381, the 🌰 bubble drawn in Hazel (draw/HudShare.hz, a third program; hudshare-check: 400 counts, every canvas call the same) and the status line under the game (HudText.hz statusWords). HUD's JavaScript left 19.4k (was 27.4k this morning). The page's other odds gone (caveHash in Misc.hz, diceRefill with the glue). Nine drawing checks now build with preambleFor. Next: frameBody, drawPerf, the notes, hazelShareBy. 10:12: 0.0.382-0.0.384: the 📊 box's numbers (HudPerf.hz), the share counted (shareBy, sharePct), the HUD each frame (HudMain.hz hud) and its small pieces (popWord, toggleMap, powerNote) in Hazel, each with a check of made-up states (all the same); the row's JavaScript that was not the HUD's sorted to its rows. The HUD with every part on: 100% Hazel (55.5k Hazel; twins 24k). 0.0.384 waits on 0.0.383's CI.",
+  "log": [
+   {
+    "at": "2026-12-03T09:03-07:00",
+    "from": "claude",
+    "chars": 973,
+    "asks": false,
+    "words": 173,
+    "read_s": 44,
+    "listen_s": 65,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:05-07:00",
+    "from": "matthew",
+    "chars": 36,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:05-07:00",
+    "from": "claude",
+    "chars": 621,
+    "asks": false,
+    "words": 120,
+    "read_s": 30,
+    "listen_s": 45,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:06-07:00",
+    "from": "matthew",
+    "chars": 47,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:06-07:00",
+    "from": "claude",
+    "chars": 539,
+    "asks": false,
+    "words": 100,
+    "read_s": 25,
+    "listen_s": 38,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:06-07:00",
+    "from": "claude",
+    "chars": 274,
+    "asks": false,
+    "words": 49,
+    "read_s": 12,
+    "listen_s": 18,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:08-07:00",
+    "from": "matthew",
+    "chars": 114,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:11-07:00",
+    "from": "matthew",
+    "chars": 328,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:14-07:00",
+    "from": "claude",
+    "chars": 2254,
+    "asks": false,
+    "words": 387,
+    "read_s": 98,
+    "listen_s": 145,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:16-07:00",
+    "from": "matthew",
+    "chars": 2,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:16-07:00",
+    "from": "matthew",
+    "chars": 2,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:16-07:00",
+    "from": "claude",
+    "chars": 38,
+    "asks": false,
+    "words": 6,
+    "read_s": 2,
+    "listen_s": 2,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:19-07:00",
+    "from": "matthew",
+    "chars": 299,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:19-07:00",
+    "from": "claude",
+    "chars": 1696,
+    "asks": false,
+    "words": 285,
+    "read_s": 72,
+    "listen_s": 107,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:22-07:00",
+    "from": "claude",
+    "chars": 880,
+    "asks": false,
+    "words": 153,
+    "read_s": 39,
+    "listen_s": 57,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:32-07:00",
+    "from": "matthew",
+    "chars": 549,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:32-07:00",
+    "from": "claude",
+    "chars": 1001,
+    "asks": false,
+    "words": 167,
+    "read_s": 42,
+    "listen_s": 63,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:35-07:00",
+    "from": "claude",
+    "chars": 272,
+    "asks": false,
+    "words": 46,
+    "read_s": 12,
+    "listen_s": 17,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:36-07:00",
+    "from": "matthew",
+    "chars": 79,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:38-07:00",
+    "from": "claude",
+    "chars": 174,
+    "asks": false,
+    "words": 29,
+    "read_s": 7,
+    "listen_s": 11,
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:45-07:00",
+    "from": "matthew",
+    "chars": 14,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-03T09:45-07:00",
+    "from": "matthew",
+    "chars": 76,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-03",
+  "closed_at": "2026-12-03T10:46-07:00",
+  "outcome": "The HUD's JavaScript in Hazel, each piece with its JS twin and a check, both ways the same (0.0.378-0.0.384, CI green): the cell's words, the status line's and the line under the game (HudText.hz), the 🌰 bubble (HudShare.hz), the 📊 box's numbers and the share counted (HudPerf.hz), the HUD each frame and its small pieces (HudMain.hz). The HUD row with its parts on: 100% Hazel (the dashboard's 🖼️ row; the HUD part 55k of Hazel). The row's JavaScript that was not the HUD's sorted to its rows. The menus, begun in 0.0.385 (Menus.hz), go on under their own ticket.",
+  "metrics": {
+   "open_minutes": 82,
+   "matthew_messages": 11,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 10268,
+   "tokens_est": 2567,
+   "sync_minutes_est": 32.0,
+   "replies": 11,
+   "claude_words": 1515,
+   "read_minutes_est": 6.4,
+   "listen_minutes_est": 9.5,
+   "read_s_avg": 35,
+   "listen_s_avg": 52,
+   "models": {
+    "Opus 5.5 · Xhigh": 1.0
+   }
+  }
+ },
+ {
   "id": 939,
   "area": "Gnome world: the 🎚️ Hazel/JS switches to Hazel",
   "text": "⚙️ Balance and each part's 📦 box (hzHint 9.8k, BALANCE, applyBalance, refreshBalance, the part names), 42k: the menu's DOM built and kept by Hazel through host calls; the JavaScript kept only where the page needs it before Hazel is up.",
