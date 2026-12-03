@@ -453,15 +453,15 @@ if CURRENT:
 SHARE_FILE = os.path.expanduser("~/hazeljs-examples-ports/world/hazel-share.json")
 SHARE_CATS = [("rules", "🧠 the rules"), ("update", "🔁 applying the game's rules, and the updates"), ("bot", "🏃 the speed run's bot"), ("drawing", "🎨 the drawing"), ("making", "🌍 making the world"),
               ("hud", "🖼️ the HUD"), ("input", "🎮 input: keys, pad, touch"), ("rides", "🐇 the rides and toggles"), ("sound", "🔊 sound, music and voice"), ("menus", "🪟 menus and the window"),
-              ("files", "📂 loading and files"), ("tour", "🗺️ the tour, agenda, about"), ("checks", "💾 saves and checks"), ("helpers", "🧩 small game helpers"), ("data", "📋 data and state"),
+              ("files", "📂 loading and files"), ("tour", "🗺️ the tour, agenda, about"), ("checks", "💾 saves and checks"), ("helpers", "🧩 small game helpers"), ("data", "📋 constants: the game's tables"), ("state", "🗄️ the page's state"),
               ("switches", "🎚️ the Hazel/JS switches"), ("machinery", "⚙️ starting Hazel"), ("page", "🖱️ the page's other odds"), ("glue", "🔌 calling Hazel: the glue")]
 # (Matthew, 2026-12-03, of the rows "we've discussed will not be ported": saves and checks, files, switching from JS to Hazel; with starting
 # Hazel and calling Hazel) the parts meant to stay JavaScript: last, just above the whole, blue, their bars filled from the right, as in the game's bubble
-STAY_JS = ["files", "checks", "switches", "machinery", "glue"]
+STAY_JS = ["state", "files", "checks", "switches", "machinery", "glue"]   # (and the state, apart from the constants: Matthew, 12-03, "divide this row into two")
 SHARE_NATURE = {"machinery": "stays JavaScript: it loads and compiles Hazel", "glue": "stays JavaScript: how the page calls Hazel; compressed and redesigned at the fixed point (#946)",
                 "switches": "stays JavaScript: switching each part between JavaScript and Hazel", "checks": "stays JavaScript: saves are out of scope for now (a livelit's own, TBD); the checks referee the twins",
                 "input": "the device's raw listeners stay JavaScript; what each input means to Hazel (#942)", "sound": "audio out stays JavaScript; the music as data and its choice to Hazel (#943, #944)",
-                "files": "stays JavaScript: fetch and files", "menus": "DOM work: can be Hazel through host calls", "rides": "game logic: to Hazel with the input routing (#942)", "data": "constants to Hazel; the state stays (#937)",
+                "files": "stays JavaScript: fetch and files", "menus": "DOM work: can be Hazel through host calls", "rides": "game logic: to Hazel with the input routing (#942)", "data": "to Hazel: one precompiled data part (#937)", "state": "stays JavaScript: the world's and the run's records, the tile arrays, the caches, the settings",
                 "helpers": "to Hazel (#936)", "tour": "to Hazel (#938)", "hud": "most already Hazel (draw/Hud.hz)"}
 def share_section_html():
     share_section = ""
