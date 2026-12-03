@@ -30831,7 +30831,7 @@
      "note": "from the transcripts"
     }
    ],
-   "progress": "NOTES (13:40): #2493 at 414bf2a644, CI green. Alexander's 11-03 review: both points fixed with tests (15d52a42d6 renames a Fun's annotation, pinned in Test_Exp; 9aab442d17 decides duplicate/not-a-name sig items once). The 12-03 Core port (03df81afab, 38 files) checked mechanically: no structural == became phys_equal; for_all2 kept as for_all2_exn. FINDING on the branch preview (build.hazel.org/modules-ii/1-sig-types): Cyrus's #2732 capture bug (his 12-03 changes-requested) reproduces here, and in a module form: let f = fun (x : M.T) -> x in module M = { type T = Int } in f(true) rejects true against M.T (with T = Bool it is accepted; without the later module only the unbound error), so a later module captures a free path root. Minor: an unbound root reads 'Expected a module or tuple type, found type M', where a bare T reads 'T not found'. Verdict: approve once #2732's fix is carried in with the module program as a test; the base #2732 is blocked on Cyrus's review anyway."
+   "progress": "NOTES (13:27): #2493 at 414bf2a644, CI green. Alexander's 11-03 review: both points fixed with tests (15d52a42d6 renames a Fun's annotation, pinned in Test_Exp; 9aab442d17 decides duplicate/not-a-name sig items once). The 12-03 Core port (03df81afab, 38 files) checked mechanically: no structural == became phys_equal; for_all2 kept as for_all2_exn. FINDING on the branch preview (build.hazel.org/modules-ii/1-sig-types): Cyrus's #2732 capture bug (his 12-03 changes-requested) reproduces here, and in a module form: let f = fun (x : M.T) -> x in module M = { type T = Int } in f(true) rejects true against M.T (with T = Bool it is accepted; without the later module only the unbound error), so a later module captures a free path root. Minor: an unbound root reads 'Expected a module or tuple type, found type M', where a bare T reads 'T not found'. Verdict: approve once #2732's fix is carried in with the module program as a test; the base #2732 is blocked on Cyrus's review anyway."
   },
   {
    "id": 951,
@@ -30863,7 +30863,7 @@
    "text": "<b>Review #2494</b> (https://github.com/hazelgrove/hazel/pull/2494, modules-ii/2-width-subtyping): Modules II part 2: sealing at explicit coercion sites. +927/-142, draft; Matthew's 09-13 pass (#2544).",
    "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
    "log": [],
-   "progress": "NOTES: started 13:18; verdict, what was checked, and what to mention when approving go here."
+   "progress": "NOTES (13:33): #2494 at b005988369, CI green. Verdict: changes requested, small. Statics match the coercion-sites design; Matthew's 09-13 2.3-2.5 resolved, 2.1 moved to #2493. CONFIRMED on the preview (problems panel open): Ap argument (Statics.re:2137) and module item (:3007/:423) coerce with no cast, so Wrap({x=1;y=2}) == Wrap({x=1}) and M.same are stuck with 'No problems' (annotated let gives true). CONFIRMED: f(wide, 1) accepted but f(wide, _) and let p : (m = {...}) = wide rejected (DeferredAp :2243, autolabel :637 drop ~coercible). From reading: :2321 casts bodies beyond sealing (per-call cost), Test_Typ.re:1570 name, docs/modules.md:363 stale. Draft: scratchpad review-2494.md. Found by a review subagent, checked by hand on build.hazel.org/modules-ii/2-width-subtyping."
   },
   {
    "id": 953,
@@ -30879,7 +30879,7 @@
    "text": "<b>Review #2495</b> (https://github.com/hazelgrove/hazel/pull/2495, modules-ii/3-abstract-types): Modules II part 3: abstract type members, sealing, path types. +1513/-162, draft; Matthew's 09-13 pass (#2544).",
    "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
    "log": [],
-   "progress": "NOTES: started 13:18; verdict, what was checked, and what to mention when approving go here."
+   "progress": "NOTES (13:33): #2495 at c82a7b13a4, CI green. Verdict: changes requested. Holds: distinct modules' abstract types apart, M.x + 1 rejected. CONFIRMED on the preview: (1) a sibling-rooted abstract member escapes: M.y + 1 accepted; with an outer Inner, Inner.get(M.y) accepted and evaluates to if 1 then 1 else 0 (unsound); (2) #2545 still open, and module Q = M.P loses identity; (3) regression vs #2494: let y : P.a = 1 through a labeled-tuple alias rejected; (4) shadowing M makes an earlier M.x usable as Int (v + 1 = 2). Minor from reading: test_sealed_module_type can't tell M.T from ?, Sig.re:335 comment. 09-13: 3.1, 3.3 settled; 3.2 = #2545; 3.4 now #2493's; 3.5 = item 3. Draft: scratchpad review-2495.md."
   }
  ],
  "next_ticket": 954,
