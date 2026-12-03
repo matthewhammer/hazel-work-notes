@@ -231,6 +231,32 @@ def port_link(t, u, short=False):
     if short: return f'<a href="{e(u)}"' + (f' title="{e(desc)}"' if desc else "") + f'>{e(m.group(1))}</a>'
     return f'<a href="{e(u)}">{e(m.group(1))}</a>' + (f' <span class="port-desc">{e(desc)}</span>' if desc else "")
 
+# (Matthew, 2026-10-24: "Let's order this by your desire for me to review, and break into several tables"; "as a rule, please make
+# this list complete. and please make the first table complete at all times."; "this is the def of what the local ports was supposed to
+# be. It's how the dashboard began!") Localhost ports in tables, in the order Matthew should look: first every open ticket blocked on
+# his decision, built from the tickets themselves so none is ever missing, ordered by review_order (the ids in the order we would
+# like him to look; one not ranked yet goes last, marked); then each group of data["ports_groups"] ({key, title, note}), its rows the
+# ports whose "group" is that key (no group: the last group's). The groups are refined with Matthew as we go: data, not code.
+LOCAL_RE = re.compile(r"https?://localhost:\d+[^\s\"'<>),]*")
+def blocked_rows():
+    order = data.get("review_order", [])
+    rank = {n: i for i, n in enumerate(order)}
+    bl = [t for t in TICKETS if str(t.get("status")) in ("open", "None") and "blocked on Matthew" in (t.get("tags") or [])]
+    bl.sort(key=lambda t: (rank.get(t["id"], 10**6), t["id"]))
+    out = []
+    for i, t in enumerate(bl, 1):
+        w = t.get("waiting"); w = w if isinstance(w, str) and w.strip() else ""
+        urls = list(dict.fromkeys(m.rstrip(".;:") for m in LOCAL_RE.findall(w + " " + (t.get("progress") or "")[-2000:])))[-3:]
+        looks = [f'<a href="{e(u)}">{e(u.replace("http://", ""))}</a>' for u in urls]
+        if t.get("url"): looks.append(f'<a href="{e(t["url"])}">{e(re.sub(r"^https://(github.com/)?", "", t["url"]))}</a>')
+        unranked = "" if t["id"] in rank else ' <span class="note">(not ranked yet)</span>'
+        what = linkify(e(w)) if w else '<span class="note">see the ticket</span>'
+        out.append(f'<tr><td class="num">{i}</td><td><a href="#ticket-{t["id"]}"><code class="ref"><b>^ticket(</b>{t["id"]}<b>)</b></code></a>{unranked}<br>'
+                   f'<span class="note">{e(t["area"][:140])}</span></td><td>{what}</td><td>{"<br>".join(looks) or "—"}</td></tr>')
+    return out, len(bl)
+BLOCKED_ROWS, N_BLOCKED = blocked_rows()
+PORT_GROUPS = data.get("ports_groups") or [{"key": "other", "title": "Other ports open"}]
+rows_by = {g["key"]: [] for g in PORT_GROUPS}
 rows = []
 for r in data["ports"]:
     if "pr" in r:
@@ -244,6 +270,13 @@ for r in data["ports"]:
         branch = f'<code>{e(r["branch"])}</code>' + (f' {e(r["branch_note"])}' if r.get("branch_note") else "")
     links = "<br>".join(port_link(t, u) for t, u in r["links"]) or "not served"
     rows.append(f"<tr><td>{first}</td><td>{repo}<br>{branch}</td><td>{links}</td></tr>")
+    rows_by.get(r.get("group"), rows_by[PORT_GROUPS[-1]["key"]]).append(rows[-1])
+
+def port_table(g):
+    note = f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""
+    return (f'<h3 id="ports-{e(g["key"])}">{e(g["title"])} ({len(rows_by[g["key"]])})</h3>{note}\n<table>\n'
+            '<tr><th>PR # and title</th><th>Repo and branch</th><th>Localhost</th></tr>\n' + "\n".join(rows_by[g["key"]]) + "\n</table>")
+PORT_TABLES = "\n".join(port_table(g) for g in PORT_GROUPS)
 
 def status_rows(ns, notes=None):
     out = []
@@ -412,6 +445,57 @@ if CURRENT:
 {f'<p><b>Now:</b> {linkify(note)}</p>' if note else ""}
 </div>
 """
+
+# (2026-12-02, ^ticket(940); Matthew: "keep the dashboard up to date with our progress towards 100% Hazel (or as much as possible)")
+# Gnome world's code by category, every Hazel part on (the HUD's 🌰 Most Hazel), from the latest release's world/hazel-share.json
+# in the hazeljs-examples checkout this laptop releases from: each category's Hazel and the JavaScript left, and which stays JavaScript
+# by its nature (what loads Hazel and switches it, the device's raw events, sound out, files)
+SHARE_FILE = os.path.expanduser("~/hazeljs-examples-ports/world/hazel-share.json")
+SHARE_CATS = [("rules", "🧠 the rules"), ("update", "🔁 applying the game's rules, and the updates"), ("bot", "🏃 the speed run's bot"), ("drawing", "🎨 the drawing"), ("making", "🌍 making the world"),
+              ("hud", "🖼️ the HUD"), ("input", "🎮 input: keys, pad, touch"), ("rides", "🐇 the rides and toggles"), ("sound", "🔊 sound, music and voice"), ("menus", "🪟 menus and the window"),
+              ("files", "📂 loading and files"), ("tour", "🗺️ the tour, agenda, about"), ("checks", "💾 saves and checks"), ("helpers", "🧩 small game helpers"), ("data", "📋 data and state"),
+              ("switches", "🎚️ the Hazel/JS switches"), ("machinery", "⚙️ starting Hazel"), ("page", "🖱️ the page's other odds"), ("glue", "🔌 calling Hazel (goal: none)")]
+SHARE_NATURE = {"machinery": "stays JavaScript: it loads and compiles Hazel", "glue": "goes as the parts join up", "switches": "the switch itself stays JavaScript; its menu can be Hazel",
+                "input": "the device's raw listeners stay JavaScript; what each input means to Hazel (#942)", "sound": "audio out stays JavaScript; the music as data and its choice to Hazel (#943, #944)",
+                "files": "fetch and files stay JavaScript", "menus": "DOM work: can be Hazel through host calls", "rides": "game logic: to Hazel with the input routing (#942)", "data": "constants to Hazel; the state stays (#937)",
+                "helpers": "to Hazel (#936)", "tour": "to Hazel (#938)", "hud": "most already Hazel (draw/Hud.hz)"}
+def share_section_html():
+    share_section = ""
+    try:
+        sh = json.load(open(SHARE_FILE))
+        by = {k: [0, sh.get("baseBy", {}).get(k, 0)] for k, _ in SHARE_CATS}
+        for key, c in sh.get("parts", {}).items():
+            if key in ("water:hazel", "water"): continue
+            k = c.get("cat", "drawing"); by.setdefault(k, [0, 0])[0] += c.get("hazel", 0)
+        hz_all = sum(v[0] for v in by.values()); js_all = sum(v[1] for v in by.values())   # (2026-12-03; Matthew: "either definition is fine --- let's be consistent": the glue counted as running JavaScript, as the game's 🌰 bubble counts it)
+        def mix_bar(key, order, all_on=False):
+            # (Matthew: "a bar that represents all of the Hazel code thus far that's enabled, and a segment for each non-zero row ... highlighting that row's segment";
+            # "a second half, in a different color (blue?) with segments for each non-zero JS component": all the code, Hazel's segments gold, then JavaScript's blue)
+            tot = max(1, hz_all + js_all)
+            seg = lambda n, on, col: f'<span style="display:inline-block;width:{max(1, 260 * n / tot - 1):.1f}px;height:8px;margin-right:1px;background:{col[0] if all_on or on else col[1]}"></span>'
+            return ("".join(seg(by.get(k, [0, 0])[0], k == key, ("#c8a24a", "#6b5a33")) for k, _ in order if by.get(k, [0, 0])[0] > 0)
+                    + "".join(seg(by.get(k, [0, 0])[1], k == key, ("#5aa8ff", "#2f4a66")) for k, _ in order if by.get(k, [0, 0])[1] > 0))
+        def share_row(label, hz, js, note="", key="", order=()):
+            pct = 100 * hz / max(1, hz + js)
+            return (f'<tr><td>{e(label)}</td><td class="num">{pct:.1f}%</td><td><span style="display:inline-block;width:{1.6 * pct:.0f}px;height:8px;background:#c8a24a"></span>'
+                    f'<span style="display:inline-block;width:{1.6 * (100 - pct):.0f}px;height:8px;background:#444"></span></td>'
+                    f'<td class="num">{hz / 1000:.0f}k</td><td class="num">{js / 1000:.1f}k</td><td style="white-space:nowrap">{mix_bar(key, order, key == "*all*")}</td><td>{e(note)}</td></tr>')
+        order = sorted([(k, lab) for k, lab in SHARE_CATS if k != "glue"], key=lambda kl: -(by.get(kl[0], [0, 0])[0] / max(1, sum(by.get(kl[0], [0, 0])))))   # (Matthew: the partly Hazel above the 0%: most Hazel first, ties as listed)
+        glue = by.get("glue", [0, 0])[1]
+        bar_order = order + [("glue", "🔌 calling Hazel")]   # (the glue's JavaScript in every row's bar, last, as in the game's bubble)
+        glue_row = (f'<tr><td>🔌 calling Hazel, the glue between them (goal: none)</td><td class="num">{100 * glue / max(1, hz_all + js_all):.1f}%</td><td></td>'
+                    f'<td class="num">0k</td><td class="num">{glue / 1000:.1f}k</td><td style="white-space:nowrap">{mix_bar("glue", bar_order)}</td><td>its share of all the code running, counted in the line above</td></tr>')
+        rows = "".join(share_row(lab, *by.get(k, [0, 0]), SHARE_NATURE.get(k, ""), k, bar_order) for k, lab in order) + share_row("all the code running", hz_all, js_all, "", "*all*", bar_order) + glue_row
+        share_section = f"""<h2 id="hazel-share">🌰 Gnome world toward 100% Hazel: {e(sh.get("version", "?"))}</h2>
+    <p class="note">Every Hazel part on (the HUD's 🌰 Most Hazel), in characters of code with comments left out, from <code>world/hazel-share.json</code> of the latest release (node/hazel-share.mjs). All the code running: <b>{100 * hz_all / max(1, hz_all + js_all):.1f}% Hazel</b> ({hz_all / 1000:.0f}k Hazel, {js_all / 1000:.0f}k JavaScript, of which {glue / 1000:.0f}k is 🔌 calling Hazel, the glue between them, goal: none; counted as the game's 🌰 bubble counts it). Tickets: {tk(940)} this table, {tk(941)} the page split, {tk(942)} input as a Hazel type, {tk(936)} {tk(937)} {tk(938)} {tk(939)} the rest.</p>
+    <table class="share"><tr><th>Category</th><th>Hazel</th><th></th><th>Hazel</th><th>JS left</th><th>its part of all the code: Hazel gold, JavaScript blue</th><th>Note</th></tr>
+    {rows}
+    </table>
+    """
+    except Exception as ex:
+        share_section = f'<h2 id="hazel-share">🌰 Gnome world toward 100% Hazel</h2><p class="note">(no share file: {e(str(ex))})</p>\n'
+    return share_section
+share_section = share_section_html()
 
 # The side outline (as on fumola.org): the sections, and under Next steps
 # every step by its number, so a step is one click away.
@@ -681,12 +765,16 @@ page = f"""<!doctype html>
 
 {reading_note}
 {current_section}
-{queue_section}
+{share_section}{queue_section}
 {special_section}<h2 id="ports">Localhost ports</h2>
-<table>
-<tr><th>PR # and title</th><th>Repo and branch</th><th>Localhost</th></tr>
-{chr(10).join(rows)}
-</table>
+<p class="note">Every port this laptop serves, and every ticket waiting on Matthew, in the order we would like him to look.</p>
+<h3 id="ports-decide">🪷 Blocked on Matthew's decision ({N_BLOCKED})</h3>
+<p class="note">Every open ticket tagged blocked on Matthew, the ones we most want looked at first.</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>Ticket</th><th>What you decide</th><th>Where to look</th></tr>
+{chr(10).join(BLOCKED_ROWS)}
+</table></div>
+{PORT_TABLES}
 
 <h2 id="other">Other PRs we are tracking</h2>
 <p class="note">Not about performance: features, fixes, docs, CI.</p>
