@@ -30459,7 +30459,46 @@
    ],
    "source": "Matthew, 2026-12-03: \"why is there so much glue code?\" ... \"we can compress/redesign the glue when we reach a fixed point on the campaign to maximal Hazel\"",
    "progress": "",
-   "log": []
+   "log": [
+    {
+     "at": "2026-12-03T09:06-07:00",
+     "from": "matthew",
+     "chars": 31,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:06-07:00",
+     "from": "claude",
+     "chars": 184,
+     "asks": false,
+     "words": 33,
+     "read_s": 8,
+     "listen_s": 12,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:06-07:00",
+     "from": "claude",
+     "chars": 156,
+     "asks": false,
+     "words": 28,
+     "read_s": 7,
+     "listen_s": 10,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:07-07:00",
+     "from": "matthew",
+     "chars": 53,
+     "asks": false,
+     "note": "from the transcripts"
+    }
+   ]
   },
   {
    "id": 947,
@@ -30473,12 +30512,75 @@
     "gnome world"
    ],
    "source": "Matthew, 2026-12-03: \"let's focus on HUD first, recall that saves and file I/O are not part of our scope for now. not sure about the menu system yet, but if it seems doable, let's do it. It'll be something we want as livelits, eventually, too.\"",
-   "progress": "12-03 ~09:40 survey (0.0.377): draw/Hud.hz already draws the map marks, banner, status, cell, air, notes and the 📊 box (twins hudMapMarksJS ... perfBoxJS). JavaScript left in the HUD row (0.0285M): hud 4.7k (the frame's HUD, orchestrating), shareBubble 3.6k (the 🌰 bubble's drawing), frameBody 2.2k, hazelShareBy 2.2k (the share by category: data logic, a good first port), drawStatus 2.1k and cellWords 1.4k (the status line's and the cell's words: text logic), drawPerf 1.8k, drawPortsNote 1.1k, SHARE_CATS 0.9k (data), hazelShare 0.9k, readNote 0.7k, hudMap 0.6k, notes (hazelPartsNote, waterNote, powerNote, gemWords), layout (hudPlace, hudBox, timedDraw). Plan: first the pure logic (hazelShareBy with SHARE_CATS, cellWords, drawStatus's texts, the notes) into draw/Hud.hz or a page module with twins and a node check; then the bubble's and perf drawing as Hud.hz draws (calls replayed); hud/frameBody last (orchestration). Watch the HUD part's top-level lets (keep definitions short: see the input program's stack lesson).",
-   "log": []
+   "progress": "12-03 ~09:40 survey (0.0.377): draw/Hud.hz already draws the map marks, banner, status, cell, air, notes and the 📊 box (twins hudMapMarksJS ... perfBoxJS). JavaScript left in the HUD row (0.0285M): hud 4.7k (the frame's HUD, orchestrating), shareBubble 3.6k (the 🌰 bubble's drawing), frameBody 2.2k, hazelShareBy 2.2k (the share by category: data logic, a good first port), drawStatus 2.1k and cellWords 1.4k (the status line's and the cell's words: text logic), drawPerf 1.8k, drawPortsNote 1.1k, SHARE_CATS 0.9k (data), hazelShare 0.9k, readNote 0.7k, hudMap 0.6k, notes (hazelPartsNote, waterNote, powerNote, gemWords), layout (hudPlace, hudBox, timedDraw). Plan: first the pure logic (hazelShareBy with SHARE_CATS, cellWords, drawStatus's texts, the notes) into draw/Hud.hz or a page module with twins and a node check; then the bubble's and perf drawing as Hud.hz draws (calls replayed); hud/frameBody last (orchestration). Watch the HUD part's top-level lets (keep definitions short: see the input program's stack lesson). 0.0.378 (12-03 ~09:55): the cell's words (cellWords) in world/draw/HudText.hz, a second program of the HUD part (Hud.hz had 39 top-level lets); node/hudtext-check.mjs 3,000 gnomes the same; HUD base 0.0285M to 0.0273M. Next in HudText.hz: drawStatus's texts, the notes (hazelPartsNote, waterNote, powerNote, gemWords, drawPortsNote), then hazelShareBy with SHARE_CATS.",
+   "log": [
+    {
+     "at": "2026-12-03T09:03-07:00",
+     "from": "claude",
+     "chars": 973,
+     "asks": false,
+     "words": 173,
+     "read_s": 44,
+     "listen_s": 65,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:05-07:00",
+     "from": "matthew",
+     "chars": 36,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:05-07:00",
+     "from": "claude",
+     "chars": 621,
+     "asks": false,
+     "words": 120,
+     "read_s": 30,
+     "listen_s": 45,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:06-07:00",
+     "from": "matthew",
+     "chars": 47,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:06-07:00",
+     "from": "claude",
+     "chars": 539,
+     "asks": false,
+     "words": 100,
+     "read_s": 25,
+     "listen_s": 38,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T09:06-07:00",
+     "from": "claude",
+     "chars": 274,
+     "asks": false,
+     "words": 49,
+     "read_s": 12,
+     "listen_s": 18,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
+    }
+   ]
   }
  ],
  "next_ticket": 945,
- "current_ticket": 934,
+ "current_ticket": 947,
  "current_note": "21:09: ^ticket(944) closed (done); ^ticket(943) is next in the queue",
  "closed_tickets": [
   {
@@ -38340,9 +38442,9 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8873,
-  "words": 2039780,
-  "read_hours_est": 142.8,
+  "replies": 8875,
+  "words": 2040071,
+  "read_hours_est": 142.9,
   "listen_hours_est": 212.5,
   "read_s_avg": 58,
   "listen_s_avg": 86,
@@ -38758,9 +38860,9 @@
     "chars": 170030
    },
    "2026-12-03": {
-    "replies": 24,
-    "words": 5764,
-    "chars": 33270
+    "replies": 26,
+    "words": 6055,
+    "chars": 35004
    }
   }
  },
