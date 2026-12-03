@@ -30474,7 +30474,7 @@
     "gnome world"
    ],
    "source": "Matthew, 2026-12-03: \"let's focus on HUD first, recall that saves and file I/O are not part of our scope for now. not sure about the menu system yet, but if it seems doable, let's do it. It'll be something we want as livelits, eventually, too.\"",
-   "progress": "12-03 ~09:40 survey (0.0.377): draw/Hud.hz already draws the map marks, banner, status, cell, air, notes and the 📊 box (twins hudMapMarksJS ... perfBoxJS). JavaScript left in the HUD row (0.0285M): hud 4.7k (the frame's HUD, orchestrating), shareBubble 3.6k (the 🌰 bubble's drawing), frameBody 2.2k, hazelShareBy 2.2k (the share by category: data logic, a good first port), drawStatus 2.1k and cellWords 1.4k (the status line's and the cell's words: text logic), drawPerf 1.8k, drawPortsNote 1.1k, SHARE_CATS 0.9k (data), hazelShare 0.9k, readNote 0.7k, hudMap 0.6k, notes (hazelPartsNote, waterNote, powerNote, gemWords), layout (hudPlace, hudBox, timedDraw). Plan: first the pure logic (hazelShareBy with SHARE_CATS, cellWords, drawStatus's texts, the notes) into draw/Hud.hz or a page module with twins and a node check; then the bubble's and perf drawing as Hud.hz draws (calls replayed); hud/frameBody last (orchestration). Watch the HUD part's top-level lets (keep definitions short: see the input program's stack lesson). 0.0.378 (12-03 ~09:55): the cell's words (cellWords) in world/draw/HudText.hz, a second program of the HUD part (Hud.hz had 39 top-level lets); node/hudtext-check.mjs 3,000 gnomes the same; HUD base 0.0285M to 0.0273M. Next in HudText.hz: drawStatus's texts, the notes (hazelPartsNote, waterNote, powerNote, gemWords, drawPortsNote), then hazelShareBy with SHARE_CATS. 09:42: 0.0.380, the status line's words in Hazel (HudText.hz hudWords: the speed run's, hearts, gems, what is had and ridden, wind, where and the place; hud()'s code the twin hudWordsJS; hudtext-check: 4,000 states, all the same). The HUD row 49.7% to 58.6% with every part on. Next: drawStatus's texts and the notes, then the bubble and perf drawing. 09:57: 0.0.381, the 🌰 bubble drawn in Hazel (draw/HudShare.hz, a third program; hudshare-check: 400 counts, every canvas call the same) and the status line under the game (HudText.hz statusWords). HUD's JavaScript left 19.4k (was 27.4k this morning). The page's other odds gone (caveHash in Misc.hz, diceRefill with the glue). Nine drawing checks now build with preambleFor. Next: frameBody, drawPerf, the notes, hazelShareBy.",
+   "progress": "12-03 ~09:40 survey (0.0.377): draw/Hud.hz already draws the map marks, banner, status, cell, air, notes and the 📊 box (twins hudMapMarksJS ... perfBoxJS). JavaScript left in the HUD row (0.0285M): hud 4.7k (the frame's HUD, orchestrating), shareBubble 3.6k (the 🌰 bubble's drawing), frameBody 2.2k, hazelShareBy 2.2k (the share by category: data logic, a good first port), drawStatus 2.1k and cellWords 1.4k (the status line's and the cell's words: text logic), drawPerf 1.8k, drawPortsNote 1.1k, SHARE_CATS 0.9k (data), hazelShare 0.9k, readNote 0.7k, hudMap 0.6k, notes (hazelPartsNote, waterNote, powerNote, gemWords), layout (hudPlace, hudBox, timedDraw). Plan: first the pure logic (hazelShareBy with SHARE_CATS, cellWords, drawStatus's texts, the notes) into draw/Hud.hz or a page module with twins and a node check; then the bubble's and perf drawing as Hud.hz draws (calls replayed); hud/frameBody last (orchestration). Watch the HUD part's top-level lets (keep definitions short: see the input program's stack lesson). 0.0.378 (12-03 ~09:55): the cell's words (cellWords) in world/draw/HudText.hz, a second program of the HUD part (Hud.hz had 39 top-level lets); node/hudtext-check.mjs 3,000 gnomes the same; HUD base 0.0285M to 0.0273M. Next in HudText.hz: drawStatus's texts, the notes (hazelPartsNote, waterNote, powerNote, gemWords, drawPortsNote), then hazelShareBy with SHARE_CATS. 09:42: 0.0.380, the status line's words in Hazel (HudText.hz hudWords: the speed run's, hearts, gems, what is had and ridden, wind, where and the place; hud()'s code the twin hudWordsJS; hudtext-check: 4,000 states, all the same). The HUD row 49.7% to 58.6% with every part on. Next: drawStatus's texts and the notes, then the bubble and perf drawing. 09:57: 0.0.381, the 🌰 bubble drawn in Hazel (draw/HudShare.hz, a third program; hudshare-check: 400 counts, every canvas call the same) and the status line under the game (HudText.hz statusWords). HUD's JavaScript left 19.4k (was 27.4k this morning). The page's other odds gone (caveHash in Misc.hz, diceRefill with the glue). Nine drawing checks now build with preambleFor. Next: frameBody, drawPerf, the notes, hazelShareBy. 10:12: 0.0.382-0.0.384: the 📊 box's numbers (HudPerf.hz), the share counted (shareBy, sharePct), the HUD each frame (HudMain.hz hud) and its small pieces (popWord, toggleMap, powerNote) in Hazel, each with a check of made-up states (all the same); the row's JavaScript that was not the HUD's sorted to its rows. The HUD with every part on: 100% Hazel (55.5k Hazel; twins 24k). 0.0.384 waits on 0.0.383's CI.",
    "log": [
     {
      "at": "2026-12-03T09:03-07:00",
@@ -38570,7 +38570,7 @@
   },
   "since": "2026-08-27",
   "replies": 8881,
-  "words": 2041583,
+  "words": 2041887,
   "read_hours_est": 143.0,
   "listen_hours_est": 212.7,
   "read_s_avg": 58,
@@ -38988,8 +38988,8 @@
    },
    "2026-12-03": {
     "replies": 32,
-    "words": 7567,
-    "chars": 43637
+    "words": 7871,
+    "chars": 45411
    }
   }
  },
