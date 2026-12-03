@@ -454,10 +454,14 @@ SHARE_FILE = os.path.expanduser("~/hazeljs-examples-ports/world/hazel-share.json
 SHARE_CATS = [("rules", "🧠 the rules"), ("update", "🔁 applying the game's rules, and the updates"), ("bot", "🏃 the speed run's bot"), ("drawing", "🎨 the drawing"), ("making", "🌍 making the world"),
               ("hud", "🖼️ the HUD"), ("input", "🎮 input: keys, pad, touch"), ("rides", "🐇 the rides and toggles"), ("sound", "🔊 sound, music and voice"), ("menus", "🪟 menus and the window"),
               ("files", "📂 loading and files"), ("tour", "🗺️ the tour, agenda, about"), ("checks", "💾 saves and checks"), ("helpers", "🧩 small game helpers"), ("data", "📋 data and state"),
-              ("switches", "🎚️ the Hazel/JS switches"), ("machinery", "⚙️ starting Hazel"), ("page", "🖱️ the page's other odds"), ("glue", "🔌 calling Hazel (goal: none)")]
-SHARE_NATURE = {"machinery": "stays JavaScript: it loads and compiles Hazel", "glue": "goes as the parts join up", "switches": "the switch itself stays JavaScript; its menu can be Hazel",
+              ("switches", "🎚️ the Hazel/JS switches"), ("machinery", "⚙️ starting Hazel"), ("page", "🖱️ the page's other odds"), ("glue", "🔌 calling Hazel: the glue")]
+# (Matthew, 2026-12-03, of the rows "we've discussed will not be ported": saves and checks, files, switching from JS to Hazel; with starting
+# Hazel and calling Hazel) the parts meant to stay JavaScript: last, just above the whole, blue, their bars filled from the right, as in the game's bubble
+STAY_JS = ["files", "checks", "switches", "machinery", "glue"]
+SHARE_NATURE = {"machinery": "stays JavaScript: it loads and compiles Hazel", "glue": "stays JavaScript: how the page calls Hazel; compressed and redesigned at the fixed point (#946)",
+                "switches": "stays JavaScript: switching each part between JavaScript and Hazel", "checks": "stays JavaScript: saves are out of scope for now (a livelit's own, TBD); the checks referee the twins",
                 "input": "the device's raw listeners stay JavaScript; what each input means to Hazel (#942)", "sound": "audio out stays JavaScript; the music as data and its choice to Hazel (#943, #944)",
-                "files": "fetch and files stay JavaScript", "menus": "DOM work: can be Hazel through host calls", "rides": "game logic: to Hazel with the input routing (#942)", "data": "constants to Hazel; the state stays (#937)",
+                "files": "stays JavaScript: fetch and files", "menus": "DOM work: can be Hazel through host calls", "rides": "game logic: to Hazel with the input routing (#942)", "data": "constants to Hazel; the state stays (#937)",
                 "helpers": "to Hazel (#936)", "tour": "to Hazel (#938)", "hud": "most already Hazel (draw/Hud.hz)"}
 def share_section_html():
     share_section = ""
@@ -476,20 +480,28 @@ def share_section_html():
             return ("".join(seg(by.get(k, [0, 0])[0], k == key, ("#c8a24a", "#6b5a33")) for k, _ in order if by.get(k, [0, 0])[0] > 0)
                     + "".join(seg(by.get(k, [0, 0])[1], k == key, ("#5aa8ff", "#2f4a66")) for k, _ in order if by.get(k, [0, 0])[1] > 0))
         def kM(n, places=0):   # (Matthew, 12-03: "Each number uses the most natural suffix": k up to 999k, then M with three places, as 1.227M)
-            return f"{n / 1e6:.3f}M" if round(n / 1000, places) >= 1000 else f"{n / 1000:.{places}f}k"
+            return "0" if n == 0 else f"{n / 1e6:.3f}M" if round(n / 1000, places) >= 1000 else f"{n / 1000:.{places}f}k"   # (none: "0", as the bubble prints it)
         def share_row(label, hz, js, note="", key="", order=()):
             pct = 100 * hz / max(1, hz + js)
             return (f'<tr><td>{e(label)}</td><td class="num">{pct:.1f}%</td><td><span style="display:inline-block;width:{1.6 * pct:.0f}px;height:8px;background:#c8a24a"></span>'
                     f'<span style="display:inline-block;width:{1.6 * (100 - pct):.0f}px;height:8px;background:#444"></span></td>'
                     f'<td class="num">{kM(hz)}</td><td class="num">{kM(js, 1)}</td><td style="white-space:nowrap">{mix_bar(key, order, key == "*all*")}</td><td>{e(note)}</td></tr>')
-        order = sorted([(k, lab) for k, lab in SHARE_CATS if k != "glue"], key=lambda kl: -(by.get(kl[0], [0, 0])[0] / max(1, sum(by.get(kl[0], [0, 0])))))   # (Matthew: the partly Hazel above the 0%: most Hazel first, ties as listed)
+        def stay_row(label, hz, js, note="", key="", order=()):
+            # (Matthew, 12-03: "keep this blue in the first bar count, and right justified, to indicate that it's intended to stay as JS"; "match the format
+            # of the lines above for Hazel and JS numbers") its share of all the code running, in blue, a blue bar filled from the right
+            pct = 100 * js / max(1, hz_all + js_all)
+            return (f'<tr><td>{e(label)}</td><td class="num" style="color:#5ad8ff">{pct:.1f}%</td><td><span style="display:inline-block;width:{1.6 * (100 - pct):.0f}px;height:8px;background:#3d4a55"></span>'
+                    f'<span style="display:inline-block;width:{1.6 * pct:.0f}px;height:8px;background:#5ad8ff"></span></td>'
+                    f'<td class="num">{kM(hz)}</td><td class="num">{kM(js, 1)}</td><td style="white-space:nowrap">{mix_bar(key, order)}</td><td>{e(note)}</td></tr>')
+        order = sorted([(k, lab) for k, lab in SHARE_CATS if k not in STAY_JS], key=lambda kl: -(by.get(kl[0], [0, 0])[0] / max(1, sum(by.get(kl[0], [0, 0])))))   # (Matthew: the partly Hazel above the 0%: most Hazel first, ties as listed)
+        stay = [(k, dict(SHARE_CATS)[k]) for k in STAY_JS]
         glue = by.get("glue", [0, 0])[1]
-        bar_order = order + [("glue", "🔌 calling Hazel")]   # (the glue's JavaScript in every row's bar, last, as in the game's bubble)
-        glue_row = (f'<tr><td>🔌 calling Hazel, the glue between them (goal: none)</td><td class="num">{100 * glue / max(1, hz_all + js_all):.1f}%</td><td></td>'
-                    f'<td class="num">0k</td><td class="num">{kM(glue, 1)}</td><td style="white-space:nowrap">{mix_bar("glue", bar_order)}</td><td>its share of all the code running, counted in the line below</td></tr>')
-        rows = "".join(share_row(lab, *by.get(k, [0, 0]), SHARE_NATURE.get(k, ""), k, bar_order) for k, lab in order) + glue_row + share_row("all the code running", hz_all, js_all, "", "*all*", bar_order)   # (Matthew, 12-03: the whole last, so the JS column adds up)
+        bar_order = order + stay   # (every row's segment in every row's bar, in the rows' order, as in the game's bubble)
+        rows = ("".join(share_row(lab, *by.get(k, [0, 0]), SHARE_NATURE.get(k, ""), k, bar_order) for k, lab in order)
+                + "".join(stay_row(lab, *by.get(k, [0, 0]), SHARE_NATURE.get(k, ""), k, bar_order) for k, lab in stay)
+                + share_row("all the code running", hz_all, js_all, "", "*all*", bar_order))   # (Matthew, 12-03: the whole last, so the JS column adds up)
         share_section = f"""<h2 id="hazel-share">🌰 Gnome world toward 100% Hazel: {e(sh.get("version", "?"))}</h2>
-    <p class="note">Every Hazel part on (the HUD's 🌰 Most Hazel), in characters of code with comments left out, from <code>world/hazel-share.json</code> of the latest release (node/hazel-share.mjs). All the code running: <b>{100 * hz_all / max(1, hz_all + js_all):.1f}% Hazel</b> ({kM(hz_all)} Hazel, {kM(js_all)} JavaScript, of which {kM(glue)} is 🔌 calling Hazel, the glue between them, goal: none; counted as the game's 🌰 bubble counts it). Tickets: {tk(940)} this table, {tk(941)} the page split, {tk(942)} input as a Hazel type, {tk(936)} {tk(937)} {tk(938)} {tk(939)} the rest.</p>
+    <p class="note">Every Hazel part on (the HUD's 🌰 Most Hazel), in characters of code with comments left out, from <code>world/hazel-share.json</code> of the latest release (node/hazel-share.mjs). All the code running: <b>{100 * hz_all / max(1, hz_all + js_all):.1f}% Hazel</b> ({kM(hz_all)} Hazel, {kM(js_all)} JavaScript, of which {kM(glue)} is 🔌 calling Hazel, the glue between them; counted as the game's 🌰 bubble counts it). The blue rows, last, are meant to stay JavaScript: their share of all the code, filled from the right. Tickets: {tk(940)} this table, {tk(941)} the page split, {tk(942)} input as a Hazel type, {tk(936)} {tk(937)} {tk(938)} {tk(939)} the rest.</p>
     <table class="share"><tr><th>Category</th><th>Hazel</th><th></th><th>Hazel</th><th>JS left</th><th>its part of all the code: Hazel gold, JavaScript blue</th><th>Note</th></tr>
     {rows}
     </table>
