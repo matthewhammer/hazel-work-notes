@@ -493,7 +493,8 @@ def share_section_html():
             return (f'<tr><td>{e(label)}</td><td class="num" style="color:#5ad8ff">{pct:.1f}%</td><td><span style="display:inline-block;width:{1.6 * (100 - pct):.0f}px;height:8px;background:#3d4a55"></span>'
                     f'<span style="display:inline-block;width:{1.6 * pct:.0f}px;height:8px;background:#5ad8ff"></span></td>'
                     f'<td class="num">{kM(hz)}</td><td class="num">{kM(js, 1)}</td><td style="white-space:nowrap">{mix_bar(key, order)}</td><td>{e(note)}</td></tr>')
-        order = sorted([(k, lab) for k, lab in SHARE_CATS if k not in STAY_JS], key=lambda kl: -(by.get(kl[0], [0, 0])[0] / max(1, sum(by.get(kl[0], [0, 0])))))   # (Matthew: the partly Hazel above the 0%: most Hazel first, ties as listed)
+        order = sorted([(k, lab) for k, lab in SHARE_CATS if k not in STAY_JS and sum(by.get(k, [0, 0])) > 0],   # (a row with nothing in it not shown: the page's other odds, since 0.0.381)
+                       key=lambda kl: -(by.get(kl[0], [0, 0])[0] / max(1, sum(by.get(kl[0], [0, 0])))))   # (Matthew: the partly Hazel above the 0%: most Hazel first, ties as listed)
         stay = [(k, dict(SHARE_CATS)[k]) for k in STAY_JS]
         glue = by.get("glue", [0, 0])[1]
         bar_order = order + stay   # (every row's segment in every row's bar, in the rows' order, as in the game's bubble)
