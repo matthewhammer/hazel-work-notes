@@ -30106,21 +30106,6 @@
    "log": []
   },
   {
-   "id": 939,
-   "area": "Gnome world: the 🎚️ Hazel/JS switches to Hazel",
-   "text": "⚙️ Balance and each part's 📦 box (hzHint 9.8k, BALANCE, applyBalance, refreshBalance, the part names), 42k: the menu's DOM built and kept by Hazel through host calls; the JavaScript kept only where the page needs it before Hazel is up.",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T20:34-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "gnome world"
-   ],
-   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we cannot dig at all, and also get lodged within it. My dig marks are not continuous.\" Then: \"let's file a ticket to fix the bunny dash --- and move back to draw to 100% as the main goal\"; \"come back to the bunny bug ticket later, after we hit 100% for drawing\".",
-   "progress": "",
-   "log": []
-  },
-  {
    "id": 942,
    "area": "Gnome world: input events as a Hazel type, routed in Hazel",
    "text": "<b>Matthew: \"in the spirit of having a fully Hazel-based account of what we want to massage into a livelit, I want to capture a game-specific Hazel type for input events, and have routing logic in Hazel to handle them when updating game state\".</b> A sum type of the game's inputs (keys, the pad's buttons, touches, menu buttons) in Hazel; the page's listeners only turn the device's raw events into its values; Hazel's router decides what each does to the game's state. <b>Done so far:</b> 0.0.359, page/Input.hz: the Input type (Press/Release of Left, Right, Up, Down, Dig, Dash; Do of ToggleMap, Build, Mount, MountCarpet, Listen; LetGoAll), the keys, the on-screen pad, the build and mount buttons and the window's blur decoded into it, one router; 0.0.360, a game controller in play (padPlay; ListenOnly, Pause). Left: the controller's other modes (🎯 set, 🎓 teach, the ride screen, paused) and the touch controller. <b>0.0.368</b> (12-03): rides batch 1, world/page/Toggles.hz built with Input.hz: the carpet and the jellyfish on or off, a ride taken by name, the mount button (the page's carpetToggle, jellyToggle, rideOnto, mountToggle now twins); node/toggles-check.mjs, 600 actions the same; rides 12.3k to 9.2k left. Next: Clover's rideToggle, ridePop (the rides' menu), rideStep, rideNear; then the controller's other modes and the touch controller. <b>0.0.369</b> (12-03): rides batch 2, Clover's rideToggle in Toggles.hz (raw values copied by the page: an undefined comes back from Hazel as (); the facing read as JS reads a number); toggles check 1000 actions + 2 by hand, 15 banners the same; rides 7.9k left. Next: ridePop (the rides' menu, DOM through host calls), then rideStep and rideNear. <b>0.0.370</b> (12-03): rides batch 3, the rides' menu (ridePop) in world/page/RideMenu.hz, a module of its own (Toggles past 45 top-level lets overflowed the build); toggles check adds the menu on a stand-in document, 400 actions the same; rides 5.1k left (rideStep 1.5k, rideNear 0.9k, nextRide, the ride screen's pad). 0.0.369 all green. <b>12-03 08:08, rides batch 4 parked:</b> the small predicates (rideOn, rideHave, nearClover, ridesCan, nextRide, useRide; ~1.2k) are also read every frame by the drawing (app.js ~7953) and from a frame loop started before KEYH exists; a dispatcher would add a Hazel crossing per frame for little. They go best folded into the drive part with rideStep and rideNear (and carpetHits/jellyHits, tile reads), with a timing check. <b>0.0.370</b> all green. <b>0.0.371</b> (08:07): the controller's other modes in world/page/PadModes.hz (🎯 set, 🎓 teach, the ride screen, paused), padPoll's branches now the twins padLearnJS/padTeachJS/padRideJS/padPausedJS; toggles check 600 frames the same. Left: padPoll's own play branch as a twin of Input.hz's padPlay, the touch controller (touchBuild 2.8k), the controller's dialog (padDialog 4.2k). <b>0.0.371</b> all green. <b>0.0.372</b> (08:17): the controller on the screen (touchBuild) in world/page/Touch.hz; the input's five modules flattened (deepest bind chains split) to build in 850 KB of stack, was ~950 of Chrome's ~984; toggles check adds 600 touch events. Input base 15.1k left (padDialog 4.2k next, then padPoll's play branch as padPlay's twin). <b>0.0.372</b> all green. <b>0.0.373</b> (08:22): the controller's dialog (padDialog) in world/page/PadDialog.hz, a second program beside the input's (six modules in one came within ~84 KB of the stack); toggles check 400 dialog actions the same. Input base 11.0k left (was 18.6k this morning): padPoll's own play branch, touchLabels, padUse, the pad's layouts. <b>0.0.374</b> (08:24): 🎓 taught (padTaught) in PadModes.hz; the controller run teaches to the end both ways. Next: padPoll's play branch as an explicit twin of Input.hz's padPlay (keys-check lifts it by text). <b>0.0.375</b> (08:25): padPoll's play branch is padPlayJS, the twin of Input.hz's padPlay. <b>Where 942 stands (12-03 08:25):</b> input base 18.6k → 9.6k, rides 12.3k → 5.1k today (0.0.368-0.0.375, every CI green so far). What is left is mostly the device's own plumbing (padPoll's getGamepads loop, touchSet's timers, touchPlace's layout, touchShow/touchWant), the controller's state and its constant tables (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, TOUCH: these go with ^ticket(937)'s data), and the rides' per-step pieces (rideStep, rideNear, the small predicates read each frame), which go best folded into the drive part with a timing check.",
@@ -30624,6 +30609,16 @@
  "current_ticket": 947,
  "current_note": "21:09: ^ticket(944) closed (done); ^ticket(943) is next in the queue",
  "closed_tickets": [
+  {
+   "id": 939,
+   "area": "Gnome world: the 🎚️ Hazel/JS switches to Hazel",
+   "added": "2026-12-02",
+   "text": "⚙️ Balance and each part's 📦 box (hzHint 9.8k, BALANCE, applyBalance, refreshBalance, the part names), 42k: the menu's DOM built and kept by Hazel through host calls; the JavaScript kept only where…",
+   "source": "Matthew, 2026-12-02: \"the bunny, when dashing, violates collision detection --- I can go through house-stone, which we…",
+   "status": "not needed",
+   "closed": "2026-12-03",
+   "outcome": "Matthew, 2026-12-03, of the bubble's rows \"we've discussed will not be ported: saves and checks ..., files, switching from JS to Hazel, etc.\": the 🎚️ switches stay JavaScript. The…"
+  },
   {
    "id": 934,
    "area": "Gnome world: Clover in the stone, and her digging",
@@ -38424,7 +38419,6 @@
   942,
   937,
   938,
-  939,
   932,
   933,
   923,
