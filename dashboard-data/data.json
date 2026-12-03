@@ -29819,7 +29819,7 @@
   {
    "id": 934,
    "area": "Gnome world: Clover in the stone, and her digging",
-   "text": "<b>Clover, dashing, went into the gnomes' stone and stuck there, and her dig marks were not continuous.</b> The stone: fixed in 0.0.341 (a slope let a gnome on into the tile ahead in the air, where slope_at never lifts it). Her digging: pushing into diggable ground she hops at the wall and never digs (on foot, the gnome digs a continuous tunnel); a change to her hop is Matthew's call.",
+   "text": "<b>Clover, dashing, went into the gnomes' stone and stuck there, and her dig marks were not continuous.</b> The stone: fixed in 0.0.341 (a slope let a gnome on into the tile ahead in the air, where slope_at never lifts it). Her digging: pushing into diggable ground she hops at the wall and never digs (on foot, the gnome digs a continuous tunnel); a change to her hop is Matthew's call. <b>Matthew, 12-03 ~08:30:</b> yes, she digs when pushed into diggable ground.",
    "added": "2026-12-02",
    "opened": "2026-12-02T15:53-07:00",
    "status": "open",
@@ -30119,7 +30119,7 @@
   {
    "id": 937,
    "area": "Gnome world: the 📋 constant tables to Hazel",
-   "text": "<b>Matthew: \"is it possible to port the data and tables to Hazel too?\" ... \"ok, good plan.\"</b> The plan: each constant table (ITEM, BIRD, TREE_LOOK, RIDES, CLOUD_DEPTHS, STRIP_T, ACT, ...) defined in Hazel and read by the page once Hazel is up; the JavaScript copy kept for the twins and the first moments, counted with the twins. The state (S, BOT, the tile arrays) stays. Dead ones (LIB_JIT, NO_HOP?) checked and deleted. <b>12-03 08:27 inventory (0.0.375, data row 14.1k):</b> the movable constant tables are a long tail: ITEM 2.6k, BIRD 1.1k, TAIL 1.0k, then TREE_LOOK, CAT_TAIL, STRIP_T, ACT, ACT_CODE, RIDES, CLOUD_DEPTHS, RABBIT_FUR, RABBIT_POSE, BANDS, HUE, HAWK_MODE, BIRD_KIND, BIRD_MODE, FLY_KIND, BUG_KIND, KIT, TILE_NAMES, GEMS, HOUSE_ROOM, PETAL, SAVE_KIND (~100-400 each; ~8-9k in all); the rest is live state that stays (S, BOT, mat, dist, cv, the caches, PLAN, WATER...). Dead: NO_HOP (only its own definition). Also for here: the controller's tables (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, PAD_FROM_TEACH, PAD_USUAL, TOUCH) from ^ticket(942). Open design point before starting: one precompiled data part (parts-aot) the page reads once Hazel is up, the JS copies kept for the first moments and counted with the twins, as planned.",
+   "text": "<b>Matthew: \"is it possible to port the data and tables to Hazel too?\" ... \"ok, good plan.\"</b> The plan: each constant table (ITEM, BIRD, TREE_LOOK, RIDES, CLOUD_DEPTHS, STRIP_T, ACT, ...) defined in Hazel and read by the page once Hazel is up; the JavaScript copy kept for the twins and the first moments, counted with the twins. The state (S, BOT, the tile arrays) stays. Dead ones (LIB_JIT, NO_HOP?) checked and deleted. <b>12-03 08:27 inventory (0.0.375, data row 14.1k):</b> the movable constant tables are a long tail: ITEM 2.6k, BIRD 1.1k, TAIL 1.0k, then TREE_LOOK, CAT_TAIL, STRIP_T, ACT, ACT_CODE, RIDES, CLOUD_DEPTHS, RABBIT_FUR, RABBIT_POSE, BANDS, HUE, HAWK_MODE, BIRD_KIND, BIRD_MODE, FLY_KIND, BUG_KIND, KIT, TILE_NAMES, GEMS, HOUSE_ROOM, PETAL, SAVE_KIND (~100-400 each; ~8-9k in all); the rest is live state that stays (S, BOT, mat, dist, cv, the caches, PLAN, WATER...). Dead: NO_HOP (only its own definition). Also for here: the controller's tables (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, PAD_FROM_TEACH, PAD_USUAL, TOUCH) from ^ticket(942). Open design point before starting: one precompiled data part (parts-aot) the page reads once Hazel is up, the JS copies kept for the first moments and counted with the twins, as planned. <b>Matthew, 12-03 ~08:30:</b> yes, as planned (one precompiled data part, the JS copies kept for the first moments and counted as twins).",
    "added": "2026-12-02",
    "opened": "2026-12-02T20:34-07:00",
    "status": "open",
@@ -30246,6 +30246,18 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-03T08:26-07:00",
+     "from": "claude",
+     "chars": 5257,
+     "asks": false,
+     "words": 887,
+     "read_s": 224,
+     "listen_s": 333,
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -30301,13 +30313,11 @@
   {
    "id": 945,
    "area": "Gnome world: a release's precompiled parts lag its page by ~2 minutes",
-   "text": "Each release goes live about 2 minutes before the parts aot job's commit of world/parts-aot.json does (0.0.367: page 07:33:10, parts 07:35:06 MST). A page loaded in between, for instance by taking the \"newer version\" offer at once, JIT-compiles the changed parts itself: Matthew's 07:45 screenshot, misc 48 of 63, 10.8 s, 40 fps, worst frame 289 ms. Not a cache: sw.js is network-first and parts-aot.json is fetched no-cache. Proposed fix: shared/offline.js offers a newer version only once the live parts-aot.json was compiled for it (the aot job writes the version it compiled into the file). <b>Blocked on Matthew:</b> asked 07:47, \"hold the newer-version offer until the precompiled parts catch up?\"",
+   "text": "Each release goes live about 2 minutes before the parts aot job's commit of world/parts-aot.json does (0.0.367: page 07:33:10, parts 07:35:06 MST). A page loaded in between, for instance by taking the \"newer version\" offer at once, JIT-compiles the changed parts itself: Matthew's 07:45 screenshot, misc 48 of 63, 10.8 s, 40 fps, worst frame 289 ms. Not a cache: sw.js is network-first and parts-aot.json is fetched no-cache. Proposed fix: shared/offline.js offers a newer version only once the live parts-aot.json was compiled for it (the aot job writes the version it compiled into the file). <b>Blocked on Matthew:</b> asked 07:47, \"hold the newer-version offer until the precompiled parts catch up?\" <b>Matthew, 12-03 ~08:30:</b> yes, hold it.",
    "added": "2026-12-03",
    "opened": "2026-12-03T07:47-07:00",
    "status": "open",
-   "tags": [
-    "blocked on Matthew"
-   ],
+   "tags": [],
    "chips": [
     "gnome world"
    ],
@@ -38115,12 +38125,13 @@
   }
  ],
  "queue": [
+  945,
+  934,
   936,
   942,
   937,
   938,
   939,
-  934,
   932,
   933,
   923,
@@ -38172,8 +38183,7 @@
   700,
   863,
   852,
-  889,
-  945
+  889
  ],
  "current_since": "2026-12-02T21:09-07:00",
  "next_meeting": {
