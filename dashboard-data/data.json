@@ -30266,6 +30266,23 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 945,
+   "area": "Gnome world: a release's precompiled parts lag its page by ~2 minutes",
+   "text": "Each release goes live about 2 minutes before the parts aot job's commit of world/parts-aot.json does (0.0.367: page 07:33:10, parts 07:35:06 MST). A page loaded in between, for instance by taking the \"newer version\" offer at once, JIT-compiles the changed parts itself: Matthew's 07:45 screenshot, misc 48 of 63, 10.8 s, 40 fps, worst frame 289 ms. Not a cache: sw.js is network-first and parts-aot.json is fetched no-cache. Proposed fix: shared/offline.js offers a newer version only once the live parts-aot.json was compiled for it (the aot job writes the version it compiled into the file). <b>Blocked on Matthew:</b> asked 07:47, \"hold the newer-version offer until the precompiled parts catch up?\"",
+   "added": "2026-12-03",
+   "opened": "2026-12-03T07:47-07:00",
+   "status": "open",
+   "tags": [
+    "blocked on Matthew"
+   ],
+   "chips": [
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-03 07:45, with a screenshot of 0.0.367 JIT-compiling misc: \"have you published a new version recently? eta to do so?\"",
+   "progress": "",
+   "log": []
   }
  ],
  "next_ticket": 945,
@@ -38104,7 +38121,8 @@
   700,
   863,
   852,
-  889
+  889,
+  945
  ],
  "current_since": "2026-12-02T21:09-07:00",
  "next_meeting": {
