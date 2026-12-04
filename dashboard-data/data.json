@@ -31689,6 +31689,10 @@
     {
      "at": "2026-12-04T14:49-07:00",
      "text": "#2873 m; e by type (bf9821ba7d): CI FAILED (Fast checks and Full tests; static checks green). Log shows menhir parse errors ('let x = ¿', 'let weekly = ¿') near the failure; cause not yet found. Not merged up. Next: read the failing test names (gh api jobs/<id>/logs, search for '[FAIL]')."
+    },
+    {
+     "at": "2026-12-04T15:00-07:00",
+     "text": "#2873's failures were two tests: the old 'a call of the program's own before ; is dropped' (now runs: 5) and my let <- format test (Parser.to_segment has no let <-; now FastParse). Fixed in 89b6ddb280, CI running; then merge cells-and-actions -> hazel-jit -> hazeljs."
     }
    ]
   },
@@ -31997,13 +32001,32 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T14:46-07:00",
+     "from": "matthew",
+     "chars": 181,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T14:47-07:00",
+     "from": "claude",
+     "chars": 1336,
+     "asks": false,
+     "words": 246,
+     "read_s": 62,
+     "listen_s": 92,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
     }
    ]
   }
  ],
  "next_ticket": 967,
- "current_ticket": 966,
- "current_note": "Next: ^ticket(966) the 🏆 trophies popup; then #2873's failed CI (bf9821ba7d) before merging it up. Gnome world 0.0.405 (fireflies, dense ring arcs) in CI.",
+ "current_ticket": 961,
+ "current_note": "#2873: test fixes pushed (89b6ddb280), CI running; then merge up the stack. Store lifetime still waits on Matthew.",
  "closed_tickets": [
   {
    "id": 960,
@@ -39969,7 +39992,7 @@
   889,
   962
  ],
- "current_since": "2026-12-04T14:49-07:00",
+ "current_since": "2026-12-04T15:00-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -39982,10 +40005,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8971,
-  "words": 2062362,
-  "read_hours_est": 144.4,
-  "listen_hours_est": 214.8,
+  "replies": 8975,
+  "words": 2062797,
+  "read_hours_est": 144.5,
+  "listen_hours_est": 214.9,
   "read_s_avg": 58,
   "listen_s_avg": 86,
   "days": {
@@ -40405,9 +40428,9 @@
     "chars": 99227
    },
    "2026-12-04": {
-    "replies": 61,
-    "words": 11891,
-    "chars": 66735
+    "replies": 65,
+    "words": 12326,
+    "chars": 69233
    }
   }
  },
