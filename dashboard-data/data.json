@@ -31034,6 +31034,63 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T10:58-07:00",
+     "from": "matthew",
+     "chars": 397,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T10:59-07:00",
+     "from": "matthew",
+     "chars": 117,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T10:59-07:00",
+     "from": "matthew",
+     "chars": 71,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T10:59-07:00",
+     "from": "claude",
+     "chars": 114,
+     "asks": false,
+     "words": 25,
+     "read_s": 6,
+     "listen_s": 9,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T10:59-07:00",
+     "from": "claude",
+     "chars": 977,
+     "asks": false,
+     "words": 178,
+     "read_s": 45,
+     "listen_s": 67,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T10:59-07:00",
+     "from": "claude",
+     "chars": 580,
+     "asks": false,
+     "words": 110,
+     "read_s": 28,
+     "listen_s": 41,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
     }
    ],
    "progress": "NOTES (13:27): #2493 at 414bf2a644, CI green. Alexander's 11-03 review: both points fixed with tests (15d52a42d6 renames a Fun's annotation, pinned in Test_Exp; 9aab442d17 decides duplicate/not-a-name sig items once). The 12-03 Core port (03df81afab, 38 files) checked mechanically: no structural == became phys_equal; for_all2 kept as for_all2_exn. FINDING on the branch preview (build.hazel.org/modules-ii/1-sig-types): Cyrus's #2732 capture bug (his 12-03 changes-requested) reproduces here, and in a module form: let f = fun (x : M.T) -> x in module M = { type T = Int } in f(true) rejects true against M.T (with T = Bool it is accepted; without the later module only the unbound error), so a later module captures a free path root. Minor: an unbound root reads 'Expected a module or tuple type, found type M', where a bare T reads 'T not found'. Verdict: approve once #2732's fix is carried in with the module program as a test; the base #2732 is blocked on Cyrus's review anyway."
@@ -31085,9 +31142,77 @@
    "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
    "log": [],
    "progress": "NOTES (13:33): #2495 at c82a7b13a4, CI green. Verdict: changes requested. Holds: distinct modules' abstract types apart, M.x + 1 rejected. CONFIRMED on the preview: (1) a sibling-rooted abstract member escapes: M.y + 1 accepted; with an outer Inner, Inner.get(M.y) accepted and evaluates to if 1 then 1 else 0 (unsound); (2) #2545 still open, and module Q = M.P loses identity; (3) regression vs #2494: let y : P.a = 1 through a labeled-tuple alias rejected; (4) shadowing M makes an earlier M.x usable as Int (v + 1 = 2). Minor from reading: test_sealed_module_type can't tell M.T from ?, Sig.re:335 comment. 09-13: 3.1, 3.3 settled; 3.2 = #2545; 3.4 now #2493's; 3.5 = item 3. Draft: scratchpad review-2495.md."
+  },
+  {
+   "id": 954,
+   "area": "Gnome world: M's level 3, 🐱 the cat level, with portals from levels 1 and 2",
+   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>M designs her own level, level 3, \"the cat level\".</b> A new entry \"3\" in world/levels.json (its seed saved, M named as its designer, what she places by hand kept there, as N's level 2 does), checked by node/level-check.mjs. Portals: one between levels 1 and 3, one between levels 2 and 3, at places I choose and we then adjust with M. On this level the spiral portal (drawVortex) has cat ears and whiskers. Ask M what else her level has (its name, its land, its things to find) before building past the portals; the cat art, the cat hero and the cat villagers are ^ticket(955), ^ticket(956) and ^ticket(957).",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T11:17-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples",
+    "M"
+   ],
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets.",
+   "progress": "",
+   "log": []
+  },
+  {
+   "id": 955,
+   "area": "Gnome world: isCatStyle art for level 3: cat-ear leaf pads and cat eyes on bushes and trees",
+   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>An isCatStyle flag on the existing artwork, not new art.</b> In the cat level: each bush has pads of leaves shaped like triangles, placed like cat ears; cat eyes on the bushes (M said \"maybe?\", so show her and ask), and the same on all the trees (drawTree). The vortex's ears and whiskers (^ticket(954)) use the same flag. The other levels draw exactly as before (their level-check digests unchanged).",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T11:17-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples",
+    "M"
+   ],
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets.",
+   "progress": "",
+   "log": []
+  },
+  {
+   "id": 956,
+   "area": "Gnome world: on level 3 the gnome becomes a cat: bunny runs and big leaps, stalking, climbing trees",
+   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>The player is a cat on the cat level.</b> It runs and jumps like the bunny (rules/Bunny.hz's hop), with big leaps for jumps. It can stalk like a cat (low and slow, a key or button for it, and the game controller's too: ^ticket(863)) and climb trees like a cat (up the trunk and onto the limbs, not by the ladders). \"etc.\": ask M what else her cat does. Drawn from the bunny's and gnome's art with isCatStyle where it fits.",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T11:17-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples",
+    "M"
+   ],
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets.",
+   "progress": "",
+   "log": []
+  },
+  {
+   "id": 957,
+   "area": "Gnome world: level 3's villagers are cat people, some on all fours, some upright to talk",
+   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>All the NPCs on the cat level are cat people.</b> Some walk on all fours; some stand upright and talk to us (bubbles as the villagers' now, drawVillager and drawVillagerProfile with isCatStyle: ears, whiskers, tail). Ask M who they are and what they say.",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T11:17-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples",
+    "M"
+   ],
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets.",
+   "progress": "",
+   "log": []
   }
  ],
- "next_ticket": 954,
+ "next_ticket": 958,
  "current_ticket": 950,
  "current_note": "13:19: Reviewing Modules II part 1 (#2493): the commits since the 11-03 review, and the Core port",
  "closed_tickets": [
@@ -38977,7 +39102,11 @@
   863,
   852,
   889,
-  946
+  946,
+  954,
+  955,
+  956,
+  957
  ],
  "current_since": "2026-12-03T13:19-07:00",
  "next_meeting": {
