@@ -31622,12 +31622,17 @@
    ],
    "source": "Matthew's 🐞 report, 2026-12-04 ~13:51",
    "progress": "0.0.396: the fallback (hazelStopped) and less kept. GitHub 'travel memory' run 47424689220 on 0.0.397: 5 rounds × 10 trips, all JS ~26 MB, all Hazel ~85 MB after GC (+~1 MB a round), reload fine, no crash. The laptop's crash was 0.0.395 code. Left: the slow growth; watch Matthew's Firefox.",
-   "log": []
+   "log": [
+    {
+     "at": "2026-12-04T14:26-07:00",
+     "text": "Found (Matthew's Firefox, 0.0.400, frozen then 'stuck in bush again'): Hazel's Travel.hz takes 13 s and runs out of memory on the cat level -> flying level trip (reproduced in the pane: 13082 ms then OOM; with travel=js 281 ms). 0.0.402: every trip by the page's travelJS (Hazel's with ?travelhz); after hazelStopped, a throw skips a frame (the second throw, IndexOutOfBounds from a part still in Hazel, had frozen it). Left: why Travel.hz blows up from level 3."
+    }
+   ]
   }
  ],
  "next_ticket": 966,
  "current_ticket": 961,
- "current_note": "#2873: m; e by type and the let <- format fix pushed (bf9821ba7d), CI running, then merge up. Store lifetime waits on Matthew. #2673, #2661 CI running; replies posted. Gnome world 0.0.400 (Clover climbs) in CI.",
+ "current_note": "0.0.402 pushed: trips by the page's travel (Hazel's Travel.hz froze 13 s and OOMed cat->flying), and no freeze on a second error. Next: find Travel.hz's blow-up; #2873 m; e CI; store lifetime waits on Matthew.",
  "closed_tickets": [
   {
    "id": 960,
@@ -39605,9 +39610,9 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8949,
-  "words": 2059805,
-  "read_hours_est": 144.2,
+  "replies": 8954,
+  "words": 2060420,
+  "read_hours_est": 144.3,
   "listen_hours_est": 214.6,
   "read_s_avg": 58,
   "listen_s_avg": 86,
@@ -40028,9 +40033,9 @@
     "chars": 99227
    },
    "2026-12-04": {
-    "replies": 39,
-    "words": 9334,
-    "chars": 52541
+    "replies": 44,
+    "words": 9949,
+    "chars": 55960
    }
   }
  },
