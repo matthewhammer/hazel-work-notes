@@ -31175,399 +31175,6 @@
    "progress": "NOTES (13:33): #2495 at c82a7b13a4, CI green. Verdict: changes requested. Holds: distinct modules' abstract types apart, M.x + 1 rejected. CONFIRMED on the preview: (1) a sibling-rooted abstract member escapes: M.y + 1 accepted; with an outer Inner, Inner.get(M.y) accepted and evaluates to if 1 then 1 else 0 (unsound); (2) #2545 still open, and module Q = M.P loses identity; (3) regression vs #2494: let y : P.a = 1 through a labeled-tuple alias rejected; (4) shadowing M makes an earlier M.x usable as Int (v + 1 = 2). Minor from reading: test_sealed_module_type can't tell M.T from ?, Sig.re:335 comment. 09-13: 3.1, 3.3 settled; 3.2 = #2545; 3.4 now #2493's; 3.5 = item 3. Draft: scratchpad review-2495.md."
   },
   {
-   "id": 954,
-   "area": "Gnome world: M's level 3, 🐱 the cat level, with portals from levels 1 and 2",
-   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>M designs her own level, level 3, \"the cat level\".</b> A new entry \"3\" in world/levels.json (its seed saved, M named as its designer, what she places by hand kept there, as N's level 2 does), checked by node/level-check.mjs. Portals: one between levels 1 and 3, one between levels 2 and 3, at places I choose and we then adjust with M. On this level the spiral portal (drawVortex) has cat ears and whiskers. Ask M what else her level has (its name, its land, its things to find) before building past the portals; the cat art, the cat hero and the cat villagers are ^ticket(955), ^ticket(956) and ^ticket(957).",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T11:17-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "M"
-   ],
-   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets.",
-   "progress": "0.0.390 (12-04 ~13:00): level 3 'The cat level' by M in levels.json, natural (a whole world from seed 333: villages, caves, villagers), no digging; portals 1→3 at level 1's far left (x 3.5), 2→3 at level 2's far right (x 889.5), 3→1 at the far left, 3→2 at the far right; the gnome comes out by the doorway leading back. Doorways INTO the cat level drawn in M's pink/teal (Dress Up's cat black hole) with ears and whiskers; ways back ordinary (Matthew's words). Left: the level check's recorded parts for level 3; M's own choices (name, seed, what is in it). 12-04 ~14:20: 0.0.390-0.0.392 all green (world run fixed in 0.0.392); level 3's 22 parts recorded in levels.json (193f994b77). Left: M's choices.",
-   "log": [
-    {
-     "at": "2026-12-04T11:16-07:00",
-     "from": "matthew",
-     "chars": 1049,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:03-07:00",
-     "from": "matthew",
-     "chars": 54,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:05-07:00",
-     "from": "matthew",
-     "chars": 129,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:05-07:00",
-     "from": "matthew",
-     "chars": 72,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:05-07:00",
-     "from": "claude",
-     "chars": 478,
-     "asks": false,
-     "words": 85,
-     "read_s": 21,
-     "listen_s": 32,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:05-07:00",
-     "from": "claude",
-     "chars": 116,
-     "asks": false,
-     "words": 19,
-     "read_s": 5,
-     "listen_s": 7,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:05-07:00",
-     "from": "claude",
-     "chars": 140,
-     "asks": false,
-     "words": 25,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:06-07:00",
-     "from": "matthew",
-     "chars": 49,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:06-07:00",
-     "from": "matthew",
-     "chars": 50,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:06-07:00",
-     "from": "claude",
-     "chars": 184,
-     "asks": false,
-     "words": 33,
-     "read_s": 8,
-     "listen_s": 12,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:11-07:00",
-     "text": "0.0.390 pushed (72fbf46)"
-    },
-    {
-     "at": "2026-12-04T12:14-07:00",
-     "from": "claude",
-     "chars": 2097,
-     "asks": false,
-     "words": 383,
-     "read_s": 97,
-     "listen_s": 144,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:16-07:00",
-     "from": "matthew",
-     "chars": 134,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:25-07:00",
-     "from": "claude",
-     "chars": 5589,
-     "asks": false,
-     "words": 1049,
-     "read_s": 264,
-     "listen_s": 393,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:34-07:00",
-     "from": "claude",
-     "chars": 3397,
-     "asks": true,
-     "words": 598,
-     "read_s": 151,
-     "listen_s": 224,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:38-07:00",
-     "from": "claude",
-     "chars": 569,
-     "asks": true,
-     "words": 99,
-     "read_s": 25,
-     "listen_s": 37,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T12:40-07:00",
-     "from": "claude",
-     "chars": 215,
-     "asks": true,
-     "words": 38,
-     "read_s": 10,
-     "listen_s": 14,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 955,
-   "area": "Gnome world: isCatStyle art for level 3: cat-ear leaf pads and cat eyes on bushes and trees, cat clouds",
-   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>An isCatStyle flag on the existing artwork, not new art.</b> In the cat level: each bush has pads of leaves shaped like triangles, placed like cat ears; cat eyes on the bushes (M said \"maybe?\", so show her and ask), and the same on all the trees (drawTree). <b>The clouds have an isCatStyle variant too</b> (Matthew, a few minutes later: \"clouds also have an isCatStyle variant\"), for example cat ears on the clouds or clouds shaped like cats; show M and ask. The vortex's ears and whiskers (^ticket(954)) use the same flag. The other levels draw exactly as before (their level-check digests unchanged).",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T11:17-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "M"
-   ],
-   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets. Then: \"oh --- for M's cat level -- clouds also have an isCatStyle variant\"",
-   "progress": "0.0.391 (12-04 ~13:40): isCatStyle() (levels.json 'cat') on the existing art: bushes get two big leafy ears (pink inside), little triangle leaf pads in pairs, blinking teal cat eyes; trees get leafy ears on mounds of leaf pads (Matthew: 'connect the leaf-ear things a bit more') and big teal eyes in the crown, swaying with it; clouds get cat ears and a sleepy cat face with teal whiskers. M's pink/teal from Dress Up's cat black hole. Drawn in JS over the Hazel or JS picture (a later Hazel port). Left: show M (bush eyes were 'maybe?').",
-   "log": [
-    {
-     "at": "2026-12-04T11:16-07:00",
-     "from": "matthew",
-     "chars": 1049,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T11:22-07:00",
-     "from": "matthew",
-     "chars": 66,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 956,
-   "area": "Gnome world: on level 3 the gnome becomes a cat: bunny runs and big leaps, stalking, climbing trees",
-   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>The player is a cat on the cat level.</b> It runs and jumps like the bunny (rules/Bunny.hz's hop), with big leaps for jumps. It can stalk like a cat (low and slow, a key or button for it, and the game controller's too: ^ticket(863)) and climb trees like a cat (up the trunk and onto the limbs, not by the ladders). \"etc.\": ask M what else her cat does. Drawn from the bunny's and gnome's art with isCatStyle where it fits.",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T11:17-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "M"
-   ],
-   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets.",
-   "progress": "0.0.391: in the cat level the hero is a black cat (Clover's drawRabbit with a cat option: pointed ears pink inside, long swaying tail, teal eye, pink collar + teal bell) moving with Clover's ride step (Ride.pre/post in Hazel): runs in hops ~10 tiles/s, leaps ~6 tiles; ↓ held on the ground stalks, long and low, ~1.7 tiles/s; climbs any grown tree, trunk and crown (catTreeMask). Carpet, jellyfish and Clover still the gnome. Left: ask M what else her cat does.",
-   "log": [
-    {
-     "at": "2026-12-04T11:16-07:00",
-     "from": "matthew",
-     "chars": 1049,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 957,
-   "area": "Gnome world: level 3's villagers are cat people, some on all fours, some upright to talk",
-   "text": "<b>Starts at 12:00 on 12-04, after the weekly reset.</b> <b>All the NPCs on the cat level are cat people.</b> Some walk on all fours; some stand upright and talk to us (bubbles as the villagers' now, drawVillager and drawVillagerProfile with isCatStyle: ears, whiskers, tail). Ask M who they are and what they say.",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T11:17-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "M"
-   ],
-   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have portals between 1 and 3, 2 and 3, in different places that you choose and we adjust. Importantly --- M wants her level to be 'the cat level' --- the spiral portal has some cat ears, and whiskers, somehow. In that level, each bush has pads of leaves shaped like triangles, placed like cat ears. There are cat eyes on the bushes (maybe?) --- ditto for all of the trees. Do you best to reuse the existing artwork, and extend it with isCatStyle flag that creates that extra features. The gnome person becomes a cat, and runs and jumps like the bunny, with big leaps for jumps. Also, want to be able to stalk like a cat, and climb trees like a cat, etc. All of the NPCs are cat people too. Some are walking on all fours (we can do that) and some are standing upright to talk to us.\" Minted to start at noon, when the weekly limit resets.",
-   "progress": "0.0.392 pushed (12-04 ~14:05): a third of the villagers cats on all fours (five coats; they keep to themselves), the rest upright cat people who talk (tail, ears pink inside, pink nose, teal whiskers). Same release: world run fixed (portals placed by the page; Hazel travel falls back to the page's on a stack overflow). Left: ask M who they are and what they say.",
-   "log": [
-    {
-     "at": "2026-12-04T11:16-07:00",
-     "from": "matthew",
-     "chars": 1049,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 958,
-   "area": "Gnome world: beds on N's flying level, and a 😴 sleep action that lies the gnome down into night",
-   "text": "<b>After the cat level's first version (^ticket(954) to ^ticket(957)).</b> <b>N: beds the gnome can sleep in on the flying level (level 2)</b>: in the underground houses (the gnome house, its rooms from World.village) and perhaps in tents above ground (there are no tents yet: new art from the existing pieces). <b>Sleep is an action in the game's controls</b>, like the others (the on-screen controller, the ⚙️ controls, the game controller's buttons: ^ticket(863)), not a stray keyboard letter; it shows only beside a bed. Then: the gnome lies down, Zzzz's float up, and the screen dims as night comes, with moon and stars drawn after Messed Up Dress Up's night sky (kids-choice-games dress-up/js/09-backgrounds.js: nightShow, skyBodiesSvg, the moon's phase), and we pass into a dream level: ^ticket(959).",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T11:20-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "N"
-   ],
-   "source": "Matthew, 2026-12-04, in chat: \"Next, after we have an initial MVP of this cat world, N wants the flying level to have beds that the gnome player can 'sleep in', both in the houses (underground) and perhaps in tents, above ground. When the gnome chooses to sleep (an action we should integrate into the game controls, not use some random letter on the keybord) --- we see them lay down, and Zzzz's come out, and the screen dims like it's becoming nighttime (look at Messed Up Dress Up for nighttime and moon, and stars in the sky reference drawings) --- and we transition to a dream level. Two different dream levels --- TBD. One for inside house. One for sleeping outside. Let's have them reuse the same drawings, but alter colors to be psychedelic. Lots of multi-color blends on sufaces. There's a portal in the dream level to 'wake up', and end the sleeping game phase, the night-time, and quickly transition back to day time.\"",
-   "progress": "0.0.393 pushed (12-04 ~14:50): Matthew picked ↓ beside a bed. The flying level's room beds (World.furnish kind 1) and two tents (levels.json tents, x 40.5 and 202.5); a 😴 ↓ sleep sign by a bed; ↓ lies the gnome down under a quilt, Zzz's rise, night falls (moon, stars) over ~4 s, then the dream. Waking skips the welcome card.",
-   "log": [
-    {
-     "at": "2026-12-04T11:19-07:00",
-     "from": "matthew",
-     "chars": 909,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T11:21-07:00",
-     "from": "matthew",
-     "chars": 242,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T11:24-07:00",
-     "from": "claude",
-     "chars": 1850,
-     "asks": false,
-     "words": 305,
-     "read_s": 77,
-     "listen_s": 114,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 959,
-   "area": "Gnome world: two dream levels, one for sleeping in a house and one outside, in psychedelic colours",
-   "text": "<b>After the cat level's first version (^ticket(954) to ^ticket(957)).</b> <b>Two dream levels, what is in them TBD with N:</b> one for sleeping in a house, one for sleeping outside (a tent). Each <b>reuses the same drawings with psychedelic colours</b>: lots of multi-colour blends on surfaces (ground, trees, bushes, houses, sky), as a recolouring of the existing art (a flag like the cat level's isCatStyle, ^ticket(955)), not new art. Saved in levels.json like the other levels. The way out is ^ticket(960).",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T11:20-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "N"
-   ],
-   "source": "Matthew, 2026-12-04, in chat: \"Next, after we have an initial MVP of this cat world, N wants the flying level to have beds that the gnome player can 'sleep in', both in the houses (underground) and perhaps in tents, above ground. When the gnome chooses to sleep (an action we should integrate into the game controls, not use some random letter on the keybord) --- we see them lay down, and Zzzz's come out, and the screen dims like it's becoming nighttime (look at Messed Up Dress Up for nighttime and moon, and stars in the sky reference drawings) --- and we transition to a dream level. Two different dream levels --- TBD. One for inside house. One for sleeping outside. Let's have them reuse the same drawings, but alter colors to be psychedelic. Lots of multi-color blends on sufaces. There's a portal in the dream level to 'wake up', and end the sleeping game phase, the night-time, and quickly transition back to day time.\"",
-   "progress": "0.0.393: levels 4 (house dream, seed 404) and 5 (outside dream, seed 505), natural worlds, drawn with moodLayer's shifting rainbow blends (composite color/overlay/soft-light) over the same drawings; plus Matthew's rainbow rings (spinning like Sonic's, rows and arcs over the land, +10 each). Left: N's say on what is in them; the level check's records for 4 and 5. 0.0.394: Matthew's star constellations between the rings (Big Dipper, Cassiopeia, Orion, the Cat; +20 a star, +100 a whole one), a celebration for each ring and star (swell, spin, burst, sparks), and a brass stab on the song's current chord, on its next sixteenth (shared/chip.js stab). 0.0.393 all green.",
-   "log": [
-    {
-     "at": "2026-12-04T11:19-07:00",
-     "from": "matthew",
-     "chars": 909,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T11:21-07:00",
-     "from": "matthew",
-     "chars": 242,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T11:24-07:00",
-     "from": "claude",
-     "chars": 1850,
-     "asks": false,
-     "words": 305,
-     "read_s": 77,
-     "listen_s": 114,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 960,
-   "area": "Gnome world: a wake-up portal in each dream level, quickly back to daytime",
-   "text": "<b>After the cat level's first version (^ticket(954) to ^ticket(957)).</b> <b>A portal in each dream level to wake up</b> (a spiral portal like drawVortex, in dream colours): it ends the sleeping phase and the night-time and <b>quickly turns back to day</b> (the dimming of ^ticket(958) run fast in reverse), the gnome getting up beside the bed it slept in.",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T11:20-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "N"
-   ],
-   "source": "Matthew, 2026-12-04, in chat: \"Next, after we have an initial MVP of this cat world, N wants the flying level to have beds that the gnome player can 'sleep in', both in the houses (underground) and perhaps in tents, above ground. When the gnome chooses to sleep (an action we should integrate into the game controls, not use some random letter on the keybord) --- we see them lay down, and Zzzz's come out, and the screen dims like it's becoming nighttime (look at Messed Up Dress Up for nighttime and moon, and stars in the sky reference drawings) --- and we transition to a dream level. Two different dream levels --- TBD. One for inside house. One for sleeping outside. Let's have them reuse the same drawings, but alter colors to be psychedelic. Lots of multi-color blends on sufaces. There's a portal in the dream level to 'wake up', and end the sleeping game phase, the night-time, and quickly transition back to day time.\"",
-   "progress": "0.0.393: each dream's ☀️ Wake up portal (a little way from where the dream begins) goes back to the bed slept in, the night lifting in 50 frames, '☀️ Good morning!'.",
-   "log": [
-    {
-     "at": "2026-12-04T11:19-07:00",
-     "from": "matthew",
-     "chars": 909,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T11:21-07:00",
-     "from": "matthew",
-     "chars": 242,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T11:24-07:00",
-     "from": "claude",
-     "chars": 1850,
-     "asks": false,
-     "words": 305,
-     "read_s": 77,
-     "listen_s": 114,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 961,
    "area": "Hazel: Cyrus's agent-generated reviews on our open PRs, their action items done in small steps between the campaign's",
    "text": "<b>Cyrus has added agent-generated reviews, with action items, to our open PRs.</b> Comments from him on 12-03 and 12-04 (gh, 11:3x 12-04): #2873, #2870, #2859, #2815, #2793, #2697, #2681, #2673, #2661 (12-04), #2837, #2603 (12-03); older ones on #2812 and #2583 (11-19, 10-29). For each PR: read his review, list its action items here (one line each: do it, ask Matthew, or answer why not), then do them <b>interleaved with the 100%-Hazel campaign</b> (^ticket(936) and the rest), a few at a time, the way the campaign goes in small increments. Fixes go to the bottom branch of a stack and merge upward (#2873 ← #2859 ← #2857); replies on GitHub are drafted for Matthew to approve before they are posted (🤖 prefix).",
@@ -31603,12 +31210,101 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 962,
+   "area": "Gnome world: M's and N's say on their levels (the cat level, the dreams)",
+   "text": "<b>First versions are live</b> (0.0.390-0.0.394): M's cat level (^ticket(954) to ^ticket(957)) and N's sleep and dreams (^ticket(958) to ^ticket(960)). Their own choices, to ask them: <b>M</b>: her level's name and seed (333 picked for now), what is in it, whether the bushes keep their eyes (she said \"maybe?\"), what else her cat does, who the cat people are and what they say. <b>N</b>: what is in the house dream and the outside dream, where the tents go, anything about waking up.",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T13:10-07:00",
+   "status": "open",
+   "tags": [
+    "blocked on Matthew"
+   ],
+   "chips": [
+    "Gnome world",
+    "M",
+    "N"
+   ],
+   "source": "split from ^ticket(954) to ^ticket(960) when they closed, 2026-12-04",
+   "progress": "",
+   "log": []
   }
  ],
- "next_ticket": 962,
- "current_ticket": 958,
- "current_note": "0.0.394 in CI (constellations, celebrations, horn stabs). Then: record levels 4 and 5 from the level check; close 954-960 as first versions for M's and N's review; back to the 100%-Hazel campaign, with Cyrus's reviews (^ticket(961)) between its steps.",
+ "next_ticket": 963,
+ "current_ticket": 961,
+ "current_note": "Cat level and dreams done (0.0.390-0.0.394, all green; levels 3-5 recorded). Next: Cyrus's agent reviews on our open PRs, between steps of the 100%-Hazel campaign (^ticket(936) on).",
  "closed_tickets": [
+  {
+   "id": 960,
+   "area": "Gnome world: a wake-up portal in each dream level, quickly back to daytime",
+   "added": "2026-12-04",
+   "text": "After the cat level's first version (^ticket(954) to ^ticket(957)).",
+   "source": "Matthew, 2026-12-04, in chat: \"Next, after we have an initial MVP of this cat world, N wants the flying level to have…",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "0.0.393: each dream's ☀️ Wake up portal back to the bed, the night lifting in under a second."
+  },
+  {
+   "id": 959,
+   "area": "Gnome world: two dream levels, one for sleeping in a house and one outside, in psychedelic colours",
+   "added": "2026-12-04",
+   "text": "After the cat level's first version (^ticket(954) to ^ticket(957)).",
+   "source": "Matthew, 2026-12-04, in chat: \"Next, after we have an initial MVP of this cat world, N wants the flying level to have…",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "0.0.393-0.0.394: the house and outside dreams (levels 4, 5, recorded 67600932a9) in shifting rainbow colours, with spinning rainbow rings and star constellations, celebrations and…"
+  },
+  {
+   "id": 958,
+   "area": "Gnome world: beds on N's flying level, and a 😴 sleep action that lies the gnome down into night",
+   "added": "2026-12-04",
+   "text": "After the cat level's first version (^ticket(954) to ^ticket(957)).",
+   "source": "Matthew, 2026-12-04, in chat: \"Next, after we have an initial MVP of this cat world, N wants the flying level to have…",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "0.0.393: ↓ beside a bed (the gnome houses' beds, two new tents) lies the gnome down, Zzz's, night with moon and stars, then a dream."
+  },
+  {
+   "id": 957,
+   "area": "Gnome world: level 3's villagers are cat people, some on all fours, some upright to talk",
+   "added": "2026-12-04",
+   "text": "Starts at 12:00 on 12-04, after the weekly reset.",
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have…",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "0.0.392: a third of the villagers cats on all fours, the rest upright cat people who talk."
+  },
+  {
+   "id": 956,
+   "area": "Gnome world: on level 3 the gnome becomes a cat: bunny runs and big leaps, stalking, climbing trees",
+   "added": "2026-12-04",
+   "text": "Starts at 12:00 on 12-04, after the weekly reset.",
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have…",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "0.0.391: the hero a black cat in the cat level, moving as Clover does (hops, ~6-tile leaps), ↓ to stalk, climbing any tree."
+  },
+  {
+   "id": 955,
+   "area": "Gnome world: isCatStyle art for level 3: cat-ear leaf pads and cat eyes on bushes and trees, cat clouds",
+   "added": "2026-12-04",
+   "text": "Starts at 12:00 on 12-04, after the weekly reset.",
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have…",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "0.0.391: isCatStyle bushes (leafy ears, triangle pads, teal eyes), trees (ears on leaf mounds, eyes in the crown), clouds (ears, sleepy face). M's say on the bush eyes in…"
+  },
+  {
+   "id": 954,
+   "area": "Gnome world: M's level 3, 🐱 the cat level, with portals from levels 1 and 2",
+   "added": "2026-12-04",
+   "text": "Starts at 12:00 on 12-04, after the weekly reset.",
+   "source": "Matthew, 2026-12-04, in chat: \"M has asked to design her own level of Gnome World that will become level 3. We can have…",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "First version live in 0.0.390-0.0.392 (https://matthewhammer.org/hazeljs-examples/world/): level 3, The cat level by M (seed 333, recorded 193f994b77), doorways from levels 1 and…"
+  },
   {
    "id": 937,
    "area": "Gnome world: the 📋 constant tables to Hazel",
@@ -39438,13 +39134,6 @@
   951,
   952,
   953,
-  954,
-  955,
-  956,
-  957,
-  958,
-  959,
-  960,
   961,
   948,
   936,
@@ -39503,9 +39192,10 @@
   700,
   863,
   852,
-  889
+  889,
+  962
  ],
- "current_since": "2026-12-04T13:00-07:00",
+ "current_since": "2026-12-04T13:10-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -39518,8 +39208,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8933,
-  "words": 2055947,
+  "replies": 8934,
+  "words": 2055966,
   "read_hours_est": 144.0,
   "listen_hours_est": 214.2,
   "read_s_avg": 58,
@@ -39941,9 +39631,9 @@
     "chars": 99227
    },
    "2026-12-04": {
-    "replies": 23,
-    "words": 5476,
-    "chars": 30432
+    "replies": 24,
+    "words": 5495,
+    "chars": 30558
    }
   }
  },
