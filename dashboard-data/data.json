@@ -31188,7 +31188,7 @@
     "Cyrus"
    ],
    "source": "Matthew, 2026-12-04, in chat: \"another ticket to mint and enqueue --- interleaved with doing the 100% Hazel Campaign (probably many small increments of progress, as before), I want to look at our open PRs --- Cyrus has added agent-generated reviews with action items.\"",
-   "progress": "",
+   "progress": "Read 12-04 ~15:15 (Cyrus's 'AI review' comments, Claude run for Cyrus; Bottom line / Things to think about / Bugs / Nits). <b>Real bugs:</b> #2873 (cells and actions): `m; e` decides 'is m an action?' by syntax, so an action in an if, a helper call or set_in before ; is silently dropped; the incremental evaluator reuses obj handles across edits; the stepper writes arrays while listing next steps; hazel format prints `inlet`; run_act anywhere breaks purity. Cyrus's suggestion: make ; type-directed and settle the store's lifetime before merging. #2859 (hazel-jit): six bugs, four silent wrong answers: mixed mode compiles the wrong function when a name is shadowed (HazelJitMixed.re:329/343), a recursive function branches on a hole, a returned array read back as a tuple, round and float_of_string differ from the interpreter. #2661 (TypHash): a collision can be built on purpose (Hashtbl.hash is Murmur3, its differentials hold for every seed), making a failing cast pass; fix: intern names to small ints. #2673 (reuse): a regression, parens or a slider around a literal under new ids blocks reuse of every enclosing let (fix: skip lex when unwrapping; add a slider test); plus two dev bugs it neither causes nor fixes (a changed type alias or binder annotation reuses a stale value). <b>No bugs, design and nits:</b> #2793 (steps now count about twice the work each, so every step limit is ~2x looser), #2697 (the node counter misses some paths), #2681 (10-27% cost with fresh arguments), #2870 (get_duplicate_labels_base still quadratic, rearrange_base ~cubic; long comments; add tests), #2815 (two behaviours on one key; tests for the keyboard part). #2837 and #2603: nothing new (2603's fix-ups pushed 12-03). Saved in this session's scratchpad reviews/.",
    "log": [
     {
      "at": "2026-12-04T11:26-07:00",
@@ -31208,6 +31208,10 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-04T13:13-07:00",
+     "text": "triaged the eleven reviews"
     }
    ]
   },
