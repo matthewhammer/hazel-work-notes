@@ -31401,9 +31401,57 @@
    "source": "split from ^ticket(954) to ^ticket(960) when they closed, 2026-12-04",
    "progress": "",
    "log": []
+  },
+  {
+   "id": 963,
+   "area": "Gnome world: a speed run for every level: dig, fly, cat, dream 1, dream 2",
+   "text": "<b>A speed-run bot for each level, each its own button:</b> the existing one is the <b>dig run</b> (level 1). New: the <b>fly run</b> (the flying level: every rainbow cloud and coin), the <b>cat run</b> (M's cat level), <b>dream 1</b> and <b>dream 2</b> (every ring and star in each dream). Each plays with the game's own controls, so a run that sticks shows where a player would; it collects every collectable in its level.",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T13:56-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples"
+   ],
+   "source": "Matthew, 2026-12-04: \"I think you should do an extended speed run bot that goes through all levels and collects all collectables (all rainbows, all coins, all things in each dream land). Let's have that as another speedrun button/plan. One for each level now. existing speedrun is 'dig run'; others are 'fly/dream runs' and 'cat run'\"; then \"if there are two dream levels, then dream 1 and dream 2\".",
+   "progress": "",
+   "log": []
+  },
+  {
+   "id": 964,
+   "area": "Gnome world: M's cat level, every animal a hybrid cat",
+   "text": "<b>M: each animal is a hybrid cat version of itself</b>: birds with cat ears and cat tails, and so on for the others; an animal that has ears already gets cat ears in their place, and a tail, a cat's tail. In the cat level only (isCatStyle), in M's colours.",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T13:56-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "M"
+   ],
+   "source": "Matthew, 2026-12-04: \"I recall another aspect of M's cat level: Each animal is a hybrid cat version of that animal -- birds have cat ears and cat tails, and similar for the others (if they already have ears, replace existing ears with cat ears; same for tail) --- I'm a little confused by this idea, but it's what she asked for.\"",
+   "progress": "",
+   "log": []
+  },
+  {
+   "id": 965,
+   "area": "Gnome world: going between levels under all Hazel runs the page out of memory",
+   "text": "<b>Matthew's Firefox froze in the flying level</b> (0.0.395, his 🐞: \"hazel: NOT ready, compiled, threw: out of memory\"; the gnome in mid-air at 9.50,160.00): a step threw and the rules stayed not ready. Reproduced in the browser pane (Chrome): ten trips between the five levels under ?all=hazel threw an OCaml exception, then the tab crashed. 0.0.396: the game goes on in JavaScript when a Hazel step throws (hazelStopped), dreams are not kept, and Hazel's travel takes no extra snapshot. Left: find what Hazel holds on to (a GitHub job tripping between levels and reading the heap, not the laptop).",
+   "added": "2026-12-04",
+   "opened": "2026-12-04T13:56-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel-jit"
+   ],
+   "source": "Matthew's 🐞 report, 2026-12-04 ~13:51",
+   "progress": "",
+   "log": []
   }
  ],
- "next_ticket": 963,
+ "next_ticket": 966,
  "current_ticket": 961,
  "current_note": "#2859's six jit bugs fixed and pushed (207000ed29), CI running; next: merge hazel-jit up into hazeljs, draft a 🤖 reply for Matthew's OK, then #2873's bugs (the ; by type is his design call).",
  "closed_tickets": [
@@ -39307,6 +39355,9 @@
   952,
   953,
   961,
+  965,
+  963,
+  964,
   948,
   936,
   942,
