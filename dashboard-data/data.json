@@ -32143,6 +32143,21 @@
    ],
    "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
    "progress": "12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved."
+  },
+  {
+   "id": 986,
+   "area": "hazel-jit: step/LevelRun.hz and LevelWalk.hz compile in seconds plainly but minutes in blocks of eight",
+   "text": "node/blocks-check.mjs tries every module in blocks of eight (inBlocks). LevelRun.hz (34 lets) builds plainly in 1.5 s; in blocks its first 8 lets take 2.2 s, 16 take 5.9 s, all 34 past 100 s (CI's blocks check ran past 15 minutes on 0.0.445). LevelWalk.hz (42 lets) likewise. The page builds them plainly (under 80 lets), so the game is not affected; the check now builds these two plainly only (SLOW_BLOCKS). Find what in them makes blocked compiling grow so (their opaque-object style: many small lets, Reflect calls, obj literals, nested if chains in binds?), and fix it in inBlocks or the jit.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T15:11-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel-jit",
+    "Gnome world"
+   ],
+   "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
+   "progress": "12-05 15:11: minted; blocks-check skips blocks for the two (SLOW_BLOCKS)."
   }
  ],
  "next_ticket": 984,
@@ -40288,8 +40303,8 @@
   },
   "since": "2026-08-27",
   "replies": 9016,
-  "words": 2078268,
-  "read_hours_est": 145.5,
+  "words": 2078507,
+  "read_hours_est": 145.6,
   "listen_hours_est": 216.5,
   "read_s_avg": 58,
   "listen_s_avg": 86,
@@ -40716,8 +40731,8 @@
    },
    "2026-12-05": {
     "replies": 23,
-    "words": 11437,
-    "chars": 67028
+    "words": 11676,
+    "chars": 68384
    }
   }
  },
