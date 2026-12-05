@@ -31274,7 +31274,7 @@
     "Cyrus"
    ],
    "source": "Matthew, 2026-12-04, in chat: \"another ticket to mint and enqueue --- interleaved with doing the 100% Hazel Campaign (probably many small increments of progress, as before), I want to look at our open PRs --- Cyrus has added agent-generated reviews with action items.\"",
-   "progress": "Read 12-04 ~15:15 (Cyrus's 'AI review' comments, Claude run for Cyrus; Bottom line / Things to think about / Bugs / Nits). <b>Real bugs:</b> #2873 (cells and actions): `m; e` decides 'is m an action?' by syntax, so an action in an if, a helper call or set_in before ; is silently dropped; the incremental evaluator reuses obj handles across edits; the stepper writes arrays while listing next steps; hazel format prints `inlet`; run_act anywhere breaks purity. Cyrus's suggestion: make ; type-directed and settle the store's lifetime before merging. #2859 (hazel-jit): six bugs, four silent wrong answers: mixed mode compiles the wrong function when a name is shadowed (HazelJitMixed.re:329/343), a recursive function branches on a hole, a returned array read back as a tuple, round and float_of_string differ from the interpreter. #2661 (TypHash): a collision can be built on purpose (Hashtbl.hash is Murmur3, its differentials hold for every seed), making a failing cast pass; fix: intern names to small ints. #2673 (reuse): a regression, parens or a slider around a literal under new ids blocks reuse of every enclosing let (fix: skip lex when unwrapping; add a slider test); plus two dev bugs it neither causes nor fixes (a changed type alias or binder annotation reuses a stale value). <b>No bugs, design and nits:</b> #2793 (steps now count about twice the work each, so every step limit is ~2x looser), #2697 (the node counter misses some paths), #2681 (10-27% cost with fresh arguments), #2870 (get_duplicate_labels_base still quadratic, rearrange_base ~cubic; long comments; add tests), #2815 (two behaviours on one key; tests for the keyboard part). #2837 and #2603: nothing new (2603's fix-ups pushed 12-03). Saved in this session's scratchpad reviews/.",
+   "progress": "Read 12-04 ~15:15 (Cyrus's 'AI review' comments, Claude run for Cyrus; Bottom line / Things to think about / Bugs / Nits). <b>Real bugs:</b> #2873 (cells and actions): `m; e` decides 'is m an action?' by syntax, so an action in an if, a helper call or set_in before ; is silently dropped; the incremental evaluator reuses obj handles across edits; the stepper writes arrays while listing next steps; hazel format prints `inlet`; run_act anywhere breaks purity. Cyrus's suggestion: make ; type-directed and settle the store's lifetime before merging. #2859 (hazel-jit): six bugs, four silent wrong answers: mixed mode compiles the wrong function when a name is shadowed (HazelJitMixed.re:329/343), a recursive function branches on a hole, a returned array read back as a tuple, round and float_of_string differ from the interpreter. #2661 (TypHash): a collision can be built on purpose (Hashtbl.hash is Murmur3, its differentials hold for every seed), making a failing cast pass; fix: intern names to small ints. #2673 (reuse): a regression, parens or a slider around a literal under new ids blocks reuse of every enclosing let (fix: skip lex when unwrapping; add a slider test); plus two dev bugs it neither causes nor fixes (a changed type alias or binder annotation reuses a stale value). <b>No bugs, design and nits:</b> #2793 (steps now count about twice the work each, so every step limit is ~2x looser), #2697 (the node counter misses some paths), #2681 (10-27% cost with fresh arguments), #2870 (get_duplicate_labels_base still quadratic, rearrange_base ~cubic; long comments; add tests), #2815 (two behaviours on one key; tests for the keyboard part). #2837 and #2603: nothing new (2603's fix-ups pushed 12-03). Saved in this session's scratchpad reviews/. <b>12-05:</b> #2873 bugs 1-4 and 7 done 12-04 (2e6c09336c store lifetime, bf9821ba7d by-type ;, 1344dbd888 format); bugs 5 and 6 under way.",
    "log": [
     {
      "at": "2026-12-04T11:26-07:00",
@@ -32446,8 +32446,8 @@
   }
  ],
  "next_ticket": 974,
- "current_ticket": 950,
- "current_note": "16:24: ^ticket(972) closed (done); ^ticket(950) is next in the queue",
+ "current_ticket": 961,
+ "current_note": "08:12: #2873 (cells and actions), Cyrus's review bugs 5 and 6: a sum constructor named ST or CellIn of two (MakeTerm.parse_sum_term), and a cast to a Named type checks which one (Ascriptions.internal_fits); tests added, type-check running",
  "closed_tickets": [
   {
    "id": 973,
@@ -40414,12 +40414,12 @@
   }
  ],
  "queue": [
+  961,
   950,
   951,
   952,
   953,
   966,
-  961,
   965,
   963,
   964,
@@ -40483,7 +40483,7 @@
   889,
   962
  ],
- "current_since": "2026-12-04T16:24-07:00",
+ "current_since": "2026-12-05T08:12-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -40496,8 +40496,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 8993,
-  "words": 2066831,
+  "replies": 8994,
+  "words": 2066862,
   "read_hours_est": 144.7,
   "listen_hours_est": 215.3,
   "read_s_avg": 58,
@@ -40922,6 +40922,11 @@
     "replies": 83,
     "words": 16360,
     "chars": 92119
+   },
+   "2026-12-05": {
+    "replies": 1,
+    "words": 31,
+    "chars": 164
    }
   }
  },
