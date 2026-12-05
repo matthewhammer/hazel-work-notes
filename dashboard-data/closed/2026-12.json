@@ -17,6 +17,13 @@
    {
     "at": "2026-12-04T14:26-07:00",
     "text": "Found (Matthew's Firefox, 0.0.400, frozen then 'stuck in bush again'): Hazel's Travel.hz takes 13 s and runs out of memory on the cat level -> flying level trip (reproduced in the pane: 13082 ms then OOM; with travel=js 281 ms). 0.0.402: every trip by the page's travelJS (Hazel's with ?travelhz); after hazelStopped, a throw skips a frame (the second throw, IndexOutOfBounds from a part still in Hazel, had frozen it). Left: why Travel.hz blows up from level 3."
+   },
+   {
+    "at": "2026-12-05T12:17-07:00",
+    "from": "matthew",
+    "chars": 59,
+    "asks": false,
+    "note": "from the transcripts"
    }
   ],
   "closed": "2026-12-05",
@@ -24,10 +31,10 @@
   "outcome": "0.0.442 green: the out-of-memory going between levels under Hazel was the flying level's welcome note handing null to the HUD's Hazel powerNote, whose slow path copied the whole world (10 s, Stack_overflow, 2.7 GB). Fixed; six trips among the levels with every part Hazel each under 0.13 s, the heap near 0.2 GB.",
   "metrics": {
    "open_minutes": 1357,
-   "matthew_messages": 0,
+   "matthew_messages": 1,
    "questions_to_matthew": 0,
-   "chars_exchanged": 0,
-   "tokens_est": 0,
+   "chars_exchanged": 59,
+   "tokens_est": 14,
    "sync_minutes_est": 0,
    "work_minutes": 45.0
   }
@@ -51,13 +58,43 @@
   "outcome": "0.0.439 (green with 0.0.442): the cat level's climbable trees marked again whenever the trees standing full grown change; a felled tree's tiles unmarked, marked again when grown back.",
   "metrics": {
    "open_minutes": 17,
-   "matthew_messages": 0,
+   "matthew_messages": 1,
    "questions_to_matthew": 0,
-   "chars_exchanged": 0,
-   "tokens_est": 0,
-   "sync_minutes_est": 0,
-   "work_minutes": 20.0
-  }
+   "chars_exchanged": 321,
+   "tokens_est": 80,
+   "sync_minutes_est": 0.0,
+   "work_minutes": 20.0,
+   "replies": 1,
+   "claude_words": 47,
+   "read_minutes_est": 0.2,
+   "listen_minutes_est": 0.3,
+   "read_s_avg": 12,
+   "listen_s_avg": 18,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  },
+  "log": [
+   {
+    "at": "2026-12-05T12:16-07:00",
+    "from": "matthew",
+    "chars": 83,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T12:16-07:00",
+    "from": "claude",
+    "chars": 238,
+    "asks": false,
+    "words": 47,
+    "read_s": 12,
+    "listen_s": 18,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ]
  },
  {
   "id": 975,
