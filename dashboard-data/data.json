@@ -32007,11 +32007,146 @@
      "text": "Found (Matthew's Firefox, 0.0.400, frozen then 'stuck in bush again'): Hazel's Travel.hz takes 13 s and runs out of memory on the cat level -> flying level trip (reproduced in the pane: 13082 ms then OOM; with travel=js 281 ms). 0.0.402: every trip by the page's travelJS (Hazel's with ?travelhz); after hazelStopped, a throw skips a frame (the second throw, IndexOutOfBounds from a part still in Hazel, had frozen it). Left: why Travel.hz blows up from level 3."
     }
    ]
+  },
+  {
+   "id": 974,
+   "area": "Gnome world's 🌰 share: split each partly-Hazel category into the browser's half (stays JavaScript) and the game's (to 100%)",
+   "text": "<b>The limits to 100%:</b> some of input (the gamepad, touch, the on-screen buttons), sound (playing, speech), menus (the page's elements, full screen, the viewport), the tour (its panel, timers) and the update (the frame loop, timing) is the browser's own interfaces, which Hazel cannot reach. Split each into a browser row (like state: stays 0%) and a game row that can reach 100%. Also re-sort the ~26k under helpers: ~12k is the cat level's and dreams' drawing, ~3k the speed run's level runs, ~2k sleeping, ~1.6k music, ~3k placing things; songStep is the birds' hand-over (glue), not sound. node/hazel-share.mjs, the HUD's 🌰 bubble (SHARE_CATS), the dashboard's share section.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 975,
+   "area": "Gnome world: the cat level's and dreams' drawing still in the page, to Hazel (with ^ticket(908))",
+   "text": "Found by ^ticket(974): ~12k of drawing filed under helpers, so drawing is nearer 95% than 98%: catTreeMarks, dreamSky, dreamWash, catPersonFace, catHouseMarks, catTreeMask, catSky, catBushMarks, catPersonTail, celebrate, prepaintNear, topsoilCol, confettoCol. Each to Magic.hz or Sky.hz (or a new module: Magic is full at 69 lets, Sky at 68), with its JavaScript twin and a node check.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 976,
+   "area": "Gnome world: the update's game half to 100% Hazel: the dreams' rings, the cat level, the checkers, sleeping",
+   "text": "From ^ticket(974): ringsStep, catStep, checkersStep, sleepStep and the sleep helpers (sleepTry, wakeNear, wokeUp, wakeAll, bedNear), travelHzSafe: game logic, the clock handed in. The frame loop (frameBody) and timedDraw stay the browser's.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 977,
+   "area": "Gnome world: the making's and data's leftovers to Hazel: placing the rings, stars, beds and Halloween; the tables",
+   "text": "From ^ticket(974): placeRings, lowered, halloweenHere, starsOf, ringsHere, bedsHere, buriedOut, portalsOf; tables CONSTELLATIONS, CAT_COATS, LEVEL_RUNS, SLEEP_LIE and the small ones, into make/ and the data part.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 978,
+   "area": "Gnome world: the speed run's level runs (fly, cat, dream 1 and 2) to Hazel's bot part",
+   "text": "From ^ticket(974): levelRunStart, levelRunTargets, levelRunWalk and its steps, levelRunOut, levelRunStop, clearRun, runCarpetOn, arriveBy: ~3k now under helpers. The bot category is 100% but for these, which its patterns miss.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 979,
+   "area": "Gnome world: the rides to 100% Hazel",
+   "text": "From ^ticket(974): rides 57%: rideStep, rideNear, nextRide, carpetHits, jellyHits, rideWall, rideHave, ridesCan, rideWanted, rideOn, ridePick, nearClover. Game logic, no browser limit.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 980,
+   "area": "Gnome world: input's game half to Hazel: what a press means",
+   "text": "From ^ticket(974): the pad layouts and actions (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, padLayouts, padUse, padButtonName, padKeepLayout, padLetGo, typing, the touch marks) and padPoll's mapping of buttons to actions, with reading the gamepad split out (the browser's half: getGamepads, touch events, the on-screen buttons' elements).",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 981,
+   "area": "Gnome world: sound's game half to Hazel: what to say and play",
+   "text": "From ^ticket(974): the voices' pitch and rate (voiceOf, the choice among the browser's voices staying the browser's), the talk's words (spoken, hushTalk, talkBuild), the cat level's and dreams' music and cues (catMusic, dreamMusic, owlHoot, hornStab, bandAt), the water's cues. Speaking (listen, readNote) and playing stay the browser's.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
+  },
+  {
+   "id": 982,
+   "area": "Gnome world: the tour's and menus' game halves to Hazel",
+   "text": "From ^ticket(974): the tour's script (tourOn's steps and queue, flyTo, stamp, heroLook, tourEsc), the agenda's contents (AGENDA's list, its element the browser's); the menus' few game pieces (pauser, fsWrap). The code panel, full screen, the viewport and the page's elements stay the browser's.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T10:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazel"
+   ],
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+   "progress": ""
   }
  ],
- "next_ticket": 974,
- "current_ticket": 963,
- "current_note": "09:40: 0.0.424 green on GitHub: nothing buried in levels with no digging; cat run 10 of 10",
+ "next_ticket": 983,
+ "current_ticket": 974,
+ "current_note": "10:58: splitting the 🌰 share's categories into the browser's and the game's; tickets 975-982 minted for the game halves; 0.0.425 green (the dreams' rings and stars as one Hazel layer)",
  "closed_tickets": [
   {
    "id": 938,
@@ -40008,8 +40143,17 @@
   }
  ],
  "queue": [
+  974,
   963,
   908,
+  975,
+  976,
+  977,
+  978,
+  979,
+  980,
+  981,
+  982,
   961,
   950,
   951,
@@ -40074,7 +40218,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T09:29-07:00",
+ "current_since": "2026-12-05T10:58-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
