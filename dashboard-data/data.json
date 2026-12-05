@@ -32010,27 +32010,22 @@
    ],
    "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
    "progress": "12-05 15:44: trial/985-obj-arrays CI GREEN (fast, static, full tests; de79832a4c) and deployed (build.hazel.org/trial/985-obj-arrays/hazel-lib.js); 12 Gnome world checks pass on it. WAITING ON MATTHEW: merge trial/985-obj-arrays into hazeljs (PR #2857's branch, the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release (his sign-in). 12-05 15:13: the trial's library (build.hazel.org/trial/985-obj-arrays/hazel-lib.js) fixes it: mk(0) answers [], the level runs' round trip passes, and 12 Gnome world checks pass on it (levelrun, dreams, dreamland, build, data, drive, takes, travel, runbot, tick, jelly, takes-effects). First Hazel CI failed on my test (List.iter wants ~f, warning 6); fixed in de79832a4c, CI running. WAITING ON MATTHEW after green: merging trial/985-obj-arrays into hazeljs (the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release. 0.0.446 guards levelRunTargets with || [] meanwhile. 12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved."
-  },
-  {
-   "id": 986,
-   "area": "hazel-jit: step/LevelRun.hz and LevelWalk.hz compile in seconds plainly but minutes in blocks of eight",
-   "text": "node/blocks-check.mjs tries every module in blocks of eight (inBlocks). LevelRun.hz (34 lets) builds plainly in 1.5 s; in blocks its first 8 lets take 2.2 s, 16 take 5.9 s, all 34 past 100 s (CI's blocks check ran past 15 minutes on 0.0.445). LevelWalk.hz (42 lets) likewise. The page builds them plainly (under 80 lets), so the game is not affected; the check now builds these two plainly only (SLOW_BLOCKS). Find what in them makes blocked compiling grow so (their opaque-object style: many small lets, Reflect calls, obj literals, nested if chains in binds?), and fix it in inBlocks or the jit.",
-   "added": "2026-12-05",
-   "opened": "2026-12-05T15:11-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazel-jit",
-    "Gnome world"
-   ],
-   "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
-   "progress": "12-05 15:59: FOUND AND FIXED, 0.0.456 pushed: a comment after a top-level let's ';' (my `has` lines in LevelRun/LevelWalk, one in PadState) made inBlocks' output a parse hole, which took minutes to fail; on their own lines LevelRun builds in blocks in 1.7 s, LevelWalk 2.4 s; blocks-check tries every module in blocks again. Waiting on CI. 12-05 15:11: minted; blocks-check skips blocks for the two (SLOW_BLOCKS)."
   }
  ],
  "next_ticket": 984,
  "current_ticket": 963,
  "current_note": "16:00: ^ticket(987) closed (closed); ^ticket(963) is next in the queue",
  "closed_tickets": [
+  {
+   "id": 986,
+   "area": "hazel-jit: step/LevelRun.hz and LevelWalk.hz compile in seconds plainly but minutes in blocks of eight",
+   "added": "2026-12-05",
+   "text": "node/blocks-check.mjs tries every module in blocks of eight (inBlocks). LevelRun.hz (34 lets) builds plainly in 1.5 s; in blocks its first 8 lets take 2.2 s, 16 take 5.9 s, all 34 past 100 s (CI's…",
+   "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "0.0.456 green, blocks check included: a comment after a let's ';' had made the blocked build a parse hole; every module tried in blocks again"
+  },
   {
    "id": 987,
    "area": "Gnome world: the 🌰 helpers category to 100%: the page's small helpers",
@@ -40234,10 +40229,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9016,
-  "words": 2080283,
+  "replies": 9017,
+  "words": 2081006,
   "read_hours_est": 145.7,
-  "listen_hours_est": 216.7,
+  "listen_hours_est": 216.8,
   "read_s_avg": 58,
   "listen_s_avg": 87,
   "days": {
@@ -40662,9 +40657,9 @@
     "chars": 92119
    },
    "2026-12-05": {
-    "replies": 23,
-    "words": 13452,
-    "chars": 78699
+    "replies": 24,
+    "words": 14175,
+    "chars": 82882
    }
   }
  },

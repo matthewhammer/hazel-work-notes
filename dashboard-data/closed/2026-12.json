@@ -1,5 +1,31 @@
 [
  {
+  "id": 986,
+  "area": "hazel-jit: step/LevelRun.hz and LevelWalk.hz compile in seconds plainly but minutes in blocks of eight",
+  "text": "node/blocks-check.mjs tries every module in blocks of eight (inBlocks). LevelRun.hz (34 lets) builds plainly in 1.5 s; in blocks its first 8 lets take 2.2 s, 16 take 5.9 s, all 34 past 100 s (CI's blocks check ran past 15 minutes on 0.0.445). LevelWalk.hz (42 lets) likewise. The page builds them plainly (under 80 lets), so the game is not affected; the check now builds these two plainly only (SLOW_BLOCKS). Find what in them makes blocked compiling grow so (their opaque-object style: many small lets, Reflect calls, obj literals, nested if chains in binds?), and fix it in inBlocks or the jit.",
+  "added": "2026-12-05",
+  "opened": "2026-12-05T15:11-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "hazel-jit",
+   "Gnome world"
+  ],
+  "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
+  "progress": "12-05 15:59: FOUND AND FIXED, 0.0.456 pushed: a comment after a top-level let's ';' (my `has` lines in LevelRun/LevelWalk, one in PadState) made inBlocks' output a parse hole, which took minutes to fail; on their own lines LevelRun builds in blocks in 1.7 s, LevelWalk 2.4 s; blocks-check tries every module in blocks again. Waiting on CI. 12-05 15:11: minted; blocks-check skips blocks for the two (SLOW_BLOCKS).",
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T16:04-07:00",
+  "outcome": "0.0.456 green, blocks check included: a comment after a let's ';' had made the blocked build a parse hole; every module tried in blocks again",
+  "metrics": {
+   "open_minutes": 53,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 987,
   "area": "Gnome world: the 🌰 helpers category to 100%: the page's small helpers",
   "text": "After ^ticket(975)-(984), every game category's own JavaScript is 0 but helpers (3.4k): trophyWatch (917, the save's totals), near and nearWide (the rules' windows of tiles), catTreesCheck, floorAt, topOf, the cat level's checks (catHero, catRider, isCatStyle, catCoat, catFours), trophy, openSky, viewNear, lerpKeep, camTop, and the basic ones (inside, at, hyp, rnd, seededR, bytesOf, treeAt). Each to Hazel where it is game logic (trophyWatch, trophy, the cat level's), or counted where it belongs (machinery, glue) where it is the page's plumbing.",
