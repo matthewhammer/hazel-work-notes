@@ -32007,7 +32007,7 @@
     "hazel-jit"
    ],
    "source": "Matthew's 🐞 report, 2026-12-04 ~13:51",
-   "progress": "12-05 12:21: Matthew again (0.0.435, Firefox): \"switching from cat level to flying level crashed my browser\". Reproducing in the pane, the heap read across trips. 0.0.396: the fallback (hazelStopped) and less kept. GitHub 'travel memory' run 47424689220 on 0.0.397: 5 rounds × 10 trips, all JS ~26 MB, all Hazel ~85 MB after GC (+~1 MB a round), reload fine, no crash. The laptop's crash was 0.0.395 code. Left: the slow growth; watch Matthew's Firefox.",
+   "progress": "12-05 12:29: FOUND AND FIXED, 0.0.442: with the HUD in Hazel, the flying level's welcome note passed null as powerNote's kind (a String); the compiled wrapper fell to its slow path, which copies its arguments, the page's whole world with them: 9.6 s, Stack_overflow, the heap 0.24 → 2.7 GB. Now \"\" for none. In the game, all parts Hazel: six trips among the cat, flying and dream levels each under 0.13 s, heap ~0.2 GB. Found by wrapping every part's functions (WorldTest.holders(), new). 12-05 12:21: Matthew again (0.0.435, Firefox): \"switching from cat level to flying level crashed my browser\". Reproducing in the pane, the heap read across trips. 0.0.396: the fallback (hazelStopped) and less kept. GitHub 'travel memory' run 47424689220 on 0.0.397: 5 rounds × 10 trips, all JS ~26 MB, all Hazel ~85 MB after GC (+~1 MB a round), reload fine, no crash. The laptop's crash was 0.0.395 code. Left: the slow growth; watch Matthew's Firefox.",
    "log": [
     {
      "at": "2026-12-04T14:26-07:00",
@@ -32244,7 +32244,7 @@
  ],
  "next_ticket": 984,
  "current_ticket": 965,
- "current_note": "12:21: Matthew's crash going from the cat level to the flying level (^ticket(965)); 0.0.439 (felled trees, ^ticket(983)) and 0.0.440 pushed",
+ "current_note": "12:29: 0.0.442 pushed: Matthew's crash (cat → flying level) found and fixed (^ticket(965)); the felled trees (^ticket(983)) in 0.0.439; CI running",
  "closed_tickets": [
   {
    "id": 975,
