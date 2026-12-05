@@ -32128,6 +32128,21 @@
    ],
    "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
    "progress": "12-05 14:30: minted; hazel-share's vortexStep fix and SHARE_HIDDEN pushed."
+  },
+  {
+   "id": 985,
+   "area": "hazel-jit: a compiled part called back from inside another part's host call sometimes answers null",
+   "text": "Found working ^ticket(978): step/LevelWalk.hz asking the page for the targets (d.lrTargets → levelRunTargets → step/LevelRun.hz targets, another program of the same part) got the array 869 times and null on call 870 of the fly run (levelrun-check's world), though called directly it always answers. Likely the inner run fails (fuel or stack shared with the outer run?) and its slow path answers null. Repro: ~/hazel-work-notes/repro/2026-12-05-hazel-jit-reentry-null.mjs (run from ~/hazeljs-examples-ports with the Hazel library; it is node/levelrun-check.mjs with LevelWalk's own targets swapped for the page's call). Until fixed, a module keeps its own copy instead of asking another part through the page for a value; unit-answering round trips (lrStop, lrFinish, lrCarpet) passed. Matters for the rides (^ticket(979)), whose helpers Toggles.hz and RideMenu.hz ask the page for.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T14:58-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel-jit",
+    "Gnome world"
+   ],
+   "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
+   "progress": "12-05 14:58: minted; repro saved."
   }
  ],
  "next_ticket": 984,
