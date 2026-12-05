@@ -31274,7 +31274,7 @@
     "Cyrus"
    ],
    "source": "Matthew, 2026-12-04, in chat: \"another ticket to mint and enqueue --- interleaved with doing the 100% Hazel Campaign (probably many small increments of progress, as before), I want to look at our open PRs --- Cyrus has added agent-generated reviews with action items.\"",
-   "progress": "Read 12-04 ~15:15 (Cyrus's 'AI review' comments, Claude run for Cyrus; Bottom line / Things to think about / Bugs / Nits). <b>Real bugs:</b> #2873 (cells and actions): `m; e` decides 'is m an action?' by syntax, so an action in an if, a helper call or set_in before ; is silently dropped; the incremental evaluator reuses obj handles across edits; the stepper writes arrays while listing next steps; hazel format prints `inlet`; run_act anywhere breaks purity. Cyrus's suggestion: make ; type-directed and settle the store's lifetime before merging. #2859 (hazel-jit): six bugs, four silent wrong answers: mixed mode compiles the wrong function when a name is shadowed (HazelJitMixed.re:329/343), a recursive function branches on a hole, a returned array read back as a tuple, round and float_of_string differ from the interpreter. #2661 (TypHash): a collision can be built on purpose (Hashtbl.hash is Murmur3, its differentials hold for every seed), making a failing cast pass; fix: intern names to small ints. #2673 (reuse): a regression, parens or a slider around a literal under new ids blocks reuse of every enclosing let (fix: skip lex when unwrapping; add a slider test); plus two dev bugs it neither causes nor fixes (a changed type alias or binder annotation reuses a stale value). <b>No bugs, design and nits:</b> #2793 (steps now count about twice the work each, so every step limit is ~2x looser), #2697 (the node counter misses some paths), #2681 (10-27% cost with fresh arguments), #2870 (get_duplicate_labels_base still quadratic, rearrange_base ~cubic; long comments; add tests), #2815 (two behaviours on one key; tests for the keyboard part). #2837 and #2603: nothing new (2603's fix-ups pushed 12-03). Saved in this session's scratchpad reviews/. <b>12-05:</b> #2873 bugs 1-4 and 7 done 12-04 (2e6c09336c store lifetime, bf9821ba7d by-type ;, 1344dbd888 format); bugs 5 and 6 under way.",
+   "progress": "Read 12-04 ~15:15 (Cyrus's 'AI review' comments, Claude run for Cyrus; Bottom line / Things to think about / Bugs / Nits). <b>Real bugs:</b> #2873 (cells and actions): `m; e` decides 'is m an action?' by syntax, so an action in an if, a helper call or set_in before ; is silently dropped; the incremental evaluator reuses obj handles across edits; the stepper writes arrays while listing next steps; hazel format prints `inlet`; run_act anywhere breaks purity. Cyrus's suggestion: make ; type-directed and settle the store's lifetime before merging. #2859 (hazel-jit): six bugs, four silent wrong answers: mixed mode compiles the wrong function when a name is shadowed (HazelJitMixed.re:329/343), a recursive function branches on a hole, a returned array read back as a tuple, round and float_of_string differ from the interpreter. #2661 (TypHash): a collision can be built on purpose (Hashtbl.hash is Murmur3, its differentials hold for every seed), making a failing cast pass; fix: intern names to small ints. #2673 (reuse): a regression, parens or a slider around a literal under new ids blocks reuse of every enclosing let (fix: skip lex when unwrapping; add a slider test); plus two dev bugs it neither causes nor fixes (a changed type alias or binder annotation reuses a stale value). <b>No bugs, design and nits:</b> #2793 (steps now count about twice the work each, so every step limit is ~2x looser), #2697 (the node counter misses some paths), #2681 (10-27% cost with fresh arguments), #2870 (get_duplicate_labels_base still quadratic, rearrange_base ~cubic; long comments; add tests), #2815 (two behaviours on one key; tests for the keyboard part). #2837 and #2603: nothing new (2603's fix-ups pushed 12-03). Saved in this session's scratchpad reviews/. <b>12-05:</b> #2873 bugs 1-4 and 7 done 12-04 (2e6c09336c store lifetime, bf9821ba7d by-type ;, 1344dbd888 format); Bugs 5 and 6 done 12-05: c6071b8e13 on cells-and-actions (a sum's ST/CellIn constructor of two reads as a constructor again, MakeTerm.parse_sum_term; a cast to a Named type checks which one, Ascriptions.internal_fits; 4 tests), merged up as 9361b7cd8a (hazel-jit) and 34e987bbeb (hazeljs, a conflict beside in_type_order, both kept); CI running. With that, all seven of Cyrus's #2873 bugs are addressed; his 'things to think about' (purity of run_act, typed arrays, the scoped run's ergonomics, 23 global names, editing let <-, transaction scope) remain design questions for Matthew.",
    "log": [
     {
      "at": "2026-12-04T11:26-07:00",
@@ -32207,248 +32207,22 @@
      "text": "Found (Matthew's Firefox, 0.0.400, frozen then 'stuck in bush again'): Hazel's Travel.hz takes 13 s and runs out of memory on the cat level -> flying level trip (reproduced in the pane: 13082 ms then OOM; with travel=js 281 ms). 0.0.402: every trip by the page's travelJS (Hazel's with ?travelhz); after hazelStopped, a throw skips a frame (the second throw, IndexOutOfBounds from a part still in Hazel, had frozen it). Left: why Travel.hz blows up from level 3."
     }
    ]
-  },
-  {
-   "id": 966,
-   "area": "Gnome world: a 🏆 trophy button by ⚙️, a popup of lifetime totals",
-   "text": "<b>A 🏆 button next to ⚙️ opens a popup of totals over the whole game</b> (kept across dreams, levels, reloads and saves, even when the jump resets): constellations completed (all dream visits), rings, gems, rainbow clouds, cat heads, and every other collectable that comes in multiples (coins, stars; not the power-ups). Counters in the save (snapshot/restore), bumped where each is taken (ringsStep, stars, coinsStep, rainbowsStep, gems, catHeadFound). <b>Also (Matthew, 15:08): minutes of gameplay for that save file; the save file accumulates all of this</b> (the counters and the frames played live in the save, snapshot/restore, carried through doorways as points are, never reset by waking or a new level).",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T14:49-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples"
-   ],
-   "source": "Matthew, 2026-12-04 ~15:05: \"let's have a trophy button next to the settings button --- it gives a pop up showing: total constellations, over all dream sequences (even if our jump gets reset); total rings; total gems; total rainbows; total cat heads; Another other thing we can collect (not a power up, but a collectable that's given in multiples)\" Then: \"and the trophy can also say how many minutes of gameplay have happened for that save file too\"; \"the save file accumulates all of this stuff\".",
-   "progress": "",
-   "log": [
-    {
-     "at": "2026-12-04T14:33-07:00",
-     "from": "matthew",
-     "chars": 217,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:33-07:00",
-     "from": "matthew",
-     "chars": 44,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:33-07:00",
-     "from": "claude",
-     "chars": 437,
-     "asks": false,
-     "words": 77,
-     "read_s": 19,
-     "listen_s": 29,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:33-07:00",
-     "from": "claude",
-     "chars": 86,
-     "asks": false,
-     "words": 15,
-     "read_s": 4,
-     "listen_s": 6,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:35-07:00",
-     "from": "claude",
-     "chars": 1403,
-     "asks": false,
-     "words": 266,
-     "read_s": 67,
-     "listen_s": 100,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:38-07:00",
-     "from": "claude",
-     "chars": 256,
-     "asks": false,
-     "words": 44,
-     "read_s": 11,
-     "listen_s": 16,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:39-07:00",
-     "from": "matthew",
-     "chars": 280,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:39-07:00",
-     "from": "matthew",
-     "chars": 65,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:39-07:00",
-     "from": "claude",
-     "chars": 236,
-     "asks": false,
-     "words": 43,
-     "read_s": 11,
-     "listen_s": 16,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:39-07:00",
-     "from": "claude",
-     "chars": 385,
-     "asks": false,
-     "words": 64,
-     "read_s": 16,
-     "listen_s": 24,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:41-07:00",
-     "from": "claude",
-     "chars": 1431,
-     "asks": false,
-     "words": 264,
-     "read_s": 67,
-     "listen_s": 99,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:42-07:00",
-     "from": "matthew",
-     "chars": 65,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:42-07:00",
-     "from": "claude",
-     "chars": 246,
-     "asks": false,
-     "words": 39,
-     "read_s": 10,
-     "listen_s": 15,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:46-07:00",
-     "from": "matthew",
-     "chars": 181,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:47-07:00",
-     "from": "claude",
-     "chars": 1336,
-     "asks": false,
-     "words": 246,
-     "read_s": 62,
-     "listen_s": 92,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:49-07:00",
-     "from": "matthew",
-     "chars": 338,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:50-07:00",
-     "from": "matthew",
-     "chars": 138,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:50-07:00",
-     "from": "claude",
-     "chars": 992,
-     "asks": false,
-     "words": 180,
-     "read_s": 45,
-     "listen_s": 68,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:50-07:00",
-     "from": "claude",
-     "chars": 145,
-     "asks": false,
-     "words": 26,
-     "read_s": 7,
-     "listen_s": 10,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:51-07:00",
-     "from": "matthew",
-     "chars": 179,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:51-07:00",
-     "from": "claude",
-     "chars": 62,
-     "asks": false,
-     "words": 13,
-     "read_s": 3,
-     "listen_s": 5,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-04T14:51-07:00",
-     "from": "claude",
-     "chars": 1280,
-     "asks": false,
-     "words": 225,
-     "read_s": 57,
-     "listen_s": 84,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
   }
  ],
  "next_ticket": 974,
- "current_ticket": 961,
- "current_note": "08:12: #2873 (cells and actions), Cyrus's review bugs 5 and 6: a sum constructor named ST or CellIn of two (MakeTerm.parse_sum_term), and a cast to a Named type checks which one (Ascriptions.internal_fits); tests added, type-check running",
+ "current_ticket": 964,
+ "current_note": "08:17: M's cat hybrids, the rest: beavers, bugs, ducks and swans in the cat level",
  "closed_tickets": [
+  {
+   "id": 966,
+   "area": "Gnome world: a 🏆 trophy button by ⚙️, a popup of lifetime totals",
+   "added": "2026-12-04",
+   "text": "A 🏆 button next to ⚙️ opens a popup of totals over the whole game",
+   "source": "Matthew, 2026-12-04 ~15:05: \"let's have a trophy button next to the settings button --- it gives a pop up showing:…",
+   "status": "done",
+   "closed": "2026-12-05",
+   "outcome": "Shipped in Gnome World 0.0.406 (e0bc30b); the ticket was left open. The 🏆 button beside ⚙️ shows this save's totals: minutes of play, constellations, stars, rings, gems, rainbow…"
+  },
   {
    "id": 973,
    "area": "hazeljs: #2873's by-type m; e made Gnome world's Items need more stack (items check red)",
@@ -40414,15 +40188,14 @@
   }
  ],
  "queue": [
+  964,
   961,
   950,
   951,
   952,
   953,
-  966,
   965,
   963,
-  964,
   948,
   936,
   942,
@@ -40483,7 +40256,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T08:12-07:00",
+ "current_since": "2026-12-05T08:17-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
