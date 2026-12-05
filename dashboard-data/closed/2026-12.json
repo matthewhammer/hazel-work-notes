@@ -1,5 +1,93 @@
 [
  {
+  "id": 974,
+  "area": "Gnome world's 🌰 share: split each partly-Hazel category into the browser's half (stays JavaScript) and the game's (to 100%)",
+  "text": "<b>The limits to 100%:</b> some of input (the gamepad, touch, the on-screen buttons), sound (playing, speech), menus (the page's elements, full screen, the viewport), the tour (its panel, timers) and the update (the frame loop, timing) is the browser's own interfaces, which Hazel cannot reach. Split each into a browser row (like state: stays 0%) and a game row that can reach 100%. Also re-sort the ~26k under helpers: ~12k is the cat level's and dreams' drawing, ~3k the speed run's level runs, ~2k sleeping, ~1.6k music, ~3k placing things; songStep is the birds' hand-over (glue), not sound. node/hazel-share.mjs, the HUD's 🌰 bubble (SHARE_CATS), the dashboard's share section.",
+  "added": "2026-12-05",
+  "opened": "2026-12-05T10:58-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "Gnome world",
+   "hazel"
+  ],
+  "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+  "progress": "12-05 11:00: 0.0.426 pushed: 🌐 rows for the browser's halves of input (3.9k), sound (1.6k: speaking), menus (7.3k), the tour (3.2k), the update (2.9k: frameBody, timedDraw), listed with what stays JavaScript; the game's halves left: input 5.7k, sound 4.1k, menus 0.1k, tour 3.6k, update 7.2k. Helpers re-sorted (25.7k to 2.2k): drawing now 18.0k JS left (95%, not 98%), bot 3.4k, making 5.0k. The HUD's 🌰 bubble, hazel-share.json and the dashboard's share section all split. Checks local: data tables, 🌰 bubble, 📊 box all the same; GitHub's running.",
+  "log": [
+   {
+    "at": "2026-12-05T10:43-07:00",
+    "from": "matthew",
+    "chars": 7,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T10:43-07:00",
+    "from": "claude",
+    "chars": 995,
+    "asks": true,
+    "words": 183,
+    "read_s": 46,
+    "listen_s": 69,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T10:51-07:00",
+    "from": "matthew",
+    "chars": 235,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T10:51-07:00",
+    "from": "claude",
+    "chars": 616,
+    "asks": false,
+    "words": 107,
+    "read_s": 27,
+    "listen_s": 40,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T10:52-07:00",
+    "from": "claude",
+    "chars": 3495,
+    "asks": true,
+    "words": 588,
+    "read_s": 148,
+    "listen_s": 220,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T11:06-07:00",
+  "outcome": "0.0.426 green: 🌐 browser rows for input, sound, menus, the tour and the update (meant to stay JavaScript, listed last); the game's halves rows that can reach 100%; helpers re-sorted (25.7k to 2.2k), showing the drawing at 95% (18k JS left), the bot's level runs 3.4k, the making's placing 5.0k. In the HUD's 🌰 bubble, hazel-share.json and the dashboard. Tickets 975-982 for the game halves.",
+  "metrics": {
+   "open_minutes": 8,
+   "matthew_messages": 2,
+   "questions_to_matthew": 2,
+   "chars_exchanged": 5348,
+   "tokens_est": 1337,
+   "sync_minutes_est": 9.0,
+   "replies": 3,
+   "claude_words": 878,
+   "read_minutes_est": 3.7,
+   "listen_minutes_est": 5.5,
+   "read_s_avg": 74,
+   "listen_s_avg": 110,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   },
+   "work_minutes": 35.0
+  }
+ },
+ {
   "id": 938,
   "area": "Gnome world: the 🗺️ tour, agenda and about to Hazel",
   "text": "The automated tour's stops (TOUR_STOPS), the agenda's drawing (agendaDraw, AGENDA), the heroes and about pages: 9k of page code, to Hazel as the HUD's drawing was (draw/Hud.hz style: calls replayed, DOM through host calls).",
