@@ -1,5 +1,40 @@
 [
  {
+  "id": 979,
+  "area": "Gnome world: the rides to 100% Hazel",
+  "text": "From ^ticket(974): rides 57%: rideStep, rideNear, nextRide, carpetHits, jellyHits, rideWall, rideHave, ridesCan, rideWanted, rideOn, ridePick, nearClover. Game logic, no browser limit.",
+  "added": "2026-12-05",
+  "opened": "2026-12-05T10:58-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "Gnome world",
+   "hazel"
+  ],
+  "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+  "progress": "12-05 15:24: 0.0.448 pushed: rides at 0 JS of their own. 0.0.447 (green): Clover's step in Hazel, step/Ride.hz (rideStep, rideNear, rideWall; the drive part's second program, Drive.hz with it overflowed); drive-check rides her both ways, 4,072 calls the same. 0.0.448: page/RideState.hz, the input part's fourth program: rideOn, rideHave, nearClover, ridesCan, nextRide, rideWanted, ridePick, carpetHits, jellyHits, carpetAfterTrip; node/ridestate-check.mjs 4,000 answers the same; toggles-check updated. ridePopOpen, stopBot, useRide counted as the browser's; restartNow as menus (^ticket(982)). Waiting on CI. ",
+  "log": [
+   {
+    "at": "2026-12-05T10:57-07:00",
+    "from": "matthew",
+    "chars": 67,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T15:30-07:00",
+  "outcome": "0.0.448 green: the rides at 0 JavaScript of their own (Clover's step in step/Ride.hz, the rides' state in page/RideState.hz; the browser's, glue and twins left)",
+  "metrics": {
+   "open_minutes": 273,
+   "matthew_messages": 1,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 67,
+   "tokens_est": 16,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 978,
   "area": "Gnome world: the speed run's level runs (fly, cat, dream 1 and 2) to Hazel's bot part",
   "text": "From ^ticket(974): levelRunStart, levelRunTargets, levelRunWalk and its steps, levelRunOut, levelRunStop, clearRun, runCarpetOn, arriveBy: ~3k now under helpers. The bot category is 100% but for these, which its patterns miss.",

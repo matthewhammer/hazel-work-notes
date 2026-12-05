@@ -31995,30 +31995,6 @@
    ]
   },
   {
-   "id": 979,
-   "area": "Gnome world: the rides to 100% Hazel",
-   "text": "From ^ticket(974): rides 57%: rideStep, rideNear, nextRide, carpetHits, jellyHits, rideWall, rideHave, ridesCan, rideWanted, rideOn, ridePick, nearClover. Game logic, no browser limit.",
-   "added": "2026-12-05",
-   "opened": "2026-12-05T10:58-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "12-05 15:24: 0.0.448 pushed: rides at 0 JS of their own. 0.0.447 (green): Clover's step in Hazel, step/Ride.hz (rideStep, rideNear, rideWall; the drive part's second program, Drive.hz with it overflowed); drive-check rides her both ways, 4,072 calls the same. 0.0.448: page/RideState.hz, the input part's fourth program: rideOn, rideHave, nearClover, ridesCan, nextRide, rideWanted, ridePick, carpetHits, jellyHits, carpetAfterTrip; node/ridestate-check.mjs 4,000 answers the same; toggles-check updated. ridePopOpen, stopBot, useRide counted as the browser's; restartNow as menus (^ticket(982)). Waiting on CI. ",
-   "log": [
-    {
-     "at": "2026-12-05T10:57-07:00",
-     "from": "matthew",
-     "chars": 67,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 980,
    "area": "Gnome world: input's game half to Hazel: what a press means",
    "text": "From ^ticket(974): the pad layouts and actions (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, padLayouts, padUse, padButtonName, padKeepLayout, padLetGo, typing, the touch marks) and padPoll's mapping of buttons to actions, with reading the gamepad split out (the browser's half: getGamepads, touch events, the on-screen buttons' elements).",
@@ -32031,7 +32007,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "",
+   "progress": "12-05 15:30: 0.0.449 pushed: the controller's constant tables (PAD_ACTIONS, PAD_TEACH, PAD_PLACES, TOUCH_MARK, PAD_FROM_TEACH, PAD_USUAL) in data/Tables.hz; PAD counted as state. Left: padPoll's mapping (2.1k), PADS (computed), pad, padUse, padButtonName, padKeepLayout, typing, padLayouts, padLetGo, padOpen (~4.2k). ",
    "log": [
     {
      "at": "2026-12-05T10:57-07:00",
@@ -32055,7 +32031,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "",
+   "progress": "12-05 15:30: 0.0.449 pushed: a level's own music (dreamMusic, catMusic) in sound/Dj.hz level; music-check walks the cat and dream levels; MUSIC to data; DJ state; the voices' names (SAYS_*) the browser's. Left: voiceOf's pitch and rate, waterInView, owlHoot's tones, hornStab, hushTalk, spoken, talkBuild, waterKeep, waterWay, musicNow (~2.5k). ",
    "log": [
     {
      "at": "2026-12-05T10:57-07:00",
@@ -32079,7 +32055,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "",
+   "progress": "12-05 15:30: 0.0.449 pushed: tourOn's 2.9k was mostly the statements after it (the tour's buttons, the test hooks), now functions of their own counted as the browser's and the checks'; flyTo to the birds' twins, stamp files, tourEsc browser, heroLook glue, TOUR state. Left: tourOn itself (855: on/off, the water's way, labels), menus' restartNow, pauser, fsWrap (315). ",
    "log": [
     {
      "at": "2026-12-05T10:57-07:00",
@@ -32137,9 +32113,19 @@
   }
  ],
  "next_ticket": 984,
- "current_ticket": 979,
- "current_note": "15:24: 979: 0.0.448 pushed (rides at 0 JS); CI running",
+ "current_ticket": 980,
+ "current_note": "15:30: 0.0.449 pushed (level music, tables); 979 closed; 980-982 partly done; trial/985 CI running",
  "closed_tickets": [
+  {
+   "id": 979,
+   "area": "Gnome world: the rides to 100% Hazel",
+   "added": "2026-12-05",
+   "text": "From ^ticket(974): rides 57%: rideStep, rideNear, nextRide, carpetHits, jellyHits, rideWall, rideHave, ridesCan, rideWanted, rideOn, ridePick, nearClover. Game logic, no browser limit.",
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to…",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "0.0.448 green: the rides at 0 JavaScript of their own (Clover's step in step/Ride.hz, the rides' state in page/RideState.hz; the browser's, glue and twins left)"
+  },
   {
    "id": 978,
    "area": "Gnome world: the speed run's level runs (fly, cat, dream 1 and 2) to Hazel's bot part",
@@ -40207,7 +40193,6 @@
  "queue": [
   963,
   908,
-  979,
   980,
   981,
   982,
@@ -40274,7 +40259,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T15:19-07:00",
+ "current_since": "2026-12-05T15:30-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -40288,9 +40273,9 @@
   },
   "since": "2026-08-27",
   "replies": 9016,
-  "words": 2078806,
+  "words": 2078984,
   "read_hours_est": 145.6,
-  "listen_hours_est": 216.5,
+  "listen_hours_est": 216.6,
   "read_s_avg": 58,
   "listen_s_avg": 86,
   "days": {
@@ -40716,8 +40701,8 @@
    },
    "2026-12-05": {
     "replies": 23,
-    "words": 11975,
-    "chars": 70121
+    "words": 12153,
+    "chars": 71118
    }
   }
  },
