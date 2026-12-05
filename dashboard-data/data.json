@@ -32131,7 +32131,7 @@
   },
   {
    "id": 985,
-   "area": "hazel-jit: a compiled part called back from inside another part's host call sometimes answers null",
+   "area": "hazel-jit: a page's array declared Obj(T) is refused at the wrapper: reruns by the interpreter, and empty comes out null",
    "text": "Found working ^ticket(978): step/LevelWalk.hz asking the page for the targets (d.lrTargets → levelRunTargets → step/LevelRun.hz targets, another program of the same part) got the array 869 times and null on call 870 of the fly run (levelrun-check's world), though called directly it always answers. Likely the inner run fails (fuel or stack shared with the outer run?) and its slow path answers null. Repro: ~/hazel-work-notes/repro/2026-12-05-hazel-jit-reentry-null.mjs (run from ~/hazeljs-examples-ports with the Hazel library; it is node/levelrun-check.mjs with LevelWalk's own targets swapped for the page's call). Until fixed, a module keeps its own copy instead of asking another part through the page for a value; unit-answering round trips (lrStop, lrFinish, lrCarpet) passed. Matters for the rides (^ticket(979)), whose helpers Toggles.hz and RideMenu.hz ask the page for.",
    "added": "2026-12-05",
    "opened": "2026-12-05T14:58-07:00",
@@ -32142,12 +32142,12 @@
     "Gnome world"
    ],
    "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
-   "progress": "12-05 14:58: minted; repro saved."
+   "progress": "12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved."
   }
  ],
  "next_ticket": 984,
  "current_ticket": 978,
- "current_note": "14:53: 978: 0.0.445 pushed (the level runs in Hazel); CI running",
+ "current_note": "15:04: 985: hazel-jit fix on trial/985-obj-arrays (CI running); 978's 0.0.445 CI finishing",
  "closed_tickets": [
   {
    "id": 976,
@@ -40288,7 +40288,7 @@
   },
   "since": "2026-08-27",
   "replies": 9016,
-  "words": 2078109,
+  "words": 2078268,
   "read_hours_est": 145.5,
   "listen_hours_est": 216.5,
   "read_s_avg": 58,
@@ -40716,8 +40716,8 @@
    },
    "2026-12-05": {
     "replies": 23,
-    "words": 11278,
-    "chars": 66196
+    "words": 11437,
+    "chars": 67028
    }
   }
  },
