@@ -31995,30 +31995,6 @@
    ]
   },
   {
-   "id": 978,
-   "area": "Gnome world: the speed run's level runs (fly, cat, dream 1 and 2) to Hazel's bot part",
-   "text": "From ^ticket(974): levelRunStart, levelRunTargets, levelRunWalk and its steps, levelRunOut, levelRunStop, clearRun, runCarpetOn, arriveBy: ~3k now under helpers. The bot category is 100% but for these, which its patterns miss.",
-   "added": "2026-12-05",
-   "opened": "2026-12-05T10:58-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "12-05 15:13: 0.0.445's CI: all green but the blocks check, which hung on LevelRun/LevelWalk in blocks of eight (^ticket(986)); 0.0.446 builds them plainly there. Waiting on 0.0.446's CI. 12-05 14:53: 0.0.445 pushed: the level runs in Hazel. step/LevelRun.hz (targets, start, stop, carpet, the end's report) + step/LevelWalk.hz (the step, steering, walk, way out): two more programs of the run's part RUH (one program needed >850 KB of stack). arriveBy in Travel.hz, portalsStep in Takes.hz (portalsGo). node/levelrun-check.mjs (+workflow): fly, cat, dream runs to their ends, stop by hand, trip away, fainted: 2,555 steps all the same, walks, way out, walk given up, passed by, buried. Found: vortexStep's miscount hid ~9.1k (fixed in hazel-share); a missing field read via Reflect comes into Hazel truthy (field_or instead); LevelWalk asking LevelRun's targets through the page got null (own copy; not understood). bot at 0 JS; update has clearRun left (gnomeStep's fast flight, ^ticket(984)). Waiting on CI. ",
-   "log": [
-    {
-     "at": "2026-12-05T10:57-07:00",
-     "from": "matthew",
-     "chars": 67,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 979,
    "area": "Gnome world: the rides to 100% Hazel",
    "text": "From ^ticket(974): rides 57%: rideStep, rideNear, nextRide, carpetHits, jellyHits, rideWall, rideHave, ridesCan, rideWanted, rideOn, ridePick, nearClover. Game logic, no browser limit.",
@@ -32161,9 +32137,19 @@
   }
  ],
  "next_ticket": 984,
- "current_ticket": 978,
- "current_note": "15:13: 0.0.446 pushed (blocks check fix); trial/985-obj-arrays CI running; next 979 (rides)",
+ "current_ticket": 979,
+ "current_note": "15:19: ^ticket(978) closed (closed); ^ticket(963) is next in the queue",
  "closed_tickets": [
+  {
+   "id": 978,
+   "area": "Gnome world: the speed run's level runs (fly, cat, dream 1 and 2) to Hazel's bot part",
+   "added": "2026-12-05",
+   "text": "From ^ticket(974): levelRunStart, levelRunTargets, levelRunWalk and its steps, levelRunOut, levelRunStop, clearRun, runCarpetOn, arriveBy: ~3k now under helpers. The bot category is 100% but for…",
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to…",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "0.0.446 green: the level runs in Hazel (step/LevelRun.hz, step/LevelWalk.hz), arriveBy in Travel.hz, the portals' step in Takes.hz; bot at 0 JavaScript of its own; found…"
+  },
   {
    "id": 976,
    "area": "Gnome world: the update's game half to 100% Hazel: the dreams' rings, the cat level, the checkers, sleeping",
@@ -40221,7 +40207,6 @@
  "queue": [
   963,
   908,
-  978,
   979,
   980,
   981,
@@ -40289,7 +40274,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T14:27-07:00",
+ "current_since": "2026-12-05T15:19-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -40303,7 +40288,7 @@
   },
   "since": "2026-08-27",
   "replies": 9016,
-  "words": 2078517,
+  "words": 2078733,
   "read_hours_est": 145.6,
   "listen_hours_est": 216.5,
   "read_s_avg": 58,
@@ -40731,8 +40716,8 @@
    },
    "2026-12-05": {
     "replies": 23,
-    "words": 11686,
-    "chars": 68452
+    "words": 11902,
+    "chars": 69706
    }
   }
  },
