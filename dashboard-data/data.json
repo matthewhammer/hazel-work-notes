@@ -31995,30 +31995,6 @@
    ]
   },
   {
-   "id": 976,
-   "area": "Gnome world: the update's game half to 100% Hazel: the dreams' rings, the cat level, the checkers, sleeping",
-   "text": "From ^ticket(974): ringsStep, catStep, checkersStep, sleepStep and the sleep helpers (sleepTry, wakeNear, wokeUp, wakeAll, bedNear), travelHzSafe: game logic, the clock handed in. The frame loop (frameBody) and timedDraw stay the browser's.",
-   "added": "2026-12-05",
-   "opened": "2026-12-05T10:58-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "12-05 14:26: 0.0.444 pushed: forgetDreams in step/Dreams.hz (the levels handed over; a host call's array does not come back a list); wakeNear/wakeAll counted as machinery (the water's wake grid), bedNear/sleeping/lying as glue (only bedsLayer, frameState, drawRider, fellView and twins call them). update's game half: 0 JavaScript left. Also Hazel's travel back on (TRAVEL_HZ_OK; live all-Hazel trips 0.09-0.12 s, none thrown). Waiting on CI. 12-05 11:51: 0.0.433 sleeping (sleepStep), 0.0.434 lying down and waking (sleepTry, wokeUp) by Hazel, step/Dreams.hz; dreams-check 10,679 steps the same. The update's game half: 0.9k JS left, small helpers the page's JavaScript still calls (wakeNear and wakeAll, the world's active tiles; bedNear, for the sign; lying, sleeping, forgetDreams). Also found: a preamble of the step part breaks whole if one type line loses its head; long binding chains overflow (split, as for the shoe). 12-05 11:44: 0.0.432 pushed: step/Dreams.hz in the takes part: the dreams' rings and constellations, the checker clouds, the sparks, writing the page's own objects (node/dreams-check.mjs: 8,920 steps the same; a dream run in the game took 111 rings, 26 stars, 4 constellations by Hazel). Found: an array handed in is a copy (fetch by host call); an action ending on a host call reruns slowly on copies (end with pure(())); `end` and `rec` are keywords; a list in an object's field can't be read as a list. catStep and gnomeStep0 are hand-overs (glue). Next: sleeping and waking.",
-   "log": [
-    {
-     "at": "2026-12-05T10:57-07:00",
-     "from": "matthew",
-     "chars": 67,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 978,
    "area": "Gnome world: the speed run's level runs (fly, cat, dream 1 and 2) to Hazel's bot part",
    "text": "From ^ticket(974): levelRunStart, levelRunTargets, levelRunWalk and its steps, levelRunOut, levelRunStop, clearRun, runCarpetOn, arriveBy: ~3k now under helpers. The bot category is 100% but for these, which its patterns miss.",
@@ -32158,6 +32134,16 @@
  "current_ticket": 978,
  "current_note": "14:30: 978: the level runs to Hazel (~9.1k, hidden till now by vortexStep's miscount); ^ticket(984) minted for the rest of the audit",
  "closed_tickets": [
+  {
+   "id": 976,
+   "area": "Gnome world: the update's game half to 100% Hazel: the dreams' rings, the cat level, the checkers, sleeping",
+   "added": "2026-12-05",
+   "text": "From ^ticket(974): ringsStep, catStep, checkersStep, sleepStep and the sleep helpers (sleepTry, wakeNear, wokeUp, wakeAll, bedNear), travelHzSafe: game logic, the clock handed in. The frame loop…",
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to…",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "0.0.444 green: the update's game half at 0 JavaScript of its own (forgetDreams in step/Dreams.hz; the rest counted with their callers); Hazel's travel back on"
+  },
   {
    "id": 977,
    "area": "Gnome world: the making's and data's leftovers to Hazel: placing the rings, stars, beds and Halloween; the tables",
@@ -40205,7 +40191,6 @@
  "queue": [
   963,
   908,
-  976,
   978,
   979,
   980,
