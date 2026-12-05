@@ -32007,7 +32007,7 @@
     "hazel-jit"
    ],
    "source": "Matthew's 🐞 report, 2026-12-04 ~13:51",
-   "progress": "0.0.396: the fallback (hazelStopped) and less kept. GitHub 'travel memory' run 47424689220 on 0.0.397: 5 rounds × 10 trips, all JS ~26 MB, all Hazel ~85 MB after GC (+~1 MB a round), reload fine, no crash. The laptop's crash was 0.0.395 code. Left: the slow growth; watch Matthew's Firefox.",
+   "progress": "12-05 12:21: Matthew again (0.0.435, Firefox): \"switching from cat level to flying level crashed my browser\". Reproducing in the pane, the heap read across trips. 0.0.396: the fallback (hazelStopped) and less kept. GitHub 'travel memory' run 47424689220 on 0.0.397: 5 rounds × 10 trips, all JS ~26 MB, all Hazel ~85 MB after GC (+~1 MB a round), reload fine, no crash. The laptop's crash was 0.0.395 code. Left: the slow growth; watch Matthew's Firefox.",
    "log": [
     {
      "at": "2026-12-04T14:26-07:00",
@@ -32225,11 +32225,26 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 983,
+   "area": "Gnome world bug: in the cat level, a tree the beavers cut down can still be climbed",
+   "text": "<b>Matthew's bug report, 2026-12-05 (0.0.435, Firefox):</b> \"I can climb a tree that's been cut down by beavers!\" His screenshot: the cat 11 m up in open air, the HUD saying \"here: open air\". The cat level's climbable crowns and trunks (catTreeMask, ^ticket(956); in Hazel make/Dreamland.hz catMask since 0.0.437) are marked once as the world is made, and nothing unmarks them when a tree falls.",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T12:16-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "gnome world",
+    "bug"
+   ],
+   "source": "Matthew, 2026-12-05, in chat, with a screenshot: \"bug report for gnome world --- I can climb a tree that's been cut down by beavers!\"",
+   "progress": "12-05 12:21: 0.0.439 pushed: the cat level's climbable trees marked again whenever the trees standing full grown change (each beavers' step): in the game a felled tree's 86 tiles unmarked, marked again when grown back."
   }
  ],
- "next_ticket": 983,
- "current_ticket": 977,
- "current_note": "12:12: 977: 0.0.438 pushed (the constellations by Hazel); CI running",
+ "next_ticket": 984,
+ "current_ticket": 965,
+ "current_note": "12:21: Matthew's crash going from the cat level to the flying level (^ticket(965)); 0.0.439 (felled trees, ^ticket(983)) and 0.0.440 pushed",
  "closed_tickets": [
   {
    "id": 975,
@@ -40246,6 +40261,8 @@
   }
  ],
  "queue": [
+  983,
+  965,
   963,
   908,
   976,
@@ -40260,7 +40277,6 @@
   951,
   952,
   953,
-  965,
   948,
   936,
   942,
