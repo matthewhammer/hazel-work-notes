@@ -32007,7 +32007,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "12-05 14:53: 0.0.445 pushed: the level runs in Hazel. step/LevelRun.hz (targets, start, stop, carpet, the end's report) + step/LevelWalk.hz (the step, steering, walk, way out): two more programs of the run's part RUH (one program needed >850 KB of stack). arriveBy in Travel.hz, portalsStep in Takes.hz (portalsGo). node/levelrun-check.mjs (+workflow): fly, cat, dream runs to their ends, stop by hand, trip away, fainted: 2,555 steps all the same, walks, way out, walk given up, passed by, buried. Found: vortexStep's miscount hid ~9.1k (fixed in hazel-share); a missing field read via Reflect comes into Hazel truthy (field_or instead); LevelWalk asking LevelRun's targets through the page got null (own copy; not understood). bot at 0 JS; update has clearRun left (gnomeStep's fast flight, ^ticket(984)). Waiting on CI. ",
+   "progress": "12-05 15:13: 0.0.445's CI: all green but the blocks check, which hung on LevelRun/LevelWalk in blocks of eight (^ticket(986)); 0.0.446 builds them plainly there. Waiting on 0.0.446's CI. 12-05 14:53: 0.0.445 pushed: the level runs in Hazel. step/LevelRun.hz (targets, start, stop, carpet, the end's report) + step/LevelWalk.hz (the step, steering, walk, way out): two more programs of the run's part RUH (one program needed >850 KB of stack). arriveBy in Travel.hz, portalsStep in Takes.hz (portalsGo). node/levelrun-check.mjs (+workflow): fly, cat, dream runs to their ends, stop by hand, trip away, fainted: 2,555 steps all the same, walks, way out, walk given up, passed by, buried. Found: vortexStep's miscount hid ~9.1k (fixed in hazel-share); a missing field read via Reflect comes into Hazel truthy (field_or instead); LevelWalk asking LevelRun's targets through the page got null (own copy; not understood). bot at 0 JS; update has clearRun left (gnomeStep's fast flight, ^ticket(984)). Waiting on CI. ",
    "log": [
     {
      "at": "2026-12-05T10:57-07:00",
@@ -32142,7 +32142,7 @@
     "Gnome world"
    ],
    "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
-   "progress": "12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved."
+   "progress": "12-05 15:13: the trial's library (build.hazel.org/trial/985-obj-arrays/hazel-lib.js) fixes it: mk(0) answers [], the level runs' round trip passes, and 12 Gnome world checks pass on it (levelrun, dreams, dreamland, build, data, drive, takes, travel, runbot, tick, jelly, takes-effects). First Hazel CI failed on my test (List.iter wants ~f, warning 6); fixed in de79832a4c, CI running. WAITING ON MATTHEW after green: merging trial/985-obj-arrays into hazeljs (the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release. 0.0.446 guards levelRunTargets with || [] meanwhile. 12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved."
   },
   {
    "id": 986,
@@ -32162,7 +32162,7 @@
  ],
  "next_ticket": 984,
  "current_ticket": 978,
- "current_note": "15:04: 985: hazel-jit fix on trial/985-obj-arrays (CI running); 978's 0.0.445 CI finishing",
+ "current_note": "15:13: 0.0.446 pushed (blocks check fix); trial/985-obj-arrays CI running; next 979 (rides)",
  "closed_tickets": [
   {
    "id": 976,
