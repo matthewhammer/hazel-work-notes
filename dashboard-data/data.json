@@ -32407,29 +32407,22 @@
      "note": "from the transcripts"
     }
    ]
-  },
-  {
-   "id": 973,
-   "area": "hazeljs: #2873's by-type m; e made Gnome world's Items need more stack (items check red)",
-   "text": "<b>Gnome world's items check overflows a browser's stack (984 KB) with the hazeljs library since a4a4a2a3b4.</b> Bisected by building libraries on trial branches: 628465069a passes; a4a4a2a3b4 overflows; with the by-type Seq elaboration (bf9821ba7d) off it passes, without the Tile change it still overflows. Not frame size (a plain let chain is 107 deep in all three; moving the check to StaticsBase.seq_elab, 80936b7aea, did not help). Analysis of Items cold passes in node; the depth is in a later stage, not yet found. Parked for the Halloween release (Matthew 16:05).",
-   "added": "2026-12-04",
-   "opened": "2026-12-04T16:11-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazel",
-    "hazeljs",
-    "#2873"
-   ],
-   "source": "Matthew, 2026-12-04 ~15:45: \"Find the stack growth\"; 16:05: \"let's prioritize the cat/halloween release\"",
-   "progress": "",
-   "log": []
   }
  ],
  "next_ticket": 974,
  "current_ticket": 950,
  "current_note": "16:24: ^ticket(972) closed (done); ^ticket(950) is next in the queue",
  "closed_tickets": [
+  {
+   "id": 973,
+   "area": "hazeljs: #2873's by-type m; e made Gnome world's Items need more stack (items check red)",
+   "added": "2026-12-04",
+   "text": "Gnome world's items check overflows a browser's stack (984 KB) with the hazeljs library since a4a4a2a3b4.",
+   "source": "Matthew, 2026-12-04 ~15:45: \"Find the stack growth\"; 16:05: \"let's prioritize the cat/halloween release\"",
+   "status": "done",
+   "closed": "2026-12-04",
+   "outcome": "Gnome World 0.0.411 (2683541): the items check is green on GitHub again. Cause: Hazel's statics checks each 'let _ <- m in' step in a row three levels deep, about 26 KB of stack a…"
+  },
   {
    "id": 972,
    "area": "Gnome world, cat level: checker clouds, black and pink, that score with cat faces",
@@ -40386,7 +40379,6 @@
  ],
  "queue": [
   950,
-  973,
   951,
   952,
   953,

@@ -1,5 +1,33 @@
 [
  {
+  "id": 973,
+  "area": "hazeljs: #2873's by-type m; e made Gnome world's Items need more stack (items check red)",
+  "text": "<b>Gnome world's items check overflows a browser's stack (984 KB) with the hazeljs library since a4a4a2a3b4.</b> Bisected by building libraries on trial branches: 628465069a passes; a4a4a2a3b4 overflows; with the by-type Seq elaboration (bf9821ba7d) off it passes, without the Tile change it still overflows. Not frame size (a plain let chain is 107 deep in all three; moving the check to StaticsBase.seq_elab, 80936b7aea, did not help). Analysis of Items cold passes in node; the depth is in a later stage, not yet found. Parked for the Halloween release (Matthew 16:05).",
+  "added": "2026-12-04",
+  "opened": "2026-12-04T16:11-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "hazel",
+   "hazeljs",
+   "#2873"
+  ],
+  "source": "Matthew, 2026-12-04 ~15:45: \"Find the stack growth\"; 16:05: \"let's prioritize the cat/halloween release\"",
+  "progress": "",
+  "log": [],
+  "closed": "2026-12-04",
+  "closed_at": "2026-12-04T21:03-07:00",
+  "outcome": "Gnome World 0.0.411 (2683541): the items check is green on GitHub again. Cause: Hazel's statics checks each 'let _ <- m in' step in a row three levels deep, about 26 KB of stack a step, so Items.hz's shoe (27 steps), flipper (24) and climber (23) used most of a browser's 984 KB; #2873's by-type m; e (bf9821ba7d) made the checker's frame about 1.5% bigger (396 vs 402 frames at the same stack) and pushed Items over. Fix: each draws its first part as a grouped action inside the rest, the same calls in the same order; Items now checks within 800 KB. The helper move 80936b7aea did nothing; its commit message's frame claim is wrong. The language-level cost belongs with #2874. Trial branches trial/stack-noseq and trial/stack-notile deleted.",
+  "metrics": {
+   "open_minutes": 292,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 972,
   "area": "Gnome world, cat level: checker clouds, black and pink, that score with cat faces",
   "text": "<b>The flying level's rainbow power-up clouds get a cat-level variation: a black and pink checkerboard.</b> Different sized checkers, different scores. Placed high and low (cats jump from tree to tree). <b>Hitting one scores it and celebrates with cat faces popping out: black, with pink ears, nose and eyes.</b>",
