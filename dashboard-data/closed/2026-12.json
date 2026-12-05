@@ -14,16 +14,24 @@
   ],
   "source": "Matthew, 2026-12-04 ~15:45: \"Find the stack growth\"; 16:05: \"let's prioritize the cat/halloween release\"",
   "progress": "",
-  "log": [],
+  "log": [
+   {
+    "at": "2026-12-04T20:52-07:00",
+    "from": "matthew",
+    "chars": 17,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
   "closed": "2026-12-04",
   "closed_at": "2026-12-04T21:03-07:00",
   "outcome": "Gnome World 0.0.411 (2683541): the items check is green on GitHub again. Cause: Hazel's statics checks each 'let _ <- m in' step in a row three levels deep, about 26 KB of stack a step, so Items.hz's shoe (27 steps), flipper (24) and climber (23) used most of a browser's 984 KB; #2873's by-type m; e (bf9821ba7d) made the checker's frame about 1.5% bigger (396 vs 402 frames at the same stack) and pushed Items over. Fix: each draws its first part as a grouped action inside the rest, the same calls in the same order; Items now checks within 800 KB. The helper move 80936b7aea did nothing; its commit message's frame claim is wrong. The language-level cost belongs with #2874. Trial branches trial/stack-noseq and trial/stack-notile deleted.",
   "metrics": {
    "open_minutes": 292,
-   "matthew_messages": 0,
+   "matthew_messages": 1,
    "questions_to_matthew": 0,
-   "chars_exchanged": 0,
-   "tokens_est": 0,
+   "chars_exchanged": 17,
+   "tokens_est": 4,
    "sync_minutes_est": 0
   }
  },
