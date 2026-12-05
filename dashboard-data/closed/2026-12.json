@@ -1,5 +1,88 @@
 [
  {
+  "id": 975,
+  "area": "Gnome world: the cat level's and dreams' drawing still in the page, to Hazel (with ^ticket(908))",
+  "text": "Found by ^ticket(974): ~12k of drawing filed under helpers, so drawing is nearer 95% than 98%: catTreeMarks, dreamSky, dreamWash, catPersonFace, catHouseMarks, catTreeMask, catSky, catBushMarks, catPersonTail, celebrate, prepaintNear, topsoilCol, confettoCol. Each to Magic.hz or Sky.hz (or a new module: Magic is full at 69 lets, Sky at 68), with its JavaScript twin and a node check.",
+  "added": "2026-12-05",
+  "opened": "2026-12-05T10:58-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "Gnome world",
+   "hazel"
+  ],
+  "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
+  "progress": "12-05 11:26: 0.0.431 pushed: the drawing's JavaScript with no Hazel counterpart is 0. 0.0.429 the cat trees' marks (Magic.hz catTree), 0.0.430 the houses' ears and cat people (catHouse, catFolk), 0.0.431 the mood (fireflies, night), the cat sky whole (catSkyAll, its clouds by Hazel), the cat bushes (catBush, the body by Trees.hz). New calls 72, 73. moodLayer had been counted as glue by its name though it drew in JavaScript: found and ported. Magic.hz at 92 lets builds in blocks (blocks-check told so). Waiting on CI. 12-05 11:11: 0.0.427 the dream's sky (Sky.hz dreamNight) and the beds (Sky.hz beds: tents, the 😴 sign); 0.0.428 Halloween as one layer (Magic.hz halloween: lanterns, checker clouds, popping cat faces, the bats, which were the page's alone). Each checked, every call the same; Sky.hz (73 lets) and Magic.hz (75) build in Chrome. Drawing JS left ~9k. Next: the cat trees' marks with owls and cobwebs, the houses' ears, the cat people, bushes, fireflies. 12-05 11:06: the dream's sky (dreamSky 1.75k) to Sky.hz dreamNight, checked. Sorted by what they are: celebrate (sparks: update), dreamWash (a page element: the browser's), catTreeMask (making), prepaintNear and confettoCol (glue), darkCv (state), gnomeStep0 (update), carpetAfterTrip (rides). Next: Halloween's layer, the beds, the cat trees', houses' and people's marks, fireflies.",
+  "log": [
+   {
+    "at": "2026-12-05T10:56-07:00",
+    "from": "matthew",
+    "chars": 15,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T10:57-07:00",
+    "from": "matthew",
+    "chars": 67,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T10:57-07:00",
+    "from": "claude",
+    "chars": 191,
+    "asks": false,
+    "words": 33,
+    "read_s": 8,
+    "listen_s": 12,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T11:02-07:00",
+    "from": "claude",
+    "chars": 2672,
+    "asks": false,
+    "words": 471,
+    "read_s": 119,
+    "listen_s": 177,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T11:03-07:00",
+    "from": "matthew",
+    "chars": 21,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T11:44-07:00",
+  "outcome": "0.0.431 green: the drawing's JavaScript with no Hazel counterpart is 0 (100% Hazel). Ported: the dream's sky, the beds, Halloween's whole layer (with its bats), the cat trees' and houses' marks, the cat people, the mood (fireflies, night), the cat sky whole (its clouds placed by Hazel), the cat bushes. New buffer calls 72 and 73; Magic.hz past 80 lets builds in blocks (blocks-check now says so). moodLayer, counted as glue by its name, was JavaScript drawing: found and ported.",
+  "metrics": {
+   "open_minutes": 46,
+   "matthew_messages": 3,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 2966,
+   "tokens_est": 741,
+   "sync_minutes_est": 7.0,
+   "replies": 2,
+   "claude_words": 504,
+   "read_minutes_est": 2.1,
+   "listen_minutes_est": 3.1,
+   "read_s_avg": 64,
+   "listen_s_avg": 94,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   },
+   "work_minutes": 150.0
+  }
+ },
+ {
   "id": 974,
   "area": "Gnome world's 🌰 share: split each partly-Hazel category into the browser's half (stays JavaScript) and the game's (to 100%)",
   "text": "<b>The limits to 100%:</b> some of input (the gamepad, touch, the on-screen buttons), sound (playing, speech), menus (the page's elements, full screen, the viewport), the tour (its panel, timers) and the update (the frame loop, timing) is the browser's own interfaces, which Hazel cannot reach. Split each into a browser row (like state: stays 0%) and a game row that can reach 100%. Also re-sort the ~26k under helpers: ~12k is the cat level's and dreams' drawing, ~3k the speed run's level runs, ~2k sleeping, ~1.6k music, ~3k placing things; songStep is the birds' hand-over (glue), not sound. node/hazel-share.mjs, the HUD's 🌰 bubble (SHARE_CATS), the dashboard's share section.",

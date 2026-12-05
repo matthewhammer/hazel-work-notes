@@ -27013,7 +27013,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
-   "progress": "12-05 11:00: 0.0.425 green: the dreams' rings and constellations as one Sky.hz layer, dream (and their celebration, which was the page's alone). ^ticket(974) found ~12k more drawing under helpers: ^ticket(975). 12-05 ~10:45, Matthew: \"Yes, start 908\" (to 100%): moving the page's drawing loops into Hazel as whole layers, by size: drawHalloween 1.3k, the dreams' stars 1.2k and rings 0.9k, drawBeds 0.7k, checkerArt 0.6k, drawOwl 0.6k, fireflySprite 0.5k, then the small ones. First: the dreams' rings and constellations as one Sky.hz layer, dream (checked: 120 layers the same). 12-05 ~09:05: drawing JS left down from 17.2k (0.0.413) to ~8k, mostly the page's loops that hand over to Hazel. In Hazel now: 0.0.414 lanterns, cat faces, checker clouds (Magic.hz); 0.0.415 owls, cobwebs (Magic.hz); 0.0.416 tents, sleep sign (Sky.hz); 0.0.417 rainbow rings (Sky.hz; hsl worked out both sides); 0.0.418 constellations (Sky.hz; new buffer call 71, setLineDash); 0.0.419 the cat level's night sky, bats, far hills (Sky.hz), and two dead painters removed; 0.0.420 the tree houses' roof ears (Magic.hz, now 69 lets: full); 0.0.421 the cat level's bushes' marks and cat clouds (Sky.hz); 0.0.422 the trees' ears (Sky.hz, 55 lets). Each with its check (magic-check, clouds-check: every call the same as 32-bit floats). The cat level's own painters are now all in Hazel; what JS drawing is left is the page's hand-over loops, drawHalloween's placing of kept pictures, fireflySprite. ",
+   "progress": "12-05 11:44: drawing at 100% Hazel at 0.0.431 (^ticket(975) closed). Left on this ticket: the timing of everything in JS against everything in Hazel, as Matthew asked at the start. 12-05 11:00: 0.0.425 green: the dreams' rings and constellations as one Sky.hz layer, dream (and their celebration, which was the page's alone). ^ticket(974) found ~12k more drawing under helpers: ^ticket(975). 12-05 ~10:45, Matthew: \"Yes, start 908\" (to 100%): moving the page's drawing loops into Hazel as whole layers, by size: drawHalloween 1.3k, the dreams' stars 1.2k and rings 0.9k, drawBeds 0.7k, checkerArt 0.6k, drawOwl 0.6k, fireflySprite 0.5k, then the small ones. First: the dreams' rings and constellations as one Sky.hz layer, dream (checked: 120 layers the same). 12-05 ~09:05: drawing JS left down from 17.2k (0.0.413) to ~8k, mostly the page's loops that hand over to Hazel. In Hazel now: 0.0.414 lanterns, cat faces, checker clouds (Magic.hz); 0.0.415 owls, cobwebs (Magic.hz); 0.0.416 tents, sleep sign (Sky.hz); 0.0.417 rainbow rings (Sky.hz; hsl worked out both sides); 0.0.418 constellations (Sky.hz; new buffer call 71, setLineDash); 0.0.419 the cat level's night sky, bats, far hills (Sky.hz), and two dead painters removed; 0.0.420 the tree houses' roof ears (Magic.hz, now 69 lets: full); 0.0.421 the cat level's bushes' marks and cat clouds (Sky.hz); 0.0.422 the trees' ears (Sky.hz, 55 lets). Each with its check (magic-check, clouds-check: every call the same as 32-bit floats). The cat level's own painters are now all in Hazel; what JS drawing is left is the page's hand-over loops, drawHalloween's placing of kept pictures, fireflySprite. ",
    "log": [
     {
      "at": "2026-11-28T09:56-07:00",
@@ -32016,68 +32016,6 @@
    ]
   },
   {
-   "id": 975,
-   "area": "Gnome world: the cat level's and dreams' drawing still in the page, to Hazel (with ^ticket(908))",
-   "text": "Found by ^ticket(974): ~12k of drawing filed under helpers, so drawing is nearer 95% than 98%: catTreeMarks, dreamSky, dreamWash, catPersonFace, catHouseMarks, catTreeMask, catSky, catBushMarks, catPersonTail, celebrate, prepaintNear, topsoilCol, confettoCol. Each to Magic.hz or Sky.hz (or a new module: Magic is full at 69 lets, Sky at 68), with its JavaScript twin and a node check.",
-   "added": "2026-12-05",
-   "opened": "2026-12-05T10:58-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "12-05 11:26: 0.0.431 pushed: the drawing's JavaScript with no Hazel counterpart is 0. 0.0.429 the cat trees' marks (Magic.hz catTree), 0.0.430 the houses' ears and cat people (catHouse, catFolk), 0.0.431 the mood (fireflies, night), the cat sky whole (catSkyAll, its clouds by Hazel), the cat bushes (catBush, the body by Trees.hz). New calls 72, 73. moodLayer had been counted as glue by its name though it drew in JavaScript: found and ported. Magic.hz at 92 lets builds in blocks (blocks-check told so). Waiting on CI. 12-05 11:11: 0.0.427 the dream's sky (Sky.hz dreamNight) and the beds (Sky.hz beds: tents, the 😴 sign); 0.0.428 Halloween as one layer (Magic.hz halloween: lanterns, checker clouds, popping cat faces, the bats, which were the page's alone). Each checked, every call the same; Sky.hz (73 lets) and Magic.hz (75) build in Chrome. Drawing JS left ~9k. Next: the cat trees' marks with owls and cobwebs, the houses' ears, the cat people, bushes, fireflies. 12-05 11:06: the dream's sky (dreamSky 1.75k) to Sky.hz dreamNight, checked. Sorted by what they are: celebrate (sparks: update), dreamWash (a page element: the browser's), catTreeMask (making), prepaintNear and confettoCol (glue), darkCv (state), gnomeStep0 (update), carpetAfterTrip (rides). Next: Halloween's layer, the beds, the cat trees', houses' and people's marks, fireflies.",
-   "log": [
-    {
-     "at": "2026-12-05T10:56-07:00",
-     "from": "matthew",
-     "chars": 15,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-05T10:57-07:00",
-     "from": "matthew",
-     "chars": 67,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-05T10:57-07:00",
-     "from": "claude",
-     "chars": 191,
-     "asks": false,
-     "words": 33,
-     "read_s": 8,
-     "listen_s": 12,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-05T11:02-07:00",
-     "from": "claude",
-     "chars": 2672,
-     "asks": false,
-     "words": 471,
-     "read_s": 119,
-     "listen_s": 177,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-05T11:03-07:00",
-     "from": "matthew",
-     "chars": 21,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 976,
    "area": "Gnome world: the update's game half to 100% Hazel: the dreams' rings, the cat level, the checkers, sleeping",
    "text": "From ^ticket(974): ringsStep, catStep, checkersStep, sleepStep and the sleep helpers (sleepTry, wakeNear, wokeUp, wakeAll, bedNear), travelHzSafe: game logic, the clock handed in. The frame loop (frameBody) and timedDraw stay the browser's.",
@@ -32090,7 +32028,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "",
+   "progress": "12-05 11:44: 0.0.432 pushed: step/Dreams.hz in the takes part: the dreams' rings and constellations, the checker clouds, the sparks, writing the page's own objects (node/dreams-check.mjs: 8,920 steps the same; a dream run in the game took 111 rings, 26 stars, 4 constellations by Hazel). Found: an array handed in is a copy (fetch by host call); an action ending on a host call reruns slowly on copies (end with pure(())); `end` and `rec` are keywords; a list in an object's field can't be read as a list. catStep and gnomeStep0 are hand-overs (glue). Next: sleeping and waking.",
    "log": [
     {
      "at": "2026-12-05T10:57-07:00",
@@ -32247,9 +32185,19 @@
   }
  ],
  "next_ticket": 983,
- "current_ticket": 975,
- "current_note": "11:26: 975: 0.0.431 pushed, drawing at 100% Hazel; CI running. Next 976 (the update's game half)",
+ "current_ticket": 976,
+ "current_note": "11:44: 976: 0.0.432 pushed (the dreams' rings and stars, the checker clouds by Hazel); next sleeping and waking",
  "closed_tickets": [
+  {
+   "id": 975,
+   "area": "Gnome world: the cat level's and dreams' drawing still in the page, to Hazel (with ^ticket(908))",
+   "added": "2026-12-05",
+   "text": "Found by ^ticket(974): ~12k of drawing filed under helpers, so drawing is nearer 95% than 98%: catTreeMarks, dreamSky, dreamWash, catPersonFace, catHouseMarks, catTreeMask, catSky, catBushMarks,…",
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to…",
+   "status": "done",
+   "closed": "2026-12-05",
+   "outcome": "0.0.431 green: the drawing's JavaScript with no Hazel counterpart is 0 (100% Hazel). Ported: the dream's sky, the beds, Halloween's whole layer (with its bats), the cat trees' and…"
+  },
   {
    "id": 974,
    "area": "Gnome world's 🌰 share: split each partly-Hazel category into the browser's half (stays JavaScript) and the game's (to 100%)",
@@ -40257,7 +40205,6 @@
  "queue": [
   963,
   908,
-  975,
   976,
   977,
   978,
@@ -40329,7 +40276,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T11:06-07:00",
+ "current_since": "2026-12-05T11:44-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
