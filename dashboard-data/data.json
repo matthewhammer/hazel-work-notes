@@ -31995,30 +31995,6 @@
    ]
   },
   {
-   "id": 980,
-   "area": "Gnome world: input's game half to Hazel: what a press means",
-   "text": "From ^ticket(974): the pad layouts and actions (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, padLayouts, padUse, padButtonName, padKeepLayout, padLetGo, typing, the touch marks) and padPoll's mapping of buttons to actions, with reading the gamepad split out (the browser's half: getGamepads, touch events, the on-screen buttons' elements).",
-   "added": "2026-12-05",
-   "opened": "2026-12-05T10:58-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to getting to 100%, for any of them that have partial Hazel? If so, we should consider sub-dividing those categories along the lines of those limits.\" Then: \"Yes, split them\"; \"mint and enqueue tickets for this work. keep dashboard up to date.\"",
-   "progress": "12-05 15:44: 0.0.452 pushed: page/PadState.hz (padUse, padLetGo, padButtonName; the input part's fifth program), padstate-check 3,600 answers the same; padPoll the browser's reading and routing (the mapping was already Input.hz padPlay and PadModes.hz); PADS/pad (the leaves' shapes, misfiled by name) with the trees' drawing. input's game half at 0. Waiting on CI. 12-05 15:30: 0.0.449 pushed: the controller's constant tables (PAD_ACTIONS, PAD_TEACH, PAD_PLACES, TOUCH_MARK, PAD_FROM_TEACH, PAD_USUAL) in data/Tables.hz; PAD counted as state. Left: padPoll's mapping (2.1k), PADS (computed), pad, padUse, padButtonName, padKeepLayout, typing, padLayouts, padLetGo, padOpen (~4.2k). ",
-   "log": [
-    {
-     "at": "2026-12-05T10:57-07:00",
-     "from": "matthew",
-     "chars": 67,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 984,
    "area": "Gnome world: the 🌰 share's audit: JavaScript a dispatcher runs either way, counted as a twin",
    "text": "A row that claims a dispatcher (a function that calls Hazel and runs whichever way) as replaced JavaScript hides what it calls from the base. vortexStep hid the level runs (~9.1k, fixed in hazel-share, now in ^ticket(978)). node/hazel-share.mjs SHARE_HIDDEN=1 lists the rest, 2.9k: catCloudPaint (1.4k, the cat level's cloud art: JavaScript either way, so drawing is not quite 100%), cubicAt, graphOf/greatTreeOf/tallTreeOf, planH, botSkip, lilyPadsOf, NEW_JUMP, effectsHz/minimapHz/talkHz, reuseCanvas, villagerInit/Move. Each to its true category (glue, making, drawing), and catCloudPaint into Hazel's sky. Also: the rows' own dispatchers (botHands, placeRings, sleepTry...) counted whole as replaced, their glue lines with them. Also clearRun (610) and gnomeStep's fast flight around it: JavaScript either way, now counted in update.",
@@ -32031,7 +32007,7 @@
     "hazel"
    ],
    "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
-   "progress": "12-05 14:30: minted; hazel-share's vortexStep fix and SHARE_HIDDEN pushed."
+   "progress": "12-05 15:51: 0.0.454 pushed: gnomeStep's fast flight and the jump boost's height (and clearRun) in step/Drive.hz boosted; drive-check 82 fast flights, 59 carries, the same; update at 0. hazel-share 4fa12e5: 42 dispatchers a row took whole (SHARE_DISPATCH) have their dispatch lines counted as glue: +13.5k glue, all Hazel but the base 81% -> 80%. Every game category's base now 0 but helpers (3.4k: trophyWatch, near, catTreesCheck, nearWide, floorAt, catHero, rand, seededR, ...), which no ticket covered. Waiting on 0.0.454's CI, then close. 12-05 15:47: 0.0.453 pushed: the cat clouds' shapes in draw/Sky.hz catCloudAll (clouds-check 90 shapes the same); NOT_TWIN in hazel-share: greatTreeOf, tallTreeOf, graphOf, planH, botSkip, effectsHz, minimapHz, talkHz, lilyPadsOf (glue), reuseCanvas (machinery), NEW_JUMP (state); SHARE_HIDDEN now lists only real twins (cubicAt, villagerInit, villagerMove: 346). Left: clearRun with gnomeStep's fast flight (610, update), and the rows' own dispatchers counted whole as replaced (botHands, placeRings, sleepTry, ...): their glue lines. 12-05 14:30: minted; hazel-share's vortexStep fix and SHARE_HIDDEN pushed."
   },
   {
    "id": 985,
@@ -32067,9 +32043,19 @@
   }
  ],
  "next_ticket": 984,
- "current_ticket": 980,
- "current_note": "15:44: 0.0.452 pushed (input at 0); 976-979, 981, 982 closed; 985's merge waits on Matthew; next: 984 audit",
+ "current_ticket": 984,
+ "current_note": "15:51: 0.0.454 + share accounting pushed; 984 to close on green; 985's merge waits on Matthew; helpers category next (no ticket yet)",
  "closed_tickets": [
+  {
+   "id": 980,
+   "area": "Gnome world: input's game half to Hazel: what a press means",
+   "added": "2026-12-05",
+   "text": "From ^ticket(974): the pad layouts and actions (PADS, PAD_ACTIONS, PAD_TEACH, PAD_PLACES, padLayouts, padUse, padButtonName, padKeepLayout, padLetGo, typing, the touch marks) and padPoll's mapping of…",
+   "source": "Matthew, 2026-12-05, in chat: \"What about the other categories of our Hazel vs JS breakdown? Are there any limits to…",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "0.0.452 green: input's game half at 0 JavaScript of its own (page/PadState.hz: the layout taken up, held keys let go, a button's name; padPoll the browser's reading and routing,…"
+  },
   {
    "id": 981,
    "area": "Gnome world: sound's game half to Hazel: what to say and play",
@@ -40167,7 +40153,6 @@
  "queue": [
   963,
   908,
-  980,
   961,
   950,
   951,
@@ -40231,7 +40216,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T15:30-07:00",
+ "current_since": "2026-12-05T15:47-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
