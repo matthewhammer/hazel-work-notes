@@ -1,5 +1,65 @@
 [
  {
+  "id": 965,
+  "area": "Gnome world: going between levels under all Hazel runs the page out of memory",
+  "text": "<b>Matthew's Firefox froze in the flying level</b> (0.0.395, his 🐞: \"hazel: NOT ready, compiled, threw: out of memory\"; the gnome in mid-air at 9.50,160.00): a step threw and the rules stayed not ready. Reproduced in the browser pane (Chrome): ten trips between the five levels under ?all=hazel threw an OCaml exception, then the tab crashed. 0.0.396: the game goes on in JavaScript when a Hazel step throws (hazelStopped), dreams are not kept, and Hazel's travel takes no extra snapshot. Left: find what Hazel holds on to (a GitHub job tripping between levels and reading the heap, not the laptop).",
+  "added": "2026-12-04",
+  "opened": "2026-12-04T13:56-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "Gnome world",
+   "hazel-jit"
+  ],
+  "source": "Matthew's 🐞 report, 2026-12-04 ~13:51",
+  "progress": "12-05 12:29: FOUND AND FIXED, 0.0.442: with the HUD in Hazel, the flying level's welcome note passed null as powerNote's kind (a String); the compiled wrapper fell to its slow path, which copies its arguments, the page's whole world with them: 9.6 s, Stack_overflow, the heap 0.24 → 2.7 GB. Now \"\" for none. In the game, all parts Hazel: six trips among the cat, flying and dream levels each under 0.13 s, heap ~0.2 GB. Found by wrapping every part's functions (WorldTest.holders(), new). 12-05 12:21: Matthew again (0.0.435, Firefox): \"switching from cat level to flying level crashed my browser\". Reproducing in the pane, the heap read across trips. 0.0.396: the fallback (hazelStopped) and less kept. GitHub 'travel memory' run 47424689220 on 0.0.397: 5 rounds × 10 trips, all JS ~26 MB, all Hazel ~85 MB after GC (+~1 MB a round), reload fine, no crash. The laptop's crash was 0.0.395 code. Left: the slow growth; watch Matthew's Firefox.",
+  "log": [
+   {
+    "at": "2026-12-04T14:26-07:00",
+    "text": "Found (Matthew's Firefox, 0.0.400, frozen then 'stuck in bush again'): Hazel's Travel.hz takes 13 s and runs out of memory on the cat level -> flying level trip (reproduced in the pane: 13082 ms then OOM; with travel=js 281 ms). 0.0.402: every trip by the page's travelJS (Hazel's with ?travelhz); after hazelStopped, a throw skips a frame (the second throw, IndexOutOfBounds from a part still in Hazel, had frozen it). Left: why Travel.hz blows up from level 3."
+   }
+  ],
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T12:33-07:00",
+  "outcome": "0.0.442 green: the out-of-memory going between levels under Hazel was the flying level's welcome note handing null to the HUD's Hazel powerNote, whose slow path copied the whole world (10 s, Stack_overflow, 2.7 GB). Fixed; six trips among the levels with every part Hazel each under 0.13 s, the heap near 0.2 GB.",
+  "metrics": {
+   "open_minutes": 1357,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0,
+   "work_minutes": 45.0
+  }
+ },
+ {
+  "id": 983,
+  "area": "Gnome world bug: in the cat level, a tree the beavers cut down can still be climbed",
+  "text": "<b>Matthew's bug report, 2026-12-05 (0.0.435, Firefox):</b> \"I can climb a tree that's been cut down by beavers!\" His screenshot: the cat 11 m up in open air, the HUD saying \"here: open air\". The cat level's climbable crowns and trunks (catTreeMask, ^ticket(956); in Hazel make/Dreamland.hz catMask since 0.0.437) are marked once as the world is made, and nothing unmarks them when a tree falls.",
+  "added": "2026-12-05",
+  "opened": "2026-12-05T12:16-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "gnome world",
+   "bug"
+  ],
+  "source": "Matthew, 2026-12-05, in chat, with a screenshot: \"bug report for gnome world --- I can climb a tree that's been cut down by beavers!\"",
+  "progress": "12-05 12:21: 0.0.439 pushed: the cat level's climbable trees marked again whenever the trees standing full grown change (each beavers' step): in the game a felled tree's 86 tiles unmarked, marked again when grown back.",
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T12:33-07:00",
+  "outcome": "0.0.439 (green with 0.0.442): the cat level's climbable trees marked again whenever the trees standing full grown change; a felled tree's tiles unmarked, marked again when grown back.",
+  "metrics": {
+   "open_minutes": 17,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0,
+   "work_minutes": 20.0
+  }
+ },
+ {
   "id": 975,
   "area": "Gnome world: the cat level's and dreams' drawing still in the page, to Hazel (with ^ticket(908))",
   "text": "Found by ^ticket(974): ~12k of drawing filed under helpers, so drawing is nearer 95% than 98%: catTreeMarks, dreamSky, dreamWash, catPersonFace, catHouseMarks, catTreeMask, catSky, catBushMarks, catPersonTail, celebrate, prepaintNear, topsoilCol, confettoCol. Each to Magic.hz or Sky.hz (or a new module: Magic is full at 69 lets, Sky at 68), with its JavaScript twin and a node check.",
