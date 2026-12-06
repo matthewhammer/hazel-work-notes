@@ -409,6 +409,21 @@
  ],
  "tickets": [
   {
+   "id": 989,
+   "area": "Gnome world: one spec table for the part builders (^report(84)'s first re-encoding)",
+   "text": "<b>Replace Gnome world's 74 part builders (39.7k of glue; 22 written out longhand) with one table of part specs and one function that builds from a spec, as ^report(84) proposed (~22k off the glue, no change at run time). Move the checks that slice builders with it.</b>",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T18:57-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples"
+   ],
+   "source": "Matthew, 2026-12-05, to \"Do the builders' spec table (~22k off the glue)?\": \"Yes, do it\"",
+   "progress": "12-05 18:57: minted and started."
+  },
+  {
    "id": 988,
    "area": "^report(84): 🔌 calling Hazel, the glue: its patterns, re-encoding them with less code, and what limits that (WIP)",
    "text": "<b>A WIP report on Gnome world's glue, the 🔌 calling-Hazel base (~208k characters, about 10% of the codebase): its notable patterns, ways to re-encode them with less code, and the challenges and limitations that would prevent compression; or a finding that it is not very worthwhile.</b>",
@@ -28965,9 +28980,9 @@
    "progress": "12-05 15:44: trial/985-obj-arrays CI GREEN (fast, static, full tests; de79832a4c) and deployed (build.hazel.org/trial/985-obj-arrays/hazel-lib.js); 12 Gnome world checks pass on it. WAITING ON MATTHEW: merge trial/985-obj-arrays into hazeljs (PR #2857's branch, the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release (his sign-in). 12-05 15:13: the trial's library (build.hazel.org/trial/985-obj-arrays/hazel-lib.js) fixes it: mk(0) answers [], the level runs' round trip passes, and 12 Gnome world checks pass on it (levelrun, dreams, dreamland, build, data, drive, takes, travel, runbot, tick, jelly, takes-effects). First Hazel CI failed on my test (List.iter wants ~f, warning 6); fixed in de79832a4c, CI running. WAITING ON MATTHEW after green: merging trial/985-obj-arrays into hazeljs (the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release. 0.0.446 guards levelRunTargets with || [] meanwhile. 12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved."
   }
  ],
- "next_ticket": 989,
- "current_ticket": 988,
- "current_note": "18:52: ^report(84) published (^ticket(988)); ^ticket(963): 0.0.458 caps a dream's rings and orders the dream runs, checks running",
+ "next_ticket": 990,
+ "current_ticket": 989,
+ "current_note": "18:57: ^ticket(989): the builders' spec table, Matthew's yes",
  "closed_tickets": [
   {
    "id": 908,
@@ -37134,6 +37149,7 @@
   }
  ],
  "queue": [
+  989,
   988,
   963,
   961,
@@ -37197,7 +37213,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T18:40-07:00",
+ "current_since": "2026-12-05T18:57-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
