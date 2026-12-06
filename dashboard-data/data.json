@@ -29876,7 +29876,7 @@
     "gnome world"
    ],
    "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
-   "progress": "15:34: reproduced in the browser pane (drop(d, null) with d.world = S overflows; with d.world acyclic, or the canvas {}, it does not) and in node/canvas-check.mjs (its world now refers to itself). Worked around in the page; the jit not yet changed."
+   "progress": "12-05 18:14: fixed in the library on trial/932-obj-null (291db80131, stacked on trial/985-obj-arrays): $OBJ lets null and undefined through, so a call with null for an Obj(T) stays compiled; the old way's generic read (of_js) reads an object or array met again as an empty hole instead of overflowing. Two tests in Test_HazelLib. CI running; then for Matthew to merge with 985 into hazeljs. 15:34: reproduced in the browser pane (drop(d, null) with d.world = S overflows; with d.world acyclic, or the canvas {}, it does not) and in node/canvas-check.mjs (its world now refers to itself). Worked around in the page; the jit not yet changed."
   },
   {
    "id": 933,
@@ -31585,6 +31585,20 @@
      "listen_s": 22,
      "model": "claude-opus-5-5",
      "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-05T17:59-07:00",
+     "from": "matthew",
+     "chars": 7,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-05T17:59-07:00",
+     "from": "matthew",
+     "chars": 17,
+     "asks": false,
      "note": "from the transcripts"
     }
    ]
@@ -39843,9 +39857,9 @@
   },
   "since": "2026-08-27",
   "replies": 9018,
-  "words": 2081611,
+  "words": 2081934,
   "read_hours_est": 145.8,
-  "listen_hours_est": 216.8,
+  "listen_hours_est": 216.9,
   "read_s_avg": 58,
   "listen_s_avg": 87,
   "days": {
@@ -40271,8 +40285,8 @@
    },
    "2026-12-05": {
     "replies": 25,
-    "words": 14780,
-    "chars": 86324
+    "words": 15103,
+    "chars": 88183
    }
   }
  },
