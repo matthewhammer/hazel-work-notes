@@ -409,43 +409,6 @@
  ],
  "tickets": [
   {
-   "id": 988,
-   "area": "^report(84): 🔌 calling Hazel, the glue: its patterns, re-encoding them with less code, and what limits that (WIP)",
-   "text": "<b>A WIP report on Gnome world's glue, the 🔌 calling-Hazel base (~208k characters, about 10% of the codebase): its notable patterns, ways to re-encode them with less code, and the challenges and limitations that would prevent compression; or a finding that it is not very worthwhile.</b>",
-   "added": "2026-12-05",
-   "opened": "2026-12-05T18:40-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "Gnome world",
-    "hazeljs-examples",
-    "report"
-   ],
-   "source": "Matthew, 2026-12-05: \"🔌 calling Hazel: the glue --- let's look for ways to compress this, or decide it's not very worthwhile. Mint and enqueue and ticket to create a WIP report with: notable patterns in this code (10% of our codebase for Gnome World), ways we can re-encode these patterns with less code? challenges and limitations that will prevent compression\"",
-   "progress": "12-05 18:52: ^report(84) published as work in progress, https://matthewhammer.org/hazel/reports/084/ . Answer: about a quarter of the glue (≈40k removed, ≈9k moved into Hazel, of 208k) could go with no change at run time, the 74 part builders most of it (one spec table, ≈22k); share 80.3% → ≈82.7%. The rest is the two ways (twins, dispatchers, switches; dropping the twins from the page ≈85.6%) and calling part by part. Limits: checks slice app.js by name, the share counts by names, hot paths (replay), the boundary's costs for moving preparation. Proposed next: the builders' spec table, if Matthew wants it. 12-05 18:40: minted; surveying the glue by SHARE_LIST=glue.",
-   "log": [
-    {
-     "at": "2026-12-05T18:31-07:00",
-     "from": "claude",
-     "chars": 7613,
-     "asks": false,
-     "words": 1325,
-     "read_s": 334,
-     "listen_s": 497,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-05T18:39-07:00",
-     "from": "matthew",
-     "chars": 347,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 923,
    "area": "^report(79): the type system our JIT work and the npm package use, and what Modules II parts 1-3 (and beyond) would change",
    "text": "<b>Survey what our Hazel for the jit and hazeljs uses of Hazel's types and modules now, how much the lack of Modules II parts 1-3 limits it, what we would do differently with them, and what else we would want (type parameters for real monad types).</b>",
@@ -27386,7 +27349,9 @@
    "added": "2026-12-03",
    "opened": "2026-12-03T10:29-07:00",
    "status": "open",
-   "tags": [],
+   "tags": [
+    "blocked on Matthew"
+   ],
    "chips": [
     "hazel-jit",
     "report"
@@ -27489,7 +27454,9 @@
    "added": "2026-12-03",
    "opened": "2026-12-03T13:18-07:00",
    "status": "open",
-   "tags": [],
+   "tags": [
+    "blocked on Matthew"
+   ],
    "chips": [
     "review",
     "modules"
@@ -27930,7 +27897,9 @@
    "added": "2026-12-03",
    "opened": "2026-12-03T13:18-07:00",
    "status": "open",
-   "tags": [],
+   "tags": [
+    "blocked on Matthew"
+   ],
    "chips": [
     "review",
     "modules"
@@ -27946,7 +27915,9 @@
    "added": "2026-12-03",
    "opened": "2026-12-03T13:18-07:00",
    "status": "open",
-   "tags": [],
+   "tags": [
+    "blocked on Matthew"
+   ],
    "chips": [
     "review",
     "modules"
@@ -27962,7 +27933,9 @@
    "added": "2026-12-03",
    "opened": "2026-12-03T13:18-07:00",
    "status": "open",
-   "tags": [],
+   "tags": [
+    "blocked on Matthew"
+   ],
    "chips": [
     "review",
     "modules"
@@ -29027,6 +29000,18 @@
      "chars": 12,
      "asks": false,
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-05T22:47-07:00",
+     "from": "claude",
+     "chars": 3252,
+     "asks": false,
+     "words": 595,
+     "read_s": 150,
+     "listen_s": 223,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -29052,6 +29037,16 @@
  "current_ticket": 963,
  "current_note": "22:47: ^ticket(963): runs deterministic; 0.0.469 frees a carpet the water rose to; every run ends, both ways the same; 4 rings left of 589",
  "closed_tickets": [
+  {
+   "id": 988,
+   "area": "^report(84): 🔌 calling Hazel, the glue: its patterns, re-encoding them with less code, and what limits that (WIP)",
+   "added": "2026-12-05",
+   "text": "A WIP report on Gnome world's glue, the 🔌 calling-Hazel base (~208k characters, about 10% of the codebase): its notable patterns, ways to re-encode them with less code, and the challenges and limitations that would prevent compression; or a finding that it is not very worthwhile.",
+   "source": "Matthew, 2026-12-05: \"🔌 calling Hazel: the glue --- let's look for ways to compress this, or decide it's not very…",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "Done: ^report(84) published (https://matthewhammer.org/hazel/reports/084/): the glue's patterns measured, six re-encodings estimated (~40k removable, ~9k movable into Hazel), the…"
+  },
   {
    "id": 989,
    "area": "Gnome world: one spec table for the part builders (^report(84)'s first re-encoding)",
@@ -37227,7 +37222,6 @@
   }
  ],
  "queue": [
-  988,
   963,
   961,
   950,
