@@ -446,454 +446,6 @@
    ]
   },
   {
-   "id": 922,
-   "area": "^report(78): Hazel's call, a host's method as an action: where it fits, what it does, how much of the JS-into-Hazel work it unlocks, with Hazel and its compiled JavaScript",
-   "text": "<b>A report on the call feature (^ticket(919)'s trial): where it fits among the action builtins, what it does in the interpreter and the jit, how much of Gnome world's JavaScript it unlocks, the birds measured, and concrete examples of Hazel and the jit's JavaScript.</b>",
-   "added": "2026-12-01",
-   "opened": "2026-12-01T09:01-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazel",
-    "hazel-jit",
-    "report"
-   ],
-   "source": "Matthew, 2026-12-01: \"let's write a report about this call feature, where it fits, what it does, how much of our \\\"JS into Hazel\\\" task it unlocks, and some concrete examples of Hazel and post JITJS.\" (after \"Close the 12% gap\": the gap measured, its fix not yet made)",
-   "progress": "2026-12-01: minted; the gap's cause measured first: Hazel builds a colour's text 30x slower than JS (string_of_int and int_of_float through the builtins' table, each Int op a runtime call with 64-bit checks).\n2026-12-01 09:07: ^report(78) PUBLISHED (site db6471c0, reports 3b2a065), work in progress: where call fits among the action builtins, what it does, the jit's JavaScript for a dot, the birds' ellipse three ways (JS, buffer, call) and a pebble's update through field cells (from Hazel.compileProgram); what it unlocks (with cells, 95.4% of the game's own JS still to port needs nothing Hazel lacks; all of the drawing left and the update); the birds measured (1.07-1.16x the buffer per round); the gap's cause (colour text 30x JS: string_of_int through the builtins' table, Int sums checked for 64 bits) and three ways to close it, none made.\n2026-12-01 09:24: Matthew: \"Fix it in the jit\". Measured first: the jit's colour code on its own runtime is 1.6x a JS template (the 30x was a benchmark artifact, withdrawn in ^report(78)); three jit edits would save 0.065 of ~0.35 ms. With each colour's text from the page's table through call (BirdsCallH.hz), the birds by call take 0.94x the buffer over eleven rounds (run 46688490103), every pixel the same: the gap was a new string per colour. Made: builtins written as String/Number (1b2b4b4513). Matthew asked why call can't reach 100%: callbacks; tested that a Hazel function handed through call can be called back (one-line adapter); then \"let's prioritize that\": callback(f) on trial/908-call (d6640733e7 after two type fixes), world/page/Keys.hz (the keyboard installed by Hazel with callback, ?keys=hazel), node/keys-check.mjs; waiting on the build. Also: reports 20-73 closed (each a Since this report section, tools/close_reports.py), 74-78 the open set.\n2026-12-01 09:48: callback built (d6640733e7, CI green); the keyboard in Hazel held to the page: Node 400 events, Chrome 160 real key events (run 46695007356), every state the same. Matthew: \"Let's use Float in our code that is meant to JIT into native JS-style code\" (memory rule widened); the birds' colours in Float: call 1.12x the buffer, 0.89x with the page's table (run 46695008226). ^report(78) revised and published.",
-   "log": [
-    {
-     "at": "2026-12-01T08:59-07:00",
-     "from": "matthew",
-     "chars": 17,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T08:59-07:00",
-     "from": "claude",
-     "chars": 223,
-     "asks": false,
-     "words": 38,
-     "read_s": 10,
-     "listen_s": 14,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:00-07:00",
-     "from": "matthew",
-     "chars": 175,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:09-07:00",
-     "from": "matthew",
-     "chars": 17,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:09-07:00",
-     "from": "claude",
-     "chars": 4204,
-     "asks": true,
-     "words": 740,
-     "read_s": 187,
-     "listen_s": 278,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:12-07:00",
-     "from": "claude",
-     "chars": 625,
-     "asks": false,
-     "words": 104,
-     "read_s": 26,
-     "listen_s": 39,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:13-07:00",
-     "from": "claude",
-     "chars": 133,
-     "asks": false,
-     "words": 23,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:15-07:00",
-     "from": "matthew",
-     "chars": 941,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:17-07:00",
-     "from": "matthew",
-     "chars": 100,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:18-07:00",
-     "from": "claude",
-     "chars": 369,
-     "asks": false,
-     "words": 62,
-     "read_s": 16,
-     "listen_s": 23,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:19-07:00",
-     "from": "matthew",
-     "chars": 455,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:19-07:00",
-     "from": "claude",
-     "chars": 163,
-     "asks": false,
-     "words": 28,
-     "read_s": 7,
-     "listen_s": 10,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:24-07:00",
-     "from": "claude",
-     "chars": 1437,
-     "asks": false,
-     "words": 251,
-     "read_s": 63,
-     "listen_s": 94,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:27-07:00",
-     "from": "matthew",
-     "chars": 215,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:27-07:00",
-     "from": "claude",
-     "chars": 80,
-     "asks": false,
-     "words": 14,
-     "read_s": 4,
-     "listen_s": 5,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:28-07:00",
-     "from": "matthew",
-     "chars": 74,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:28-07:00",
-     "from": "matthew",
-     "chars": 42,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:28-07:00",
-     "from": "claude",
-     "chars": 675,
-     "asks": false,
-     "words": 119,
-     "read_s": 30,
-     "listen_s": 45,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:28-07:00",
-     "from": "claude",
-     "chars": 151,
-     "asks": false,
-     "words": 27,
-     "read_s": 7,
-     "listen_s": 10,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:29-07:00",
-     "from": "matthew",
-     "chars": 30,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:29-07:00",
-     "from": "claude",
-     "chars": 304,
-     "asks": false,
-     "words": 49,
-     "read_s": 12,
-     "listen_s": 18,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:29-07:00",
-     "from": "claude",
-     "chars": 467,
-     "asks": false,
-     "words": 82,
-     "read_s": 21,
-     "listen_s": 31,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:32-07:00",
-     "from": "claude",
-     "chars": 135,
-     "asks": false,
-     "words": 24,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:42-07:00",
-     "from": "matthew",
-     "chars": 11,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:43-07:00",
-     "from": "claude",
-     "chars": 1347,
-     "asks": false,
-     "words": 236,
-     "read_s": 59,
-     "listen_s": 88,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:46-07:00",
-     "from": "claude",
-     "chars": 1490,
-     "asks": false,
-     "words": 261,
-     "read_s": 66,
-     "listen_s": 98,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:48-07:00",
-     "from": "matthew",
-     "chars": 139,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:48-07:00",
-     "from": "claude",
-     "chars": 4779,
-     "asks": true,
-     "words": 797,
-     "read_s": 201,
-     "listen_s": 299,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T09:51-07:00",
-     "from": "claude",
-     "chars": 1449,
-     "asks": false,
-     "words": 263,
-     "read_s": 66,
-     "listen_s": 99,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 919,
-   "area": "Hazel: call(o, m, args), a host's method called as an action, on trial (trial/908-call); measured on the birds against the buffer",
-   "text": "<b>Add the one thing cells cannot do: call a method on a page's object, as an action the jit compiles to <code>o.m(...)</code>.</b> Then draw the birds by direct calls and time them against the buffer and replay (most of the birds' 1.56x).",
-   "added": "2026-12-01",
-   "opened": "2026-12-01T07:34-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazel",
-    "hazel-jit",
-    "gnome world"
-   ],
-   "source": "Matthew, 2026-12-01: \"if we need something other than a simple mutable cell, please let me know\"; \"like for doing the draw commands themselves?\"; \"We may need a monadic/effectful way to issue method calls on an object\"; \"Yes, trial call\"; then, on ^report(77)'s sentence about it: \"let's work on this next\".",
-   "progress": "2026-12-01: tested on the page's library: Obj(T) field cells write a page's objects in place (setters on the prototype too, so ctx.fillStyle); no builtin calls a method. trial/908-call (879f564575, off hazeljs): call in BuiltinsAct, the jit's runtime and action mode (o[k](...args), a written tuple spread), a test in Test_HazelLib. Next: the built library in Node, then Birds by direct calls, timed.\n2026-12-01 07:46: BirdsCall.hz made from Birds.hz by world/draw/make_call.py (96 calls, 50 property sets); call by call the same as the JS in Node, exactly (doubles, no pairs). Chrome (run 46670626916, the trial library via ?libat): every pixel the same in 24 frames; 100 birds: JS 2.50 ms, buffer+replay 2.81 (1.13x), direct calls 4.19 (1.68x). In Node against a do-nothing canvas, direct calls cost what writing the buffer does (0.79 vs 0.80 ms; replay 0.20 more), so the extra is the real canvas: the jit tests a field by reading it, and a canvas's fillStyle getter writes the colour out as text, ~5,000 times a frame. Trial c0a08efa93 tests with `in`; rerunning. Found on the way: cdp.mjs's /json/new drops what follows an & in a check's address (the page had ?test=1 alone).\n2026-12-01 07:55: with c0a08efa93 (a field tested with `in`; the page's library checked by a probe, since build.hazel.org's stamp is stale under dune's cache and Cloudflare served the old file for its 300 s): run 46672757797, every pixel the same in 24 frames; per round, direct calls 2.75-3.53 ms against the buffer's 2.51-3.12 for 100 birds, about 1.12x the buffer in each round (it was about 1.5x reading the getters). JS's own rounds 1.98-3.45 (a noisy runner). Left in the gap: the colour text Hazel builds on every write (the replay keeps a table).",
-   "log": [
-    {
-     "at": "2026-12-01T07:21-07:00",
-     "from": "matthew",
-     "chars": 76,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:22-07:00",
-     "from": "claude",
-     "chars": 250,
-     "asks": false,
-     "words": 38,
-     "read_s": 10,
-     "listen_s": 14,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:22-07:00",
-     "from": "claude",
-     "chars": 250,
-     "asks": false,
-     "words": 38,
-     "read_s": 10,
-     "listen_s": 14,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:28-07:00",
-     "from": "matthew",
-     "chars": 139,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:28-07:00",
-     "from": "claude",
-     "chars": 1039,
-     "asks": false,
-     "words": 174,
-     "read_s": 44,
-     "listen_s": 65,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:28-07:00",
-     "from": "claude",
-     "chars": 153,
-     "asks": false,
-     "words": 24,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:29-07:00",
-     "from": "claude",
-     "chars": 68,
-     "asks": false,
-     "words": 13,
-     "read_s": 3,
-     "listen_s": 5,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:33-07:00",
-     "from": "matthew",
-     "chars": 834,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:33-07:00",
-     "from": "matthew",
-     "chars": 53,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:49-07:00",
-     "from": "claude",
-     "chars": 4137,
-     "asks": false,
-     "words": 704,
-     "read_s": 177,
-     "listen_s": 264,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T07:54-07:00",
-     "from": "claude",
-     "chars": 1345,
-     "asks": false,
-     "words": 242,
-     "read_s": 61,
-     "listen_s": 91,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-01T08:06-07:00",
-     "from": "claude",
-     "chars": 4007,
-     "asks": true,
-     "words": 687,
-     "read_s": 173,
-     "listen_s": 258,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 917,
    "area": "^report(77): Gnome world's Hazel, its structure, and the way to a livelit (living)",
    "text": "<b>A report on the structure of Gnome world's Hazel, the JavaScript left in the page, and how to get to a livelit of the whole game</b> (model-view-update, the PRs in order).",
@@ -20119,7 +19671,9 @@
    "added": "2026-11-15T13:58-07:00",
    "opened": "2026-11-15T13:58-07:00",
    "status": "open",
-   "tags": [],
+   "tags": [
+    "blocked on Matthew"
+   ],
    "chips": [
     "hazel",
     "bug"
@@ -28766,7 +28320,7 @@
     "hazeljs-examples"
    ],
    "source": "Matthew, 2026-12-04: \"I think you should do an extended speed run bot that goes through all levels and collects all collectables (all rainbows, all coins, all things in each dream land). Let's have that as another speedrun button/plan. One for each level now. existing speedrun is 'dig run'; others are 'fly/dream runs' and 'cat run'\"; then \"if there are two dream levels, then dream 1 and dream 2\".",
-   "progress": "12-05 23:06: 0.0.470 (green): a dream ring in a cave under the land is hidden, both placers. Dream 2 294 rings now, 291 taken; left: two at the foot of a shaft two tiles wide by column 124 (the run steers by the ring's x, so the carpet's edge meets the shaft's wall; it needs a way for the carpet, not steering), and one ring the water rose over (as dream 1's one). Every run ends, both ways the same at every point. 12-05 22:47: the nondeterminism found and gone: the check's page had run a different number of its own frames before setup, so each run began at another frame, and the wind (by the frame) blew the carpet differently; now each run starts at frame 0 with the same weather and the page's frames stopped (S.simFrames). Proof: two pages of each version fingerprinted at every step through dream 2's frames 2150-2270, the same but for the minimap's clock. With that, dream 2's stuck spot was every time: a carpet over a lake whose water rose to its foot could not move at all (Fly.hz takes each move whole, and water at the foot counts); 0.0.469 lets a carpet already in something rise (rules/Fly.hz and flyJS). All checks green on bd2578d (the rules rebuilt). Level runs, both ways the same at every point: fly 253/253 coins 17/17 rainbows; cat 11/11; dream 1 289/290 rings (one in water), 208/208 stars; dream 2 296/299 rings (three deep in a pit by column 125), 220/220 stars. 12-05 22:15: the cat run's last carrot: 0.0.462's thirty-second limit had given it up before the run walked to it (it kept coming a little nearer, so the three seconds no nearer never came); 0.0.467's walk after ten seconds started 320 tiles off, where the only way found dug. 0.0.468: the limit for the dream runs only, the cat run as at 0.0.460: cat 11/11 both ways (350 trace points the same), fly 253/253 + 17/17, dream 1 289/290 + 208/208. Found: the runs are not the same from one runner to the next, in the JS page and Hazel's alike, from dream 2's frame 2250 on (near (420-440, 114-122)), so dream 2 sometimes ends (295-297/299 rings, all stars) and sometimes sticks at (430,122). Not the page's drawing (S.simFrames now stops it, as world-speedrun does), not the effects' Math.random (visual only). Next: run one level twice in one page and diff the world's state at the first frame they part. 12-05 21:17: 0.0.466, the level-runs check PASSED: every run ends, JS and Hazel the same at every trace point (fly 108, cat 298, dream 1 262, dream 2 371). Fly 253/253 coins, 17/17 rainbows; cat 10/11 (the carrot at (158,129) still called buried, from the underground house); dream 1 289/290 rings (the last in water), 208/208 stars; dream 2 297/299 rings (two deep in a pit by column 125), 220/220 stars. How: dream runs come near to within 0.08 when close, come down between climbs over the land and climb at once under it, climb straight up (0.0.461-0.0.466; fly and cat steer as at 0.0.460); thirty seconds at most on one thing; Hazel's way search honours no digging and the cat's climbing (0.0.460). Seen once at 0.0.465, on another path: dream 2's carpet moved differently in Hazel and JS with the same keys at (430,122), frame 2250 (a Hazel/JS difference in the carpet's step, not yet found). Two slips today, a comment mid-line (0.0.458, 0.0.463), saved to memory. 12-05 20:42: 0.0.461 (descend between climbs; steer to 0.08 when close, both ways): dream 1 289/290 rings in 8127 frames (was 285, 11816), the last one in water; cat now 10/11 both ways (the carrot at (158,129) called buried from the underground house: the order changed); dream 2 never ended, both ways the same at 1800 points (nearer by a little, again and again). 0.0.462: thirty seconds at most on one thing; the check says where a stuck run is. 12-05 19:19: 0.0.460 all 28 checks green, level runs in the page passed: every run ends, JS and Hazel the same at every point (fly 108, cat 350, dream 1 393, dream 2 696 trace points). Fly 253/253 coins, 17/17 rainbows; cat 11/11 both ways (Hazel's way search now honours no digging and the cat's climbing); dream 1 285/290 rings, 208/208 stars; dream 2 289/299 rings, 220/220 stars. Left: the 15 rings at the land beside a ledge (dream 2's cluster by column 125 among them): the run's climb repeats without coming down, and its sideways steering stops 0.25 short, where the carpet catches the ledge. 12-05 19:08: at 0.0.458 the check shows fly both ways all; dream 1 the same both ways, 285/290 rings and 208/208 stars; dream 2 still never ends in JS and overflows in Hazel (to look at next). The 5 rings missed are each an arc's first ring, at the land beside a ledge: the run's climb (after 1.5 s no nearer) repeats as soon as it ends, since climbing never brings it nearer, so the gnome rises until the 10 s give-up; and the run stops steering sideways within 0.25 of a tile, where the carpet's edge catches the next column's ground. Next: descend between climbs, and a finer approach when close; both ways, then the check. 12-05 18:52: node/levelruns-page.mjs first full results (0.0.456): fly 253/253 coins, 17/17 rainbows both ways; cat JS 11/11, Hazel 10/11 (a carrot at (158,129) called buried from the surface: the two runs part earlier, 10501 vs 9196 frames); dreams never ended in JS (each constellation remakes every arc, a ring a tile, no limit on the jump: endless new rings) and overflowed the stack in Hazel (Dreamland's placing). 0.0.458: at most 256 rings an arc (JS and Hazel), the dream runs take the rings as they were at the start, then the stars. Check now traces both ways to find where the cat runs part. 12-05 18:04: a GitHub check, node/levelruns-page.mjs (levelruns-page.yml), plays each level's run whole in headless Chrome, with JS and with Hazel, and logs the tiles around each thing passed by; first run going. 12-05 16:03: the level runs are Hazel's since 0.0.445 (^ticket(978)). Live 0.0.456 with all Hazel: the run part builds all six programs; the fly run starts (to level 2, 253 coins and 17 rainbows to take, as its first runs) and Hazel's lrStep advances it, no error; a whole run not watched: the browser pane was hidden, and the page does not step while hidden. Left from before: dream 2 took 211 of 213 rings (two near a column). 12-05 ~09:30, Matthew answered: \"leave them out of the levels with no digging; no gems in the ground either, for non-digging levels, and no other powerups/collectables under the ground\". 0.0.423: in levels with no digging (cat level, dreams) no gems, no super digger or gem finder, nothing buried (tile and the one over it ground); the flying level's ten cat heads on cave floors stay. 12-05 ~09:45: Matthew said yes to a ladder out of the cat level's underground house (517-537), but it has one (columns 508-509, a hatch at row 121): the run's planner had gone for a far thing in a way that digs. 0.0.424: from under the land, the run climbs out first; 10 of 10 in 0:52. Hazel's Build.hz leaves out the buried too (buriedOut); levels.json records levels 3-5 anew. 0.0.413 (12-05 ~09:10): the 🐱 cat run takes 10 of 12 in 0:51 (was 5): a target the carpet gets no nearer to for 3 s is walked to (botPlan/botHands, ground a wall and any tree climbable in a level with no digging), and everything over the land is taken first (a drop into the houses under it can be one-way). <b>Question for Matthew (blocked on Matthew):</b> the ⚒️ super digger (362, 184) and 🧭 gem finder (100, 125) are buried in ground in the cat level, which has no digging (digOK is level 1 only), so no player can reach them; the HUD also counts 313 gems there. Recommendation: in a level with no digging, leave out the digging power-ups (super digger, gem finder) and the gems, or put them in the houses under the land. 0.0.399 (12-04 ~15:45): ⛏️ Dig run (as was), ✈️ Fly run, 🐱 Cat run, 💭 Dream 1, 💭 Dream 2 under ⚙️ Play; by carpet, the game's keys, nearest first, ten seconds then passed by and named. First runs: fly 253/253 coins, 17/17 rainbows; dream 1 205/205 rings, 208/208 stars; dream 2 211/213 rings (two near column 125 out of reach), 220/220 stars; cat 5/12 (the rest in the houses underground: needs walking and ladders, the dig run's way-finding). Found and fixed: through a doorway on the carpet the gnome was stuck in the ground. 0.0.399 all green on GitHub.",
+   "progress": "12-05 23:41: tried on a branch (exp/963-shaft, not released): a dream run far from its thing steering to its column's middle to within 0.08, for the shaft by column 124; dream 2 then stuck elsewhere and never ended (both ways the same, 1800 points). Left as at 0.0.470: the shaft's two rings want a way for the carpet (a search over open tiles), not steering. 12-05 23:06: 0.0.470 (green): a dream ring in a cave under the land is hidden, both placers. Dream 2 294 rings now, 291 taken; left: two at the foot of a shaft two tiles wide by column 124 (the run steers by the ring's x, so the carpet's edge meets the shaft's wall; it needs a way for the carpet, not steering), and one ring the water rose over (as dream 1's one). Every run ends, both ways the same at every point. 12-05 22:47: the nondeterminism found and gone: the check's page had run a different number of its own frames before setup, so each run began at another frame, and the wind (by the frame) blew the carpet differently; now each run starts at frame 0 with the same weather and the page's frames stopped (S.simFrames). Proof: two pages of each version fingerprinted at every step through dream 2's frames 2150-2270, the same but for the minimap's clock. With that, dream 2's stuck spot was every time: a carpet over a lake whose water rose to its foot could not move at all (Fly.hz takes each move whole, and water at the foot counts); 0.0.469 lets a carpet already in something rise (rules/Fly.hz and flyJS). All checks green on bd2578d (the rules rebuilt). Level runs, both ways the same at every point: fly 253/253 coins 17/17 rainbows; cat 11/11; dream 1 289/290 rings (one in water), 208/208 stars; dream 2 296/299 rings (three deep in a pit by column 125), 220/220 stars. 12-05 22:15: the cat run's last carrot: 0.0.462's thirty-second limit had given it up before the run walked to it (it kept coming a little nearer, so the three seconds no nearer never came); 0.0.467's walk after ten seconds started 320 tiles off, where the only way found dug. 0.0.468: the limit for the dream runs only, the cat run as at 0.0.460: cat 11/11 both ways (350 trace points the same), fly 253/253 + 17/17, dream 1 289/290 + 208/208. Found: the runs are not the same from one runner to the next, in the JS page and Hazel's alike, from dream 2's frame 2250 on (near (420-440, 114-122)), so dream 2 sometimes ends (295-297/299 rings, all stars) and sometimes sticks at (430,122). Not the page's drawing (S.simFrames now stops it, as world-speedrun does), not the effects' Math.random (visual only). Next: run one level twice in one page and diff the world's state at the first frame they part. 12-05 21:17: 0.0.466, the level-runs check PASSED: every run ends, JS and Hazel the same at every trace point (fly 108, cat 298, dream 1 262, dream 2 371). Fly 253/253 coins, 17/17 rainbows; cat 10/11 (the carrot at (158,129) still called buried, from the underground house); dream 1 289/290 rings (the last in water), 208/208 stars; dream 2 297/299 rings (two deep in a pit by column 125), 220/220 stars. How: dream runs come near to within 0.08 when close, come down between climbs over the land and climb at once under it, climb straight up (0.0.461-0.0.466; fly and cat steer as at 0.0.460); thirty seconds at most on one thing; Hazel's way search honours no digging and the cat's climbing (0.0.460). Seen once at 0.0.465, on another path: dream 2's carpet moved differently in Hazel and JS with the same keys at (430,122), frame 2250 (a Hazel/JS difference in the carpet's step, not yet found). Two slips today, a comment mid-line (0.0.458, 0.0.463), saved to memory. 12-05 20:42: 0.0.461 (descend between climbs; steer to 0.08 when close, both ways): dream 1 289/290 rings in 8127 frames (was 285, 11816), the last one in water; cat now 10/11 both ways (the carrot at (158,129) called buried from the underground house: the order changed); dream 2 never ended, both ways the same at 1800 points (nearer by a little, again and again). 0.0.462: thirty seconds at most on one thing; the check says where a stuck run is. 12-05 19:19: 0.0.460 all 28 checks green, level runs in the page passed: every run ends, JS and Hazel the same at every point (fly 108, cat 350, dream 1 393, dream 2 696 trace points). Fly 253/253 coins, 17/17 rainbows; cat 11/11 both ways (Hazel's way search now honours no digging and the cat's climbing); dream 1 285/290 rings, 208/208 stars; dream 2 289/299 rings, 220/220 stars. Left: the 15 rings at the land beside a ledge (dream 2's cluster by column 125 among them): the run's climb repeats without coming down, and its sideways steering stops 0.25 short, where the carpet catches the ledge. 12-05 19:08: at 0.0.458 the check shows fly both ways all; dream 1 the same both ways, 285/290 rings and 208/208 stars; dream 2 still never ends in JS and overflows in Hazel (to look at next). The 5 rings missed are each an arc's first ring, at the land beside a ledge: the run's climb (after 1.5 s no nearer) repeats as soon as it ends, since climbing never brings it nearer, so the gnome rises until the 10 s give-up; and the run stops steering sideways within 0.25 of a tile, where the carpet's edge catches the next column's ground. Next: descend between climbs, and a finer approach when close; both ways, then the check. 12-05 18:52: node/levelruns-page.mjs first full results (0.0.456): fly 253/253 coins, 17/17 rainbows both ways; cat JS 11/11, Hazel 10/11 (a carrot at (158,129) called buried from the surface: the two runs part earlier, 10501 vs 9196 frames); dreams never ended in JS (each constellation remakes every arc, a ring a tile, no limit on the jump: endless new rings) and overflowed the stack in Hazel (Dreamland's placing). 0.0.458: at most 256 rings an arc (JS and Hazel), the dream runs take the rings as they were at the start, then the stars. Check now traces both ways to find where the cat runs part. 12-05 18:04: a GitHub check, node/levelruns-page.mjs (levelruns-page.yml), plays each level's run whole in headless Chrome, with JS and with Hazel, and logs the tiles around each thing passed by; first run going. 12-05 16:03: the level runs are Hazel's since 0.0.445 (^ticket(978)). Live 0.0.456 with all Hazel: the run part builds all six programs; the fly run starts (to level 2, 253 coins and 17 rainbows to take, as its first runs) and Hazel's lrStep advances it, no error; a whole run not watched: the browser pane was hidden, and the page does not step while hidden. Left from before: dream 2 took 211 of 213 rings (two near a column). 12-05 ~09:30, Matthew answered: \"leave them out of the levels with no digging; no gems in the ground either, for non-digging levels, and no other powerups/collectables under the ground\". 0.0.423: in levels with no digging (cat level, dreams) no gems, no super digger or gem finder, nothing buried (tile and the one over it ground); the flying level's ten cat heads on cave floors stay. 12-05 ~09:45: Matthew said yes to a ladder out of the cat level's underground house (517-537), but it has one (columns 508-509, a hatch at row 121): the run's planner had gone for a far thing in a way that digs. 0.0.424: from under the land, the run climbs out first; 10 of 10 in 0:52. Hazel's Build.hz leaves out the buried too (buriedOut); levels.json records levels 3-5 anew. 0.0.413 (12-05 ~09:10): the 🐱 cat run takes 10 of 12 in 0:51 (was 5): a target the carpet gets no nearer to for 3 s is walked to (botPlan/botHands, ground a wall and any tree climbable in a level with no digging), and everything over the land is taken first (a drop into the houses under it can be one-way). <b>Question for Matthew (blocked on Matthew):</b> the ⚒️ super digger (362, 184) and 🧭 gem finder (100, 125) are buried in ground in the cat level, which has no digging (digOK is level 1 only), so no player can reach them; the HUD also counts 313 gems there. Recommendation: in a level with no digging, leave out the digging power-ups (super digger, gem finder) and the gems, or put them in the houses under the land. 0.0.399 (12-04 ~15:45): ⛏️ Dig run (as was), ✈️ Fly run, 🐱 Cat run, 💭 Dream 1, 💭 Dream 2 under ⚙️ Play; by carpet, the game's keys, nearest first, ten seconds then passed by and named. First runs: fly 253/253 coins, 17/17 rainbows; dream 1 205/205 rings, 208/208 stars; dream 2 211/213 rings (two near column 125 out of reach), 220/220 stars; cat 5/12 (the rest in the houses underground: needs walking and ladders, the dig run's way-finding). Found and fixed: through a doorway on the carpet the gnome was stuck in the ground. 0.0.399 all green on GitHub.",
    "log": [
     {
      "at": "2026-12-04T13:51-07:00",
@@ -29044,6 +28598,26 @@
  "current_ticket": 963,
  "current_note": "22:47: ^ticket(963): runs deterministic; 0.0.469 frees a carpet the water rose to; every run ends, both ways the same; 4 rings left of 589",
  "closed_tickets": [
+  {
+   "id": 922,
+   "area": "^report(78): Hazel's call, a host's method as an action: where it fits, what it does, how much of the JS-into-Hazel work it unlocks, with Hazel and its compiled JavaScript",
+   "added": "2026-12-01",
+   "text": "A report on the call feature (^ticket(919)'s trial): where it fits among the action builtins, what it does in the interpreter and the jit, how much of Gnome world's JavaScript it unlocks, the birds measured, and concrete examples of Hazel and the jit's JavaScript.",
+   "source": "Matthew, 2026-12-01: \"let's write a report about this call feature, where it fits, what it does, how much of our \\\"JS…",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "Done: ^report(78) published (call among the action builtins, what it does in the interpreter and the jit, the birds three ways, what it unlocks); call merged since by #2875"
+  },
+  {
+   "id": 919,
+   "area": "Hazel: call(o, m, args), a host's method called as an action, on trial (trial/908-call); measured on the birds against the buffer",
+   "added": "2026-12-01",
+   "text": "Add the one thing cells cannot do: call a method on a page's object, as an action the jit compiles to o.m(...) .",
+   "source": "Matthew, 2026-12-01: \"if we need something other than a simple mutable cell, please let me know\"; \"like for doing the…",
+   "status": "closed",
+   "closed": "2026-12-05",
+   "outcome": "Done: call(o, m, args) as an action, compiled to o.m(...), came into hazeljs by hazelgrove/hazel#2875 with callback and the host builtins, and is used throughout Gnome world's…"
+  },
   {
    "id": 988,
    "area": "^report(84): 🔌 calling Hazel, the glue: its patterns, re-encoding them with less code, and what limits that (WIP)",
@@ -37241,8 +36815,6 @@
   932,
   933,
   923,
-  922,
-  919,
   917,
   853,
   858,

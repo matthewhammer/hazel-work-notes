@@ -1,5 +1,493 @@
 [
  {
+  "id": 922,
+  "area": "^report(78): Hazel's call, a host's method as an action: where it fits, what it does, how much of the JS-into-Hazel work it unlocks, with Hazel and its compiled JavaScript",
+  "text": "<b>A report on the call feature (^ticket(919)'s trial): where it fits among the action builtins, what it does in the interpreter and the jit, how much of Gnome world's JavaScript it unlocks, the birds measured, and concrete examples of Hazel and the jit's JavaScript.</b>",
+  "added": "2026-12-01",
+  "opened": "2026-12-01T09:01-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "hazel",
+   "hazel-jit",
+   "report"
+  ],
+  "source": "Matthew, 2026-12-01: \"let's write a report about this call feature, where it fits, what it does, how much of our \\\"JS into Hazel\\\" task it unlocks, and some concrete examples of Hazel and post JITJS.\" (after \"Close the 12% gap\": the gap measured, its fix not yet made)",
+  "progress": "2026-12-01: minted; the gap's cause measured first: Hazel builds a colour's text 30x slower than JS (string_of_int and int_of_float through the builtins' table, each Int op a runtime call with 64-bit checks).\n2026-12-01 09:07: ^report(78) PUBLISHED (site db6471c0, reports 3b2a065), work in progress: where call fits among the action builtins, what it does, the jit's JavaScript for a dot, the birds' ellipse three ways (JS, buffer, call) and a pebble's update through field cells (from Hazel.compileProgram); what it unlocks (with cells, 95.4% of the game's own JS still to port needs nothing Hazel lacks; all of the drawing left and the update); the birds measured (1.07-1.16x the buffer per round); the gap's cause (colour text 30x JS: string_of_int through the builtins' table, Int sums checked for 64 bits) and three ways to close it, none made.\n2026-12-01 09:24: Matthew: \"Fix it in the jit\". Measured first: the jit's colour code on its own runtime is 1.6x a JS template (the 30x was a benchmark artifact, withdrawn in ^report(78)); three jit edits would save 0.065 of ~0.35 ms. With each colour's text from the page's table through call (BirdsCallH.hz), the birds by call take 0.94x the buffer over eleven rounds (run 46688490103), every pixel the same: the gap was a new string per colour. Made: builtins written as String/Number (1b2b4b4513). Matthew asked why call can't reach 100%: callbacks; tested that a Hazel function handed through call can be called back (one-line adapter); then \"let's prioritize that\": callback(f) on trial/908-call (d6640733e7 after two type fixes), world/page/Keys.hz (the keyboard installed by Hazel with callback, ?keys=hazel), node/keys-check.mjs; waiting on the build. Also: reports 20-73 closed (each a Since this report section, tools/close_reports.py), 74-78 the open set.\n2026-12-01 09:48: callback built (d6640733e7, CI green); the keyboard in Hazel held to the page: Node 400 events, Chrome 160 real key events (run 46695007356), every state the same. Matthew: \"Let's use Float in our code that is meant to JIT into native JS-style code\" (memory rule widened); the birds' colours in Float: call 1.12x the buffer, 0.89x with the page's table (run 46695008226). ^report(78) revised and published.",
+  "log": [
+   {
+    "at": "2026-12-01T08:59-07:00",
+    "from": "matthew",
+    "chars": 17,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T08:59-07:00",
+    "from": "claude",
+    "chars": 223,
+    "asks": false,
+    "words": 38,
+    "read_s": 10,
+    "listen_s": 14,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:00-07:00",
+    "from": "matthew",
+    "chars": 175,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:09-07:00",
+    "from": "matthew",
+    "chars": 17,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:09-07:00",
+    "from": "claude",
+    "chars": 4204,
+    "asks": true,
+    "words": 740,
+    "read_s": 187,
+    "listen_s": 278,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:12-07:00",
+    "from": "claude",
+    "chars": 625,
+    "asks": false,
+    "words": 104,
+    "read_s": 26,
+    "listen_s": 39,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:13-07:00",
+    "from": "claude",
+    "chars": 133,
+    "asks": false,
+    "words": 23,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:15-07:00",
+    "from": "matthew",
+    "chars": 941,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:17-07:00",
+    "from": "matthew",
+    "chars": 100,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:18-07:00",
+    "from": "claude",
+    "chars": 369,
+    "asks": false,
+    "words": 62,
+    "read_s": 16,
+    "listen_s": 23,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:19-07:00",
+    "from": "matthew",
+    "chars": 455,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:19-07:00",
+    "from": "claude",
+    "chars": 163,
+    "asks": false,
+    "words": 28,
+    "read_s": 7,
+    "listen_s": 10,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:24-07:00",
+    "from": "claude",
+    "chars": 1437,
+    "asks": false,
+    "words": 251,
+    "read_s": 63,
+    "listen_s": 94,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:27-07:00",
+    "from": "matthew",
+    "chars": 215,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:27-07:00",
+    "from": "claude",
+    "chars": 80,
+    "asks": false,
+    "words": 14,
+    "read_s": 4,
+    "listen_s": 5,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:28-07:00",
+    "from": "matthew",
+    "chars": 74,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:28-07:00",
+    "from": "matthew",
+    "chars": 42,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:28-07:00",
+    "from": "claude",
+    "chars": 675,
+    "asks": false,
+    "words": 119,
+    "read_s": 30,
+    "listen_s": 45,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:28-07:00",
+    "from": "claude",
+    "chars": 151,
+    "asks": false,
+    "words": 27,
+    "read_s": 7,
+    "listen_s": 10,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:29-07:00",
+    "from": "matthew",
+    "chars": 30,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:29-07:00",
+    "from": "claude",
+    "chars": 304,
+    "asks": false,
+    "words": 49,
+    "read_s": 12,
+    "listen_s": 18,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:29-07:00",
+    "from": "claude",
+    "chars": 467,
+    "asks": false,
+    "words": 82,
+    "read_s": 21,
+    "listen_s": 31,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:32-07:00",
+    "from": "claude",
+    "chars": 135,
+    "asks": false,
+    "words": 24,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:42-07:00",
+    "from": "matthew",
+    "chars": 11,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:43-07:00",
+    "from": "claude",
+    "chars": 1347,
+    "asks": false,
+    "words": 236,
+    "read_s": 59,
+    "listen_s": 88,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:46-07:00",
+    "from": "claude",
+    "chars": 1490,
+    "asks": false,
+    "words": 261,
+    "read_s": 66,
+    "listen_s": 98,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:48-07:00",
+    "from": "matthew",
+    "chars": 139,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:48-07:00",
+    "from": "claude",
+    "chars": 4779,
+    "asks": true,
+    "words": 797,
+    "read_s": 201,
+    "listen_s": 299,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T09:51-07:00",
+    "from": "claude",
+    "chars": 1449,
+    "asks": false,
+    "words": 263,
+    "read_s": 66,
+    "listen_s": 99,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T23:42-07:00",
+  "outcome": "Done: ^report(78) published (call among the action builtins, what it does in the interpreter and the jit, the birds three ways, what it unlocks); call merged since by #2875",
+  "metrics": {
+   "open_minutes": 6641,
+   "matthew_messages": 12,
+   "questions_to_matthew": 2,
+   "chars_exchanged": 20247,
+   "tokens_est": 5061,
+   "sync_minutes_est": 42.0,
+   "replies": 17,
+   "claude_words": 3118,
+   "read_minutes_est": 13.1,
+   "listen_minutes_est": 19.5,
+   "read_s_avg": 46,
+   "listen_s_avg": 69,
+   "models": {
+    "Opus 5.5 · Medium": 1.0
+   }
+  }
+ },
+ {
+  "id": 919,
+  "area": "Hazel: call(o, m, args), a host's method called as an action, on trial (trial/908-call); measured on the birds against the buffer",
+  "text": "<b>Add the one thing cells cannot do: call a method on a page's object, as an action the jit compiles to <code>o.m(...)</code>.</b> Then draw the birds by direct calls and time them against the buffer and replay (most of the birds' 1.56x).",
+  "added": "2026-12-01",
+  "opened": "2026-12-01T07:34-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "hazel",
+   "hazel-jit",
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-01: \"if we need something other than a simple mutable cell, please let me know\"; \"like for doing the draw commands themselves?\"; \"We may need a monadic/effectful way to issue method calls on an object\"; \"Yes, trial call\"; then, on ^report(77)'s sentence about it: \"let's work on this next\".",
+  "progress": "2026-12-01: tested on the page's library: Obj(T) field cells write a page's objects in place (setters on the prototype too, so ctx.fillStyle); no builtin calls a method. trial/908-call (879f564575, off hazeljs): call in BuiltinsAct, the jit's runtime and action mode (o[k](...args), a written tuple spread), a test in Test_HazelLib. Next: the built library in Node, then Birds by direct calls, timed.\n2026-12-01 07:46: BirdsCall.hz made from Birds.hz by world/draw/make_call.py (96 calls, 50 property sets); call by call the same as the JS in Node, exactly (doubles, no pairs). Chrome (run 46670626916, the trial library via ?libat): every pixel the same in 24 frames; 100 birds: JS 2.50 ms, buffer+replay 2.81 (1.13x), direct calls 4.19 (1.68x). In Node against a do-nothing canvas, direct calls cost what writing the buffer does (0.79 vs 0.80 ms; replay 0.20 more), so the extra is the real canvas: the jit tests a field by reading it, and a canvas's fillStyle getter writes the colour out as text, ~5,000 times a frame. Trial c0a08efa93 tests with `in`; rerunning. Found on the way: cdp.mjs's /json/new drops what follows an & in a check's address (the page had ?test=1 alone).\n2026-12-01 07:55: with c0a08efa93 (a field tested with `in`; the page's library checked by a probe, since build.hazel.org's stamp is stale under dune's cache and Cloudflare served the old file for its 300 s): run 46672757797, every pixel the same in 24 frames; per round, direct calls 2.75-3.53 ms against the buffer's 2.51-3.12 for 100 birds, about 1.12x the buffer in each round (it was about 1.5x reading the getters). JS's own rounds 1.98-3.45 (a noisy runner). Left in the gap: the colour text Hazel builds on every write (the replay keeps a table).",
+  "log": [
+   {
+    "at": "2026-12-01T07:21-07:00",
+    "from": "matthew",
+    "chars": 76,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:22-07:00",
+    "from": "claude",
+    "chars": 250,
+    "asks": false,
+    "words": 38,
+    "read_s": 10,
+    "listen_s": 14,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:22-07:00",
+    "from": "claude",
+    "chars": 250,
+    "asks": false,
+    "words": 38,
+    "read_s": 10,
+    "listen_s": 14,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:28-07:00",
+    "from": "matthew",
+    "chars": 139,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:28-07:00",
+    "from": "claude",
+    "chars": 1039,
+    "asks": false,
+    "words": 174,
+    "read_s": 44,
+    "listen_s": 65,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:28-07:00",
+    "from": "claude",
+    "chars": 153,
+    "asks": false,
+    "words": 24,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:29-07:00",
+    "from": "claude",
+    "chars": 68,
+    "asks": false,
+    "words": 13,
+    "read_s": 3,
+    "listen_s": 5,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:33-07:00",
+    "from": "matthew",
+    "chars": 834,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:33-07:00",
+    "from": "matthew",
+    "chars": 53,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:49-07:00",
+    "from": "claude",
+    "chars": 4137,
+    "asks": false,
+    "words": 704,
+    "read_s": 177,
+    "listen_s": 264,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T07:54-07:00",
+    "from": "claude",
+    "chars": 1345,
+    "asks": false,
+    "words": 242,
+    "read_s": 61,
+    "listen_s": 91,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-01T08:06-07:00",
+    "from": "claude",
+    "chars": 4007,
+    "asks": true,
+    "words": 687,
+    "read_s": 173,
+    "listen_s": 258,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T23:42-07:00",
+  "outcome": "Done: call(o, m, args) as an action, compiled to o.m(...), came into hazeljs by hazelgrove/hazel#2875 with callback and the host builtins, and is used throughout Gnome world's ports since 0.0.256 (the HUD's text, the menus' DOM, the trophies); the birds by direct calls measured in ^report(78): every pixel the same, about 0.94x the buffer with each colour's text from the page's table",
+  "metrics": {
+   "open_minutes": 6728,
+   "matthew_messages": 4,
+   "questions_to_matthew": 1,
+   "chars_exchanged": 12351,
+   "tokens_est": 3087,
+   "sync_minutes_est": 17.0,
+   "replies": 8,
+   "claude_words": 1920,
+   "read_minutes_est": 8.1,
+   "listen_minutes_est": 12.0,
+   "read_s_avg": 60,
+   "listen_s_avg": 90,
+   "models": {
+    "Opus 5.5 · Medium": 1.0
+   }
+  }
+ },
+ {
   "id": 988,
   "area": "^report(84): 🔌 calling Hazel, the glue: its patterns, re-encoding them with less code, and what limits that (WIP)",
   "text": "<b>A WIP report on Gnome world's glue, the 🔌 calling-Hazel base (~208k characters, about 10% of the codebase): its notable patterns, ways to re-encode them with less code, and the challenges and limitations that would prevent compression; or a finding that it is not very worthwhile.</b>",
