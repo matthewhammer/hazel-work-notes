@@ -27013,7 +27013,7 @@
     "hazel"
    ],
    "source": "Matthew, 2026-11-28, in chat: \"when you are ready, let's start to port the drawing code from JS to Hazel. > the drawing, about 45% of app.js; ^ From your list above. Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\"",
-   "progress": "12-05 11:44: drawing at 100% Hazel at 0.0.431 (^ticket(975) closed). Left on this ticket: the timing of everything in JS against everything in Hazel, as Matthew asked at the start. 12-05 11:00: 0.0.425 green: the dreams' rings and constellations as one Sky.hz layer, dream (and their celebration, which was the page's alone). ^ticket(974) found ~12k more drawing under helpers: ^ticket(975). 12-05 ~10:45, Matthew: \"Yes, start 908\" (to 100%): moving the page's drawing loops into Hazel as whole layers, by size: drawHalloween 1.3k, the dreams' stars 1.2k and rings 0.9k, drawBeds 0.7k, checkerArt 0.6k, drawOwl 0.6k, fireflySprite 0.5k, then the small ones. First: the dreams' rings and constellations as one Sky.hz layer, dream (checked: 120 layers the same). 12-05 ~09:05: drawing JS left down from 17.2k (0.0.413) to ~8k, mostly the page's loops that hand over to Hazel. In Hazel now: 0.0.414 lanterns, cat faces, checker clouds (Magic.hz); 0.0.415 owls, cobwebs (Magic.hz); 0.0.416 tents, sleep sign (Sky.hz); 0.0.417 rainbow rings (Sky.hz; hsl worked out both sides); 0.0.418 constellations (Sky.hz; new buffer call 71, setLineDash); 0.0.419 the cat level's night sky, bats, far hills (Sky.hz), and two dead painters removed; 0.0.420 the tree houses' roof ears (Magic.hz, now 69 lets: full); 0.0.421 the cat level's bushes' marks and cat clouds (Sky.hz); 0.0.422 the trees' ears (Sky.hz, 55 lets). Each with its check (magic-check, clouds-check: every call the same as 32-bit floats). The cat level's own painters are now all in Hazel; what JS drawing is left is the page's hand-over loops, drawHalloween's placing of kept pictures, fireflySprite. ",
+   "progress": "12-05 18:10: the timing Matthew asked for, drawing everything in JS against everything in Hazel (node/draw-parts.mjs, run 47591226468 at 0.0.456, his save dig-54195's speed run, one GitHub runner, the GPU flushed per part): drawing median 9.6 ms (all JS) against 10.0 ms (most Hazel), p90 21.1 against 23.9; frame gap median 16.7 ms both (60 fps); steps median 7.0 against 5.5 ms; worst frame 267 against 633 ms. The profile found a cost of its own: trophyWatch asked the page's version every step, two DOM queries, 27% of the page's thread under all JS (24 s of 90); 0.0.457 asks once. To close when 0.0.457 is green. 12-05 11:44: drawing at 100% Hazel at 0.0.431 (^ticket(975) closed). Left on this ticket: the timing of everything in JS against everything in Hazel, as Matthew asked at the start. 12-05 11:00: 0.0.425 green: the dreams' rings and constellations as one Sky.hz layer, dream (and their celebration, which was the page's alone). ^ticket(974) found ~12k more drawing under helpers: ^ticket(975). 12-05 ~10:45, Matthew: \"Yes, start 908\" (to 100%): moving the page's drawing loops into Hazel as whole layers, by size: drawHalloween 1.3k, the dreams' stars 1.2k and rings 0.9k, drawBeds 0.7k, checkerArt 0.6k, drawOwl 0.6k, fireflySprite 0.5k, then the small ones. First: the dreams' rings and constellations as one Sky.hz layer, dream (checked: 120 layers the same). 12-05 ~09:05: drawing JS left down from 17.2k (0.0.413) to ~8k, mostly the page's loops that hand over to Hazel. In Hazel now: 0.0.414 lanterns, cat faces, checker clouds (Magic.hz); 0.0.415 owls, cobwebs (Magic.hz); 0.0.416 tents, sleep sign (Sky.hz); 0.0.417 rainbow rings (Sky.hz; hsl worked out both sides); 0.0.418 constellations (Sky.hz; new buffer call 71, setLineDash); 0.0.419 the cat level's night sky, bats, far hills (Sky.hz), and two dead painters removed; 0.0.420 the tree houses' roof ears (Magic.hz, now 69 lets: full); 0.0.421 the cat level's bushes' marks and cat clouds (Sky.hz); 0.0.422 the trees' ears (Sky.hz, 55 lets). Each with its check (magic-check, clouds-check: every call the same as 32-bit floats). The cat level's own painters are now all in Hazel; what JS drawing is left is the page's hand-over loops, drawHalloween's placing of kept pictures, fireflySprite. ",
    "log": [
     {
      "at": "2026-11-28T09:56-07:00",
@@ -40254,8 +40254,8 @@
   },
   "since": "2026-08-27",
   "replies": 9018,
-  "words": 2081207,
-  "read_hours_est": 145.7,
+  "words": 2081611,
+  "read_hours_est": 145.8,
   "listen_hours_est": 216.8,
   "read_s_avg": 58,
   "listen_s_avg": 87,
@@ -40682,8 +40682,8 @@
    },
    "2026-12-05": {
     "replies": 25,
-    "words": 14376,
-    "chars": 83963
+    "words": 14780,
+    "chars": 86324
    }
   }
  },
