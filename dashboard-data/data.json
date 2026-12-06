@@ -409,6 +409,22 @@
  ],
  "tickets": [
   {
+   "id": 988,
+   "area": "^report(84): 🔌 calling Hazel, the glue: its patterns, re-encoding them with less code, and what limits that (WIP)",
+   "text": "<b>A WIP report on Gnome world's glue, the 🔌 calling-Hazel base (~208k characters, about 10% of the codebase): its notable patterns, ways to re-encode them with less code, and the challenges and limitations that would prevent compression; or a finding that it is not very worthwhile.</b>",
+   "added": "2026-12-05",
+   "opened": "2026-12-05T18:40-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples",
+    "report"
+   ],
+   "source": "Matthew, 2026-12-05: \"🔌 calling Hazel: the glue --- let's look for ways to compress this, or decide it's not very worthwhile. Mint and enqueue and ticket to create a WIP report with: notable patterns in this code (10% of our codebase for Gnome World), ways we can re-encode these patterns with less code? challenges and limitations that will prevent compression\"",
+   "progress": "12-05 18:40: minted; surveying the glue by SHARE_LIST=glue."
+  },
+  {
    "id": 923,
    "area": "^report(79): the type system our JIT work and the npm package use, and what Modules II parts 1-3 (and beyond) would change",
    "text": "<b>Survey what our Hazel for the jit and hazeljs uses of Hazel's types and modules now, how much the lack of Modules II parts 1-3 limits it, what we would do differently with them, and what else we would want (type parameters for real monad types).</b>",
@@ -28928,9 +28944,9 @@
    "progress": "12-05 15:44: trial/985-obj-arrays CI GREEN (fast, static, full tests; de79832a4c) and deployed (build.hazel.org/trial/985-obj-arrays/hazel-lib.js); 12 Gnome world checks pass on it. WAITING ON MATTHEW: merge trial/985-obj-arrays into hazeljs (PR #2857's branch, the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release (his sign-in). 12-05 15:13: the trial's library (build.hazel.org/trial/985-obj-arrays/hazel-lib.js) fixes it: mk(0) answers [], the level runs' round trip passes, and 12 Gnome world checks pass on it (levelrun, dreams, dreamland, build, data, drive, takes, travel, runbot, tick, jelly, takes-effects). First Hazel CI failed on my test (List.iter wants ~f, warning 6); fixed in de79832a4c, CI running. WAITING ON MATTHEW after green: merging trial/985-obj-arrays into hazeljs (the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release. 0.0.446 guards levelRunTargets with || [] meanwhile. 12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved."
   }
  ],
- "next_ticket": 984,
- "current_ticket": 963,
- "current_note": "18:04: ^ticket(963): node/levelruns-page.mjs on GitHub plays the fly, cat, dream 1 and dream 2 runs whole, JS and Hazel, and shows the tiles around anything passed by (dream 2's two rings)",
+ "next_ticket": 989,
+ "current_ticket": 988,
+ "current_note": "18:40: ^ticket(988) minted and started: ^report(84) on the glue (Matthew's ask); ^ticket(963)'s level-runs check still running on GitHub",
  "closed_tickets": [
   {
    "id": 908,
@@ -37097,6 +37113,7 @@
   }
  ],
  "queue": [
+  988,
   963,
   961,
   950,
@@ -37159,7 +37176,7 @@
   889,
   962
  ],
- "current_since": "2026-12-05T16:00-07:00",
+ "current_since": "2026-12-05T18:40-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
