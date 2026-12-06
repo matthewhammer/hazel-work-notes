@@ -1,5 +1,61 @@
 [
  {
+  "id": 989,
+  "area": "Gnome world: one spec table for the part builders (^report(84)'s first re-encoding)",
+  "text": "<b>Replace Gnome world's 74 part builders (39.7k of glue; 22 written out longhand) with one table of part specs and one function that builds from a spec, as ^report(84) proposed (~22k off the glue, no change at run time). Move the checks that slice builders with it.</b>",
+  "added": "2026-12-05",
+  "opened": "2026-12-05T18:57-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "Gnome world",
+   "hazeljs-examples"
+  ],
+  "source": "Matthew, 2026-12-05, to \"Do the builders' spec table (~22k off the glue)?\": \"Yes, do it\"",
+  "progress": "12-05 19:06: 0.0.459 pushed: every builder is partBuild/partsBuild of a short spec (module, functions; preamble, tail and needs made from them); the ten hand-written builders are specs with an after step. 91 specs checked in Node to expand to the old text exactly; in the pane under all=hazel every part but Dreamland/LevelRun/LevelWalk (changed today) hit parts-aot.json, and the same 4 parts unbuilt at load as before the change. Glue 208.3k → 188.6k (19.7k), share 80% → 81%. blocks-check reads the short specs; hazel-share counts partSpec/partTail/partFile as glue. ^report(84) revised with it. CI running. 12-05 18:57: minted and started.",
+  "log": [
+   {
+    "at": "2026-12-05T18:52-07:00",
+    "from": "claude",
+    "chars": 8191,
+    "asks": true,
+    "words": 1428,
+    "read_s": 360,
+    "listen_s": 536,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-05T18:57-07:00",
+    "from": "matthew",
+    "chars": 10,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-05",
+  "closed_at": "2026-12-05T19:19-07:00",
+  "outcome": "Done at 0.0.459: every builder is partBuild/partsBuild of a short spec, the ten hand-written ones too (with an after step); 91 specs proven to expand to the old text, every part but the three changed that day hit parts-aot.json in the page, the same parts built as before; glue 208.3k to 188.6k, share 80% to 81%; 0.0.459's checks green but level runs in the page (dream 2, since fixed in 0.0.460); ^report(84) revised",
+  "metrics": {
+   "open_minutes": 22,
+   "matthew_messages": 1,
+   "questions_to_matthew": 1,
+   "chars_exchanged": 8201,
+   "tokens_est": 2050,
+   "sync_minutes_est": 5.0,
+   "replies": 1,
+   "claude_words": 1428,
+   "read_minutes_est": 6.0,
+   "listen_minutes_est": 8.9,
+   "read_s_avg": 360,
+   "listen_s_avg": 536,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
   "id": 908,
   "area": "Gnome world: the drawing in Hazel, one part at a time, timed against the page's JavaScript",
   "text": "<b>Matthew, 2026-11-28: \"when you are ready, let's start to port the drawing code from JS to Hazel\"</b> (the drawing, about 45% of app.js, from the JS vs Hazel count): \"Let's do things one component at a time, and measure the time difference for drawing everything in JS vs everything (we can) in Hazel, as we go.\" After ^ticket(907).",
