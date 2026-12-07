@@ -31831,6 +31831,23 @@
    "text": "<b>Port Gnome Dig (hazeljs-examples/dig, a one-screen game; not Gnome World) to a user-defined livelit in the same PR as pinball, #3010 (branch trial/994-pinball-livelit; Matthew: \"let's do that in the same PR as the pinball game port\"), as pinball was (^ticket(994)): its Hazel rules (dig/rules) and its page's glue (dig/app.js, about 1,100 lines) in Hazel, its state kept aside and in the AST, measured the same nine ways (?frames=timer, hazelFrames).</b> A bigger state than pinball's (the screen's tiles), so it should press on the difference between aside and AST: the write-back and recheck a committed tick pays grows with the state, aside does not. Report the outcome in ^report(86) or a successor. Matthew: \"we ported a lot of drawing for Gnome World, if any of that is relevant\" \"(actually, _all_ of the drawing for Gnome World)\" \"but it doesn't cover ghosts, and other Gnome Dig specific stuff.\" So: reuse Gnome World's Hazel drawing (hazeljs-examples world/rules) for the tiles and the gnome; port the ghosts and the rest of Dig's own drawing new.",
    "source": "Matthew, 2026-12-07: \"2. let's start to port Gnome Dig (not Gnome World) --- it's a one-screen game (no scrolling around a huge world) but it will still start to press on the difference between aside and AST\"",
    "progress": "2026-12-07 13:47: minted; queued after ^ticket(997). 2026-12-07 16:31: PARKED for the work notes. Done and pushed: World's gnome via make_ops.py (f0856b8e11); Dig as a livelit, two slides, aside 55.7 fps vs AST committed 1.8 (291f0688b8; report 86 §9.6, Table 3, live). Local, NOT pushed: Dig's ghost art (three looks), Scene.hz as members with roots kept per level in the model, three canvas layers (back: ground, cut-face roots, dug walls, faint roots, shafts; mid: boulders, ghosts, gnome; front: foreground roots), Attr.OpsRev (page reverses), WeakMap memo of ops by list identity, Ops conversion by a JS loop. OPEN: back_ops/front_ops (2,685 roots, ~100k numbers) do not finish even compiled in the CLI (scene alone 28 ms; rev removed did not fix); next: time roots_cut alone, then clip_cells/wall_ops/shafts_ops, in scripts via the tick-test harness (scratchpad dig/back-test2.hz). Filing the Assert_failure issue waits on Matthew (denied as unasked; draft scratchpad/issue2.md)."
+  },
+  {
+   "id": 999,
+   "added": "2026-12-07",
+   "opened": "2026-12-07T16:39-07:00",
+   "status": "open",
+   "tags": [],
+   "log": [],
+   "chips": [
+    "fumola",
+    "reports",
+    "site"
+   ],
+   "area": "fumola.org: a sub-page for each Hazel report that talks about Fumola",
+   "text": "<b>On https://fumola.org/, a sub-page for each report in the Hazel series that discusses Fumola (^report(85) at least: level trees, sorting under edits, sticky ancestors, chunking; find the others by searching the series for Fumola), each saying what the report found about Fumola and linking to it.</b> Built with the site's own tooling (the Fumola Pages site); its index links them. Placement (Matthew): \"maybe after https://fumola.org/#publications\", \"before https://fumola.org/#hazel-papers\": a section between Publications and the Hazel papers.",
+   "source": "Matthew, 2026-12-07: \"when you feel ready, let's add a sub-page here for each report that we've created (for hazel series) that talks about Fumola. https://fumola.org/\"",
+   "progress": "2026-12-07 16:39: minted; after ^ticket(998)'s Dig layers."
   }
  ],
  "next_ticket": 997,
@@ -40078,6 +40095,7 @@
   996,
   997,
   998,
+  999,
   995,
   991,
   963,
@@ -40151,8 +40169,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9373,
-  "words": 2174276,
+  "replies": 9374,
+  "words": 2174650,
   "read_hours_est": 152.3,
   "listen_hours_est": 226.5,
   "read_s_avg": 58,
@@ -40584,9 +40602,9 @@
     "chars": 242484
    },
    "2026-12-07": {
-    "replies": 232,
-    "words": 49596,
-    "chars": 291305
+    "replies": 233,
+    "words": 49970,
+    "chars": 293462
    }
   }
  },
