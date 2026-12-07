@@ -7457,6 +7457,13 @@
      "chars": 31,
      "asks": false,
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:52-07:00",
+     "from": "matthew",
+     "chars": 12,
+     "asks": false,
+     "note": "from the transcripts"
     }
    ]
   },
@@ -29723,7 +29730,7 @@
     "pinball"
    ],
    "source": "Matthew, 2026-12-07: \"I want to switch gears when we have a complete report 85 to doing some prototyping of livelits for our hazeljs activities --- gnome world is gigantic, but maybe a smaller one like pinball could work as a focus for: copying the hazel logic for pinball into a slide, on a hazel.org build (new PR, WIP, derived from our latest livelits x modular editing PR). for the surrounding JS logic, handling events, redraws, etc --- we want to port that to hazel too, but within the framework of a user-defined livelit ... we want to try two ways of keeping state for pinball: traditional user-defined livelit style ... our new idea, where the actual state is stored on the side, and the AST only has a placeholder with some UUID ... the 'database' itself should be something that becomes a JS dictionary, or a JS array, or a mix of them, efficiently. the goal of the placeholder is to avoid the round-trip of putting state changes back into the Hazel AST (which re-triggers type checking, etc)\" Then: \"yes, let's fill out more of report 86 (practical livelit ideas) with the outcome of doing this pinball port. Ideally, we'd have screenshots of the working livelit, once we get that far. Yes, we want jit here. We want to compare with and without JIT for the view, event processing/state update code. And with and without placeholder-indirection livelit state.\"",
-   "progress": "10:40: started. 09:58: survey of #2817's checkout (~/hazel-694-view-jit, 1a8afab5ae) done, read-only. Facts that shape the port: (1) livelits have no tick, timer or document keys; MVU apps do (SubManager.re Sub.AnimationFrame/every/on_document_key_down, model in AppStore keyed by projector id) but run interpreted; (2) LivelitProj already keeps a side table, `optimistic` (Hashtbl by Id), written by Transient/Ephemeral events without a commit, repainted by AppBridge.livelit_repaint (skips calculate): half of the placeholder idea; (3) a commit is SetSyntax/SetTerm, then statics (ModelPatch only if same shape: pinball's lists change length, so full re-analysis), elaboration, worker re-evaluation, undo step, autosave; (4) no canvas: draw with SVG via Html.node; (5) with Compiled views on, update runs via HazelJitValue.call_update (to_js, compiled update, diff, patch), and every event also runs HazelJitRun.step (the whole slide); one toggle covers view and update (Settings 'Compiled views', ?jit=); (6) slides: hazel-programs/docs/livelits/*.hz, src/livelitdemos/dune copy_files, Slides.re; IndexedDB copy shadows source (use /fresh?slide= or a fresh origin). Plan: a subs member for user livelits (tick + keys) ; state (a) committed per frame, (b) Hashtbl(string, JS model) keyed by a UUID literal ^pinball(\"...\"), drawn with compiled view directly, rAF loop; split the jit toggle into view and update; per-frame marks for update, view, commit. Starts when ^report(85) is complete. 2026-12-07 09:45: minted; queued next after ^report(85) completes. A read-only survey of the livelit framework on #2817's checkout is running.",
+   "progress": "10:40: started. 09:58: survey of #2817's checkout (~/hazel-694-view-jit, 1a8afab5ae) done, read-only. Facts that shape the port: (1) livelits have no tick, timer or document keys; MVU apps do (SubManager.re Sub.AnimationFrame/every/on_document_key_down, model in AppStore keyed by projector id) but run interpreted; (2) LivelitProj already keeps a side table, `optimistic` (Hashtbl by Id), written by Transient/Ephemeral events without a commit, repainted by AppBridge.livelit_repaint (skips calculate): half of the placeholder idea; (3) a commit is SetSyntax/SetTerm, then statics (ModelPatch only if same shape: pinball's lists change length, so full re-analysis), elaboration, worker re-evaluation, undo step, autosave; (4) no canvas: draw with SVG via Html.node; (5) with Compiled views on, update runs via HazelJitValue.call_update (to_js, compiled update, diff, patch), and every event also runs HazelJitRun.step (the whole slide); one toggle covers view and update (Settings 'Compiled views', ?jit=); (6) slides: hazel-programs/docs/livelits/*.hz, src/livelitdemos/dune copy_files, Slides.re; IndexedDB copy shadows source (use /fresh?slide= or a fresh origin). Plan: a subs member for user livelits (tick + keys) ; state (a) committed per frame, (b) Hashtbl(string, JS model) keyed by a UUID literal ^pinball(\"...\"), drawn with compiled view directly, rAF loop; split the jit toggle into view and update; per-frame marks for update, view, commit. Starts when ^report(85) is complete. 2026-12-07 09:45: minted; queued next after ^report(85) completes. A read-only survey of the livelit framework on #2817's checkout is running. 2026-12-07 12:06: the dataset and its table pushed (1845c81fcd): the expansion is Float -> (current, history), its argument the asker's period; the aside store writes a checkpoint into the text at the shortest period asked for; ^history, a second livelit, takes (q.history) as a splice, reads it with eval_splice, and prints dates in one of four zones (Cambridge UK, Ann Arbor, Boulder, California) with summer time computed in Hazel. Report 86 has a draft section 9 (Pinball, built) with Table 1 (CLI: compiled 3.4 / 3.9 ms against ~200 / ~180 ms interpreted). Next: the deploy, a screenshot, and the browser matrix (jit view/update on/off x AST/aside).",
    "log": [
     {
      "at": "2026-12-07T09:41-07:00",
@@ -30187,6 +30194,77 @@
      "words": 553,
      "read_s": 139,
      "listen_s": 207,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:49-07:00",
+     "from": "matthew",
+     "chars": 326,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:49-07:00",
+     "from": "claude",
+     "chars": 170,
+     "asks": false,
+     "words": 28,
+     "read_s": 7,
+     "listen_s": 10,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:50-07:00",
+     "from": "matthew",
+     "chars": 180,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:50-07:00",
+     "from": "matthew",
+     "chars": 55,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:50-07:00",
+     "from": "matthew",
+     "chars": 46,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:51-07:00",
+     "from": "matthew",
+     "chars": 110,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:51-07:00",
+     "from": "claude",
+     "chars": 902,
+     "asks": true,
+     "words": 155,
+     "read_s": 39,
+     "listen_s": 58,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T11:51-07:00",
+     "from": "claude",
+     "chars": 288,
+     "asks": false,
+     "words": 53,
+     "read_s": 13,
+     "listen_s": 20,
      "model": "claude-opus-5-5",
      "effort": "medium",
      "note": "from the transcripts"
@@ -38689,7 +38767,7 @@
   },
   "since": "2026-08-27",
   "replies": 9303,
-  "words": 2159221,
+  "words": 2159297,
   "read_hours_est": 151.2,
   "listen_hours_est": 224.9,
   "read_s_avg": 59,
@@ -39122,8 +39200,8 @@
    },
    "2026-12-07": {
     "replies": 162,
-    "words": 34541,
-    "chars": 205023
+    "words": 34617,
+    "chars": 205462
    }
   }
  },
