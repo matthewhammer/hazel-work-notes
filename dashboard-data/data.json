@@ -439,7 +439,7 @@
     "report"
    ],
    "source": "Matthew, 2026-12-07: \"I'm thinking about a way to offer sequences in Hazel (and Hazel JIT) that work at large scale, support efficient random access of elements, and splits/merges, all in sublinear time.\" ... \"please write a report with these questions and some answers, and more digging we can do. WIP report\"",
-   "progress": "06:33: experiment 2 in Fumola (exp/990-balanced-split, pushed; tools/balanced-diff-bench.py, the two-run diff, one removal of the root's symbol, n=1,000, (equal, notEqual, onlyLeft, onlyRight)): inductive (14500, 2872, 1009, 732), cartesian (14304, 3524, 554, 277) -- both as in September; balanced with inductive merges in the cut's space (11385, 3193, 1395, 1378), worse: the root's symbol is the top cut, so its space renames the top merge; balanced with cartesian merges (11826, 3609, 539, 522). notEqual ~3,500 in all: each merge cell's continuation closes over the rest of both lists, so every cell after the edit along each merge on the path changes contents (the model's ~2n). Running: the four at positions 137, 500, 862. Array prims PR Adapton/fumola#152 (push, pop, split, slice, concat, sort; 46 Fumola tests and cargo test pass), merged into the experiment branch; Matthew reviews later. Matthew: prims touch ast.rs, so the lalrpop output is remade, Fumola's main bottleneck (a generic named-prim variant would avoid it). Then: web play (all mergeSort before/after pairs, leaf and root edits; a 3d layout for the balancing step) and ^report(85) with the balanced pair animated. 06:16: experiment 1 run in a JS model (085/drivers/split-stability.mjs; in ^report(85) section 6½): middle-third cut ~10-14 subproblems changed per edit at 1k-10k, depth 15 at 10k; middle index ~2,000; tree 18, depth 33; widths quarter/fifth and 'keep the tree's split unless worse than 1:7' about the same. Matthew: 'we aren't merging from scratch' (the 2n 'work' was a from-scratch bound, not DCG nodes); next in Fumola itself (he: 'the laptop can easily build Fumola'; 'just don't run a bunch of work in parallel'). Fumola release binary rebuilding (was Sep 12). Plan: a #balanced lazyMergeSort strategy in levelTree.fumola: a subproblem = (its first List cell's name, its length), cut at the highest gap in the middle third (ties rightmost), each sort thunk named by the cut symbol and side, merges inductive within the cut's space (and a cartesian variant); measured by tools/native-diff-bench.py's two-run diff (equal/notEqual/onlyLeft/onlyRight) removing the root's symbol, against inductive's 1,741 and cartesian's 831 at n=1,000. Pitfall: a thunk must not close over the whole input (then every node differs). 06:10: ^report(85) published as work in progress, https://matthewhammer.org/hazel/reports/085/ : where Fumola got stuck (uneven root splits; the merge network is the tree), arrays at the leaves below a level threshold (content-defined chunks), levels from windows of element hashes (repeats, generators), sublinear at/split/concat, what transfers, and the balanced split for mergeSort: by the middle index every cut after an edit moves; by the highest gap in the middle third the cuts stay (checked on Figure 2's levels); six experiments. 2026-12-07 06:06: minted; writing ^report(85).",
+   "progress": "06:40: leaf removals at n=1,000 (positions 137, 500, 862), (equal, notEqual, onlyLeft, onlyRight): inductive (17944,331,106,110) (18323,36,22,0) (18332,29,20,0); cartesian (17969,325,88,92) (18317,36,29,7) (18323,34,25,5); balanced (13508,2312,153,140) (13861,2076,36,19) (13937,2018,18,0); balanced-cartesian (13642,2250,82,69) (13867,2074,33,16) (13930,2021,23,5). So my balanced version re-allocates ~2,000 thunks (notEqual, new closure) wherever the edit is, where the tree network changes ~30 for a leaf edit: not the split's logic (the JS model says ~10 subproblems change) but something in the implementation: thunks that print the same body and result in both runs yet differ (n=24 dump: 91 notEqual, merge cells and the L/R sort thunks). Suspects: locals captured by the closures (the cut search's i, cell, lo, hi, bestLevel), or context. Next: find it (a closure over only the run's first cell and length), then rerun; then web play pairs and the 3d layout for the split, then ^report(85) with the animated pair; then ^ticket(991). 06:33: experiment 2 in Fumola (exp/990-balanced-split, pushed; tools/balanced-diff-bench.py, the two-run diff, one removal of the root's symbol, n=1,000, (equal, notEqual, onlyLeft, onlyRight)): inductive (14500, 2872, 1009, 732), cartesian (14304, 3524, 554, 277) -- both as in September; balanced with inductive merges in the cut's space (11385, 3193, 1395, 1378), worse: the root's symbol is the top cut, so its space renames the top merge; balanced with cartesian merges (11826, 3609, 539, 522). notEqual ~3,500 in all: each merge cell's continuation closes over the rest of both lists, so every cell after the edit along each merge on the path changes contents (the model's ~2n). Running: the four at positions 137, 500, 862. Array prims PR Adapton/fumola#152 (push, pop, split, slice, concat, sort; 46 Fumola tests and cargo test pass), merged into the experiment branch; Matthew reviews later. Matthew: prims touch ast.rs, so the lalrpop output is remade, Fumola's main bottleneck (a generic named-prim variant would avoid it). Then: web play (all mergeSort before/after pairs, leaf and root edits; a 3d layout for the balancing step) and ^report(85) with the balanced pair animated. 06:16: experiment 1 run in a JS model (085/drivers/split-stability.mjs; in ^report(85) section 6½): middle-third cut ~10-14 subproblems changed per edit at 1k-10k, depth 15 at 10k; middle index ~2,000; tree 18, depth 33; widths quarter/fifth and 'keep the tree's split unless worse than 1:7' about the same. Matthew: 'we aren't merging from scratch' (the 2n 'work' was a from-scratch bound, not DCG nodes); next in Fumola itself (he: 'the laptop can easily build Fumola'; 'just don't run a bunch of work in parallel'). Fumola release binary rebuilding (was Sep 12). Plan: a #balanced lazyMergeSort strategy in levelTree.fumola: a subproblem = (its first List cell's name, its length), cut at the highest gap in the middle third (ties rightmost), each sort thunk named by the cut symbol and side, merges inductive within the cut's space (and a cartesian variant); measured by tools/native-diff-bench.py's two-run diff (equal/notEqual/onlyLeft/onlyRight) removing the root's symbol, against inductive's 1,741 and cartesian's 831 at n=1,000. Pitfall: a thunk must not close over the whole input (then every node differs). 06:10: ^report(85) published as work in progress, https://matthewhammer.org/hazel/reports/085/ : where Fumola got stuck (uneven root splits; the merge network is the tree), arrays at the leaves below a level threshold (content-defined chunks), levels from windows of element hashes (repeats, generators), sublinear at/split/concat, what transfers, and the balanced split for mergeSort: by the middle index every cut after an edit moves; by the highest gap in the middle third the cuts stay (checked on Figure 2's levels); six experiments. 2026-12-07 06:06: minted; writing ^report(85).",
    "log": [
     {
      "at": "2026-12-07T06:05-07:00",
@@ -686,6 +686,32 @@
      "words": 12,
      "read_s": 3,
      "listen_s": 4,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T06:23-07:00",
+     "from": "matthew",
+     "chars": 159,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T06:24-07:00",
+     "from": "matthew",
+     "chars": 259,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T06:26-07:00",
+     "from": "claude",
+     "chars": 903,
+     "asks": false,
+     "words": 150,
+     "read_s": 38,
+     "listen_s": 56,
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
