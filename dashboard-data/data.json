@@ -30743,6 +30743,41 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "added": "2026-12-07",
+   "opened": "2026-12-07T13:47-07:00",
+   "status": "open",
+   "tags": [],
+   "log": [],
+   "id": 997,
+   "chips": [
+    "hazel",
+    "livelits",
+    "report"
+   ],
+   "area": "^report(86): finished, with its numbers and a main conclusion",
+   "text": "<b>Finish ^report(86): every claim with its number, and a main conclusion, stated up front and in a closing section.</b> Section 9 (pinball) has Table 1 (the nine-way comparison) and Table 2 (CLI); still to do: a closing section that says what the report concludes (livelits can keep state and indexes beside the AST; programs reach them by queries at a chosen granularity, through steps of the compiled run; what that costs and saves, with pinball's numbers), the In short paragraph agreeing with it, any section without numbers given them or marked as design, and the open items (zone click recompiles the slide, about 1 s; interpreted view path 400-900 ms; transient ticks' long frames) listed with what would settle each.",
+   "source": "Matthew, 2026-12-07: \"mint and enqueue --- 1. let's finish report 86 with numbers, and a main conclusion, if not done already, and then 2. let's start to port Gnome Dig (not Gnome World) --- it's a one-screen game (no scrolling around a huge world) but it will still start to press on the difference between aside and AST\"",
+   "progress": "2026-12-07 13:47: minted; queued after ^ticket(996)."
+  },
+  {
+   "added": "2026-12-07",
+   "opened": "2026-12-07T13:47-07:00",
+   "status": "open",
+   "tags": [],
+   "log": [],
+   "id": 998,
+   "chips": [
+    "hazel",
+    "livelits",
+    "hazeljs",
+    "gnome-dig"
+   ],
+   "area": "Gnome Dig as a user-defined livelit on a hazel.org slide, after pinball: state aside against state in the AST",
+   "text": "<b>Port Gnome Dig (hazeljs-examples/dig, a one-screen game; not Gnome World) to a user-defined livelit in the same PR as pinball, #3010 (branch trial/994-pinball-livelit; Matthew: \"let's do that in the same PR as the pinball game port\"), as pinball was (^ticket(994)): its Hazel rules (dig/rules) and its page's glue (dig/app.js, about 1,100 lines) in Hazel, its state kept aside and in the AST, measured the same nine ways (?frames=timer, hazelFrames).</b> A bigger state than pinball's (the screen's tiles), so it should press on the difference between aside and AST: the write-back and recheck a committed tick pays grows with the state, aside does not. Report the outcome in ^report(86) or a successor. Matthew: \"we ported a lot of drawing for Gnome World, if any of that is relevant\" \"(actually, _all_ of the drawing for Gnome World)\" \"but it doesn't cover ghosts, and other Gnome Dig specific stuff.\" So: reuse Gnome World's Hazel drawing (hazeljs-examples world/rules) for the tiles and the gnome; port the ghosts and the rest of Dig's own drawing new.",
+   "source": "Matthew, 2026-12-07: \"2. let's start to port Gnome Dig (not Gnome World) --- it's a one-screen game (no scrolling around a huge world) but it will still start to press on the difference between aside and AST\"",
+   "progress": "2026-12-07 13:47: minted; queued after ^ticket(997)."
   }
  ],
  "next_ticket": 997,
@@ -38988,6 +39023,8 @@
   992,
   994,
   996,
+  997,
+  998,
   995,
   991,
   963,
