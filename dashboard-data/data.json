@@ -29671,9 +29671,27 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 994,
+   "area": "Pinball as a user-defined livelit on a hazel.org slide: two ways of keeping its state (a Hazel value in the AST, or a side store behind a UUID placeholder)",
+   "text": "<b>Prototype livelits for our hazeljs work with pinball, a smaller game than Gnome world: (1) copy pinball's Hazel logic (pinball/rules/Pinball.hz, preamble.hz) into a slide on a hazel.org build, a new WIP PR derived from our latest livelits x modular editors PR (#2817's branch, trial/694-view-jit, unless Matthew says otherwise); (2) port the surrounding JavaScript (events, redraws; pinball/app.js) to Hazel too, as a user-defined livelit, the novel part; (3) keep the game's state two ways: the traditional livelit model, a Hazel labeled tuple or list in the AST; and the new idea, the state on the side, the AST holding only a placeholder with a UUID naming its aux database, which becomes a JS dictionary or array (or a mix), so a state change does not round-trip through the AST and re-trigger type checking.</b> Follows ^report(86) (livelits with indexes).",
+   "added": "2026-12-07",
+   "opened": "2026-12-07T09:45-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel",
+    "livelits",
+    "hazeljs",
+    "pinball"
+   ],
+   "source": "Matthew, 2026-12-07: \"I want to switch gears when we have a complete report 85 to doing some prototyping of livelits for our hazeljs activities --- gnome world is gigantic, but maybe a smaller one like pinball could work as a focus for: copying the hazel logic for pinball into a slide, on a hazel.org build (new PR, WIP, derived from our latest livelits x modular editing PR). for the surrounding JS logic, handling events, redraws, etc --- we want to port that to hazel too, but within the framework of a user-defined livelit ... we want to try two ways of keeping state for pinball: traditional user-defined livelit style ... our new idea, where the actual state is stored on the side, and the AST only has a placeholder with some UUID ... the 'database' itself should be something that becomes a JS dictionary, or a JS array, or a mix of them, efficiently. the goal of the placeholder is to avoid the round-trip of putting state changes back into the Hazel AST (which re-triggers type checking, etc)\"",
+   "progress": "2026-12-07 09:45: minted; queued next after ^report(85) completes. A read-only survey of the livelit framework on #2817's checkout is running.",
+   "log": []
   }
  ],
- "next_ticket": 994,
+ "next_ticket": 995,
  "current_ticket": 990,
  "current_note": "06:06: ^ticket(990): ^report(85) on sequences after level trees; hazeljs CI running",
  "closed_tickets": [
@@ -37913,8 +37931,9 @@
  ],
  "queue": [
   990,
-  991,
   992,
+  994,
+  991,
   963,
   961,
   950,
