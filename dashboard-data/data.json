@@ -409,6 +409,22 @@
  ],
  "tickets": [
   {
+   "id": 991,
+   "area": "Gnome world 0.0.474: the ground is dark when the gnome digs too deep",
+   "text": "<b>Bug, from Matthew's screenshot of matthewhammer.org/hazeljs-examples/world/ at 0.0.474 (2026-12-07 06:28): with the gnome 3 m down, the ground below the land is drawn nearly black everywhere but a column round the gnome (the ladders and dug rooms faint, gems dim); the HUD reads 'underfoot: soil: soft and dark'.</b> Find which layer darkens it (the dark layer's depth, the lantern's light, or a drawing ported to Hazel since 0.0.457) and when it began.",
+   "added": "2026-12-07",
+   "opened": "2026-12-07T06:32-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "Gnome world",
+    "hazeljs-examples",
+    "bug"
+   ],
+   "source": "Matthew, 2026-12-07: \"mint and enqueue for after Fumola experiment: bug report in Gnome world. 0.474 --- the ground is dark when I dig too deep.\" (with a screenshot)",
+   "progress": "2026-12-07: minted; queued after ^ticket(990)'s Fumola experiment."
+  },
+  {
    "id": 990,
    "area": "^report(85): sequences for Hazel and hazel-jit, after Fumola's level trees: array leaves, levels without symbols, balanced splits for mergeSort (WIP)",
    "text": "<b>A WIP report on sequences in Hazel and hazel-jit that scale (random access, split, merge in sublinear time), after Fumola's level trees: where Fumola got stuck; array leaves below a level threshold; levels without symbols (from the elements, or a generator they determine); what else transfers; and Matthew's new mergeSort idea (a balanced split before recurring), its naming and stability. With the experiments to settle each.</b>",
@@ -423,7 +439,7 @@
     "report"
    ],
    "source": "Matthew, 2026-12-07: \"I'm thinking about a way to offer sequences in Hazel (and Hazel JIT) that work at large scale, support efficient random access of elements, and splits/merges, all in sublinear time.\" ... \"please write a report with these questions and some answers, and more digging we can do. WIP report\"",
-   "progress": "06:16: experiment 1 run in a JS model (085/drivers/split-stability.mjs; in ^report(85) section 6½): middle-third cut ~10-14 subproblems changed per edit at 1k-10k, depth 15 at 10k; middle index ~2,000; tree 18, depth 33; widths quarter/fifth and 'keep the tree's split unless worse than 1:7' about the same. Matthew: 'we aren't merging from scratch' (the 2n 'work' was a from-scratch bound, not DCG nodes); next in Fumola itself (he: 'the laptop can easily build Fumola'; 'just don't run a bunch of work in parallel'). Fumola release binary rebuilding (was Sep 12). Plan: a #balanced lazyMergeSort strategy in levelTree.fumola: a subproblem = (its first List cell's name, its length), cut at the highest gap in the middle third (ties rightmost), each sort thunk named by the cut symbol and side, merges inductive within the cut's space (and a cartesian variant); measured by tools/native-diff-bench.py's two-run diff (equal/notEqual/onlyLeft/onlyRight) removing the root's symbol, against inductive's 1,741 and cartesian's 831 at n=1,000. Pitfall: a thunk must not close over the whole input (then every node differs). 06:10: ^report(85) published as work in progress, https://matthewhammer.org/hazel/reports/085/ : where Fumola got stuck (uneven root splits; the merge network is the tree), arrays at the leaves below a level threshold (content-defined chunks), levels from windows of element hashes (repeats, generators), sublinear at/split/concat, what transfers, and the balanced split for mergeSort: by the middle index every cut after an edit moves; by the highest gap in the middle third the cuts stay (checked on Figure 2's levels); six experiments. 2026-12-07 06:06: minted; writing ^report(85).",
+   "progress": "06:33: experiment 2 in Fumola (exp/990-balanced-split, pushed; tools/balanced-diff-bench.py, the two-run diff, one removal of the root's symbol, n=1,000, (equal, notEqual, onlyLeft, onlyRight)): inductive (14500, 2872, 1009, 732), cartesian (14304, 3524, 554, 277) -- both as in September; balanced with inductive merges in the cut's space (11385, 3193, 1395, 1378), worse: the root's symbol is the top cut, so its space renames the top merge; balanced with cartesian merges (11826, 3609, 539, 522). notEqual ~3,500 in all: each merge cell's continuation closes over the rest of both lists, so every cell after the edit along each merge on the path changes contents (the model's ~2n). Running: the four at positions 137, 500, 862. Array prims PR Adapton/fumola#152 (push, pop, split, slice, concat, sort; 46 Fumola tests and cargo test pass), merged into the experiment branch; Matthew reviews later. Matthew: prims touch ast.rs, so the lalrpop output is remade, Fumola's main bottleneck (a generic named-prim variant would avoid it). Then: web play (all mergeSort before/after pairs, leaf and root edits; a 3d layout for the balancing step) and ^report(85) with the balanced pair animated. 06:16: experiment 1 run in a JS model (085/drivers/split-stability.mjs; in ^report(85) section 6½): middle-third cut ~10-14 subproblems changed per edit at 1k-10k, depth 15 at 10k; middle index ~2,000; tree 18, depth 33; widths quarter/fifth and 'keep the tree's split unless worse than 1:7' about the same. Matthew: 'we aren't merging from scratch' (the 2n 'work' was a from-scratch bound, not DCG nodes); next in Fumola itself (he: 'the laptop can easily build Fumola'; 'just don't run a bunch of work in parallel'). Fumola release binary rebuilding (was Sep 12). Plan: a #balanced lazyMergeSort strategy in levelTree.fumola: a subproblem = (its first List cell's name, its length), cut at the highest gap in the middle third (ties rightmost), each sort thunk named by the cut symbol and side, merges inductive within the cut's space (and a cartesian variant); measured by tools/native-diff-bench.py's two-run diff (equal/notEqual/onlyLeft/onlyRight) removing the root's symbol, against inductive's 1,741 and cartesian's 831 at n=1,000. Pitfall: a thunk must not close over the whole input (then every node differs). 06:10: ^report(85) published as work in progress, https://matthewhammer.org/hazel/reports/085/ : where Fumola got stuck (uneven root splits; the merge network is the tree), arrays at the leaves below a level threshold (content-defined chunks), levels from windows of element hashes (repeats, generators), sublinear at/split/concat, what transfers, and the balanced split for mergeSort: by the middle index every cut after an edit moves; by the highest gap in the middle third the cuts stay (checked on Figure 2's levels); six experiments. 2026-12-07 06:06: minted; writing ^report(85).",
    "log": [
     {
      "at": "2026-12-07T06:05-07:00",
@@ -26910,153 +26926,6 @@
    "progress": "13:38 begun; 13:55 published WIP: https://matthewhammer.org/hazel/reports/082/ (design: try_act, construct + host, js_string/js_number/to_fixed, defined/field_or, obj_with; each its type, jit code, what it unblocks). Next: build them on trial/908-call (926 first)."
   },
   {
-   "id": 932,
-   "area": "hazel-jit: a host's object argument that is null or undefined has the boundary go through the other arguments without end",
-   "text": "<b>A part called with an Obj(T) argument that is null, undefined or a number</b> (draw/Canvas.hz drop(d, null)) has hazel-jit's boundary convert the other arguments deeply; an object that refers to itself (the page's world S) overflows the stack (OCaml Stack_overflow, thrown as an array). Found by 0.0.337's world run; the page hands an empty object instead (0.0.338). Fix it in the jit's boundary (hazel-jit, then merge up).",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T15:34-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazel",
-    "gnome world"
-   ],
-   "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
-   "progress": "05:55: Matthew: \"oh --- I mean for you to merge them\". Merged and pushed (no force): cells-and-actions cf5a75a836 (933-cells), hazel-jit 1024c2f5b9 + 028bedca80 (cells-and-actions, 933-jit), hazeljs 2cfaeeb3bd (hazel-jit) + 39d2bf9b57 (932-obj-null, with 985); each builtin once; CI running on the three. Then an npm release of hazeljs (his sign-in). 05:52: Matthew: \"I'll merge them\" (933's two trial branches, 932, 985). 12-05 20:42: CI green on trial/932-obj-null (ea48fdee1e, 5117 passed): null for an Obj(T) crosses as itself; of_js reads a self-referring object (and through an array) without overflowing; the test's crash had been its own (one_module exports only M.f). Waits on Matthew to merge with trial/985-obj-arrays into hazeljs, then up the stack. 12-05 19:41: the cyclic untyped test still 'crashed' with no message: the CI's test report hides Alcotest's failure text, so 264e998e90 prints what it got to stdout ([932] lines) before failing; the null test passes. 12-05 18:52: CI on trial/932-obj-null: the null test passes; the cyclic untyped test crashed with no message; 4fd20021cc makes it say what it raised. 12-05 18:14: fixed in the library on trial/932-obj-null (291db80131, stacked on trial/985-obj-arrays): $OBJ lets null and undefined through, so a call with null for an Obj(T) stays compiled; the old way's generic read (of_js) reads an object or array met again as an empty hole instead of overflowing. Two tests in Test_HazelLib. CI running; then for Matthew to merge with 985 into hazeljs. 15:34: reproduced in the browser pane (drop(d, null) with d.world = S overflows; with d.world acyclic, or the canvas {}, it does not) and in node/canvas-check.mjs (its world now refers to itself). Worked around in the page; the jit not yet changed.",
-   "log": [
-    {
-     "at": "2026-12-07T05:52-07:00",
-     "from": "matthew",
-     "chars": 15,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:52-07:00",
-     "from": "claude",
-     "chars": 599,
-     "asks": false,
-     "words": 89,
-     "read_s": 22,
-     "listen_s": 33,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:53-07:00",
-     "from": "matthew",
-     "chars": 35,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:55-07:00",
-     "from": "claude",
-     "chars": 1331,
-     "asks": false,
-     "words": 201,
-     "read_s": 51,
-     "listen_s": 75,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:56-07:00",
-     "from": "matthew",
-     "chars": 82,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:56-07:00",
-     "from": "claude",
-     "chars": 2378,
-     "asks": false,
-     "words": 401,
-     "read_s": 101,
-     "listen_s": 150,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 933,
-   "area": "Hazel: the host builtins down the stack (cells-and-actions, hazel-jit)",
-   "text": "<b>try_act, try_catch, host, construct, defined, field_or, obj_with, js_string, js_number, to_fixed</b> are on hazeljs (#2857) only, cherry-picked from trial/908-call (their call and callback came by #2875). Their builtins' types belong on cells-and-actions (#2873) and their jit code on hazel-jit (#2859), merged up, as the stack's rule says.",
-   "added": "2026-12-02",
-   "opened": "2026-12-02T15:34-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazel"
-   ],
-   "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
-   "progress": "05:55: Matthew: \"oh --- I mean for you to merge them\". Merged and pushed (no force): cells-and-actions cf5a75a836 (933-cells), hazel-jit 1024c2f5b9 + 028bedca80 (cells-and-actions, 933-jit), hazeljs 2cfaeeb3bd (hazel-jit) + 39d2bf9b57 (932-obj-null, with 985); each builtin once; CI running on the three. Then an npm release of hazeljs (his sign-in). 05:52: Matthew: \"I'll merge them\" (933's two trial branches, 932, 985). 05:52: CI green on both, trial/933-cells and trial/933-jit (fast, static, full tests). Waits on Matthew: merge 933-cells into cells-and-actions, 933-jit into hazel-jit, then hazel-jit up into hazeljs (the same text there, so clean). 12-05 23:37: down the stack on trial branches: trial/933-cells (48a7566054, off cells-and-actions: hazeljs's BuiltinsAct.re, its only difference the 13 host builtins' types: call, callback, try_act, try_catch, try_finally, host, construct, defined, field_or, obj_with, js_string, js_number, to_fixed) and trial/933-jit (e784f0fa15, off hazel-jit, merging 933-cells: hazeljs's HazelJit.re, the builtins' compiled code and two jit changes made on hazeljs, native String/Number builtins and a field asked by in). Both files now the very text hazeljs has, so the merges upward meet it. CI running; then for Matthew to merge: 933-cells into cells-and-actions, 933-jit into hazel-jit, then up into hazeljs. 15:34: on hazeljs as 7fef30e66f (b40ef8cb04..7fef30e66f); the stack's lower branches not yet changed.",
-   "log": [
-    {
-     "at": "2026-12-07T05:52-07:00",
-     "from": "matthew",
-     "chars": 15,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:52-07:00",
-     "from": "claude",
-     "chars": 599,
-     "asks": false,
-     "words": 89,
-     "read_s": 22,
-     "listen_s": 33,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:53-07:00",
-     "from": "matthew",
-     "chars": 35,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:55-07:00",
-     "from": "claude",
-     "chars": 1331,
-     "asks": false,
-     "words": 201,
-     "read_s": 51,
-     "listen_s": 75,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:56-07:00",
-     "from": "matthew",
-     "chars": 82,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:56-07:00",
-     "from": "claude",
-     "chars": 2378,
-     "asks": false,
-     "words": 401,
-     "read_s": 101,
-     "listen_s": 150,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 943,
    "area": "Gnome world: music as Hazel data (MIDI-like)",
    "text": "<b>Matthew: \"we have music that it would be fun to see represented with hazel data types that describe MIDI sound data.\"</b> A Hazel type for the music: notes (pitch, start, length, velocity), tracks and their instruments, tempo and swing, sections of chords and lead lines; the chip's tunes (shared/chip.js TUNES, written as lines like \"c5 . e5 . g5 -\") as Hazel values, and the steps each song plays computed by Hazel (as stepsOf does); the WebAudio chip plays what Hazel hands it. Sound out itself stays JavaScript. <b>Done:</b> 0.0.362, world/sound/: Tunes.hz (the five tunes as Hazel values of Tune, written out from shared/chip.js by node/tunes-to-hazel.mjs), Music.hz (each played as Notes on every sixteenth: voice, MIDI keys, length, loudness, echo; the bands ska, funk, reggae, dub), the part 🎵 music (the chip plays Hazel's steps). node/music-check.mjs: 4177 notes, the same as the chip's own.",
@@ -28919,86 +28788,42 @@
      "note": "from the transcripts"
     }
    ]
+  }
+ ],
+ "next_ticket": 992,
+ "current_ticket": 990,
+ "current_note": "06:06: ^ticket(990): ^report(85) on sequences after level trees; hazeljs CI running",
+ "closed_tickets": [
+  {
+   "id": 932,
+   "area": "hazel-jit: a host's object argument that is null or undefined has the boundary go through the other arguments without end",
+   "added": "2026-12-02",
+   "text": "A part called with an Obj(T) argument that is null, undefined or a number",
+   "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
+   "status": "closed",
+   "closed": "2026-12-07",
+   "outcome": "Merged at Matthew's word and green: cells-and-actions cf5a75a836, hazel-jit 028bedca80, hazeljs 39d2bf9b57 (CI fast, static and full tests all passed on the three). Left: an npm…"
   },
   {
    "id": 985,
    "area": "hazel-jit: a page's array declared Obj(T) is refused at the wrapper: reruns by the interpreter, and empty comes out null",
-   "text": "Found working ^ticket(978): step/LevelWalk.hz asking the page for the targets (d.lrTargets → levelRunTargets → step/LevelRun.hz targets, another program of the same part) got the array 869 times and null on call 870 of the fly run (levelrun-check's world), though called directly it always answers. Likely the inner run fails (fuel or stack shared with the outer run?) and its slow path answers null. Repro: ~/hazel-work-notes/repro/2026-12-05-hazel-jit-reentry-null.mjs (run from ~/hazeljs-examples-ports with the Hazel library; it is node/levelrun-check.mjs with LevelWalk's own targets swapped for the page's call). Until fixed, a module keeps its own copy instead of asking another part through the page for a value; unit-answering round trips (lrStop, lrFinish, lrCarpet) passed. Matters for the rides (^ticket(979)), whose helpers Toggles.hz and RideMenu.hz ask the page for.",
    "added": "2026-12-05",
-   "opened": "2026-12-05T14:58-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "hazel-jit",
-    "Gnome world"
-   ],
+   "text": "Found working ^ticket(978): step/LevelWalk.hz asking the page for the targets (d.lrTargets → levelRunTargets → step/LevelRun.hz targets, another program of the same part) got the array 869 times and…",
    "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
-   "progress": "05:55: Matthew: \"oh --- I mean for you to merge them\". Merged and pushed (no force): cells-and-actions cf5a75a836 (933-cells), hazel-jit 1024c2f5b9 + 028bedca80 (cells-and-actions, 933-jit), hazeljs 2cfaeeb3bd (hazel-jit) + 39d2bf9b57 (932-obj-null, with 985); each builtin once; CI running on the three. Then an npm release of hazeljs (his sign-in). 05:52: Matthew: \"I'll merge them\" (933's two trial branches, 932, 985). 12-05 15:44: trial/985-obj-arrays CI GREEN (fast, static, full tests; de79832a4c) and deployed (build.hazel.org/trial/985-obj-arrays/hazel-lib.js); 12 Gnome world checks pass on it. WAITING ON MATTHEW: merge trial/985-obj-arrays into hazeljs (PR #2857's branch, the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release (his sign-in). 12-05 15:13: the trial's library (build.hazel.org/trial/985-obj-arrays/hazel-lib.js) fixes it: mk(0) answers [], the level runs' round trip passes, and 12 Gnome world checks pass on it (levelrun, dreams, dreamland, build, data, drive, takes, travel, runbot, tick, jelly, takes-effects). First Hazel CI failed on my test (List.iter wants ~f, warning 6); fixed in de79832a4c, CI running. WAITING ON MATTHEW after green: merging trial/985-obj-arrays into hazeljs (the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release. 0.0.446 guards levelRunTargets with || [] meanwhile. 12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved.",
-   "log": [
-    {
-     "at": "2026-12-07T05:52-07:00",
-     "from": "matthew",
-     "chars": 15,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:52-07:00",
-     "from": "claude",
-     "chars": 599,
-     "asks": false,
-     "words": 89,
-     "read_s": 22,
-     "listen_s": 33,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:53-07:00",
-     "from": "matthew",
-     "chars": 35,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:55-07:00",
-     "from": "claude",
-     "chars": 1331,
-     "asks": false,
-     "words": 201,
-     "read_s": 51,
-     "listen_s": 75,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:56-07:00",
-     "from": "matthew",
-     "chars": 82,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T05:56-07:00",
-     "from": "claude",
-     "chars": 2378,
-     "asks": false,
-     "words": 401,
-     "read_s": 101,
-     "listen_s": 150,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ]
-  }
- ],
- "next_ticket": 991,
- "current_ticket": 990,
- "current_note": "06:06: ^ticket(990): ^report(85) on sequences after level trees; hazeljs CI running",
- "closed_tickets": [
+   "status": "closed",
+   "closed": "2026-12-07",
+   "outcome": "Merged at Matthew's word and green: cells-and-actions cf5a75a836, hazel-jit 028bedca80, hazeljs 39d2bf9b57 (CI fast, static and full tests all passed on the three). Left: an npm…"
+  },
+  {
+   "id": 933,
+   "area": "Hazel: the host builtins down the stack (cells-and-actions, hazel-jit)",
+   "added": "2026-12-02",
+   "text": "try_act, try_catch, host, construct, defined, field_or, obj_with, js_string, js_number, to_fixed",
+   "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
+   "status": "closed",
+   "closed": "2026-12-07",
+   "outcome": "Merged at Matthew's word and green: cells-and-actions cf5a75a836, hazel-jit 028bedca80, hazeljs 39d2bf9b57 (CI fast, static and full tests all passed on the three). Left: an npm…"
+  },
   {
    "id": 922,
    "area": "^report(78): Hazel's call, a host's method as an action: where it fits, what it does, how much of the JS-into-Hazel work it unlocks, with Hazel and its compiled JavaScript",
@@ -37205,6 +37030,7 @@
  ],
  "queue": [
   990,
+  991,
   963,
   961,
   950,
@@ -37214,8 +37040,6 @@
   948,
   949,
   946,
-  932,
-  933,
   923,
   917,
   853,

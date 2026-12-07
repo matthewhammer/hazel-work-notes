@@ -1,5 +1,286 @@
 [
  {
+  "id": 932,
+  "area": "hazel-jit: a host's object argument that is null or undefined has the boundary go through the other arguments without end",
+  "text": "<b>A part called with an Obj(T) argument that is null, undefined or a number</b> (draw/Canvas.hz drop(d, null)) has hazel-jit's boundary convert the other arguments deeply; an object that refers to itself (the page's world S) overflows the stack (OCaml Stack_overflow, thrown as an array). Found by 0.0.337's world run; the page hands an empty object instead (0.0.338). Fix it in the jit's boundary (hazel-jit, then merge up).",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T15:34-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "hazel",
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
+  "progress": "05:55: Matthew: \"oh --- I mean for you to merge them\". Merged and pushed (no force): cells-and-actions cf5a75a836 (933-cells), hazel-jit 1024c2f5b9 + 028bedca80 (cells-and-actions, 933-jit), hazeljs 2cfaeeb3bd (hazel-jit) + 39d2bf9b57 (932-obj-null, with 985); each builtin once; CI running on the three. Then an npm release of hazeljs (his sign-in). 05:52: Matthew: \"I'll merge them\" (933's two trial branches, 932, 985). 12-05 20:42: CI green on trial/932-obj-null (ea48fdee1e, 5117 passed): null for an Obj(T) crosses as itself; of_js reads a self-referring object (and through an array) without overflowing; the test's crash had been its own (one_module exports only M.f). Waits on Matthew to merge with trial/985-obj-arrays into hazeljs, then up the stack. 12-05 19:41: the cyclic untyped test still 'crashed' with no message: the CI's test report hides Alcotest's failure text, so 264e998e90 prints what it got to stdout ([932] lines) before failing; the null test passes. 12-05 18:52: CI on trial/932-obj-null: the null test passes; the cyclic untyped test crashed with no message; 4fd20021cc makes it say what it raised. 12-05 18:14: fixed in the library on trial/932-obj-null (291db80131, stacked on trial/985-obj-arrays): $OBJ lets null and undefined through, so a call with null for an Obj(T) stays compiled; the old way's generic read (of_js) reads an object or array met again as an empty hole instead of overflowing. Two tests in Test_HazelLib. CI running; then for Matthew to merge with 985 into hazeljs. 15:34: reproduced in the browser pane (drop(d, null) with d.world = S overflows; with d.world acyclic, or the canvas {}, it does not) and in node/canvas-check.mjs (its world now refers to itself). Worked around in the page; the jit not yet changed.",
+  "log": [
+   {
+    "at": "2026-12-07T05:52-07:00",
+    "from": "matthew",
+    "chars": 15,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:52-07:00",
+    "from": "claude",
+    "chars": 599,
+    "asks": false,
+    "words": 89,
+    "read_s": 22,
+    "listen_s": 33,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:53-07:00",
+    "from": "matthew",
+    "chars": 35,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:55-07:00",
+    "from": "claude",
+    "chars": 1331,
+    "asks": false,
+    "words": 201,
+    "read_s": 51,
+    "listen_s": 75,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:56-07:00",
+    "from": "matthew",
+    "chars": 82,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:56-07:00",
+    "from": "claude",
+    "chars": 2378,
+    "asks": false,
+    "words": 401,
+    "read_s": 101,
+    "listen_s": 150,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-07",
+  "closed_at": "2026-12-07T06:32-07:00",
+  "outcome": "Merged at Matthew's word and green: cells-and-actions cf5a75a836, hazel-jit 028bedca80, hazeljs 39d2bf9b57 (CI fast, static and full tests all passed on the three). Left: an npm release of hazeljs (his sign-in)",
+  "metrics": {
+   "open_minutes": 6658,
+   "matthew_messages": 3,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 4440,
+   "tokens_est": 1110,
+   "sync_minutes_est": 4.0,
+   "replies": 3,
+   "claude_words": 691,
+   "read_minutes_est": 2.9,
+   "listen_minutes_est": 4.3,
+   "read_s_avg": 58,
+   "listen_s_avg": 86,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
+  "id": 985,
+  "area": "hazel-jit: a page's array declared Obj(T) is refused at the wrapper: reruns by the interpreter, and empty comes out null",
+  "text": "Found working ^ticket(978): step/LevelWalk.hz asking the page for the targets (d.lrTargets → levelRunTargets → step/LevelRun.hz targets, another program of the same part) got the array 869 times and null on call 870 of the fly run (levelrun-check's world), though called directly it always answers. Likely the inner run fails (fuel or stack shared with the outer run?) and its slow path answers null. Repro: ~/hazel-work-notes/repro/2026-12-05-hazel-jit-reentry-null.mjs (run from ~/hazeljs-examples-ports with the Hazel library; it is node/levelrun-check.mjs with LevelWalk's own targets swapped for the page's call). Until fixed, a module keeps its own copy instead of asking another part through the page for a value; unit-answering round trips (lrStop, lrFinish, lrCarpet) passed. Matters for the rides (^ticket(979)), whose helpers Toggles.hz and RideMenu.hz ask the page for.",
+  "added": "2026-12-05",
+  "opened": "2026-12-05T14:58-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "hazel-jit",
+   "Gnome world"
+  ],
+  "source": "Found 2026-12-05 working ^ticket(978) (Matthew: \"okay -- let's do them\"; \"you have a dashboard --- do tickets\")",
+  "progress": "05:55: Matthew: \"oh --- I mean for you to merge them\". Merged and pushed (no force): cells-and-actions cf5a75a836 (933-cells), hazel-jit 1024c2f5b9 + 028bedca80 (cells-and-actions, 933-jit), hazeljs 2cfaeeb3bd (hazel-jit) + 39d2bf9b57 (932-obj-null, with 985); each builtin once; CI running on the three. Then an npm release of hazeljs (his sign-in). 05:52: Matthew: \"I'll merge them\" (933's two trial branches, 932, 985). 12-05 15:44: trial/985-obj-arrays CI GREEN (fast, static, full tests; de79832a4c) and deployed (build.hazel.org/trial/985-obj-arrays/hazel-lib.js); 12 Gnome world checks pass on it. WAITING ON MATTHEW: merge trial/985-obj-arrays into hazeljs (PR #2857's branch, the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release (his sign-in). 12-05 15:13: the trial's library (build.hazel.org/trial/985-obj-arrays/hazel-lib.js) fixes it: mk(0) answers [], the level runs' round trip passes, and 12 Gnome world checks pass on it (levelrun, dreams, dreamland, build, data, drive, takes, travel, runbot, tick, jelly, takes-effects). First Hazel CI failed on my test (List.iter wants ~f, warning 6); fixed in de79832a4c, CI running. WAITING ON MATTHEW after green: merging trial/985-obj-arrays into hazeljs (the bottom of the stack), then up into hazel-jit and cells-and-actions, and a hazeljs npm release. 0.0.446 guards levelRunTargets with || [] meanwhile. 12-05 15:04: ROOT CAUSE: hazeljs's wrapper ($OBJ in src/web/HazelLibCore.re) refused arrays, so every compiled function answering a page's array declared Obj(T) failed OUT and ran AGAIN by the interpreter (a cost on every such call), and an empty array came out of that as null (re4 test: direct mk(0) null; mk(1..3) fine). Not re-entrance: call 870 was the run's last target taken, an empty answer. Fix pushed as trial/985-obj-arrays (b641f66e4d, off hazeljs 34e987bbeb): arrays cross as themselves, typed arrays and null still refused; Test_HazelLib test added. Hazel CI + deploy running. Then: the Gnome world checks against the trial's library; merging into hazeljs (the bottom of the stack, then up) waits on Matthew. 12-05 14:58: minted; repro saved.",
+  "log": [
+   {
+    "at": "2026-12-07T05:52-07:00",
+    "from": "matthew",
+    "chars": 15,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:52-07:00",
+    "from": "claude",
+    "chars": 599,
+    "asks": false,
+    "words": 89,
+    "read_s": 22,
+    "listen_s": 33,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:53-07:00",
+    "from": "matthew",
+    "chars": 35,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:55-07:00",
+    "from": "claude",
+    "chars": 1331,
+    "asks": false,
+    "words": 201,
+    "read_s": 51,
+    "listen_s": 75,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:56-07:00",
+    "from": "matthew",
+    "chars": 82,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:56-07:00",
+    "from": "claude",
+    "chars": 2378,
+    "asks": false,
+    "words": 401,
+    "read_s": 101,
+    "listen_s": 150,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-07",
+  "closed_at": "2026-12-07T06:32-07:00",
+  "outcome": "Merged at Matthew's word and green: cells-and-actions cf5a75a836, hazel-jit 028bedca80, hazeljs 39d2bf9b57 (CI fast, static and full tests all passed on the three). Left: an npm release of hazeljs (his sign-in)",
+  "metrics": {
+   "open_minutes": 2374,
+   "matthew_messages": 3,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 4440,
+   "tokens_est": 1110,
+   "sync_minutes_est": 4.0,
+   "replies": 3,
+   "claude_words": 691,
+   "read_minutes_est": 2.9,
+   "listen_minutes_est": 4.3,
+   "read_s_avg": 58,
+   "listen_s_avg": 86,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
+  "id": 933,
+  "area": "Hazel: the host builtins down the stack (cells-and-actions, hazel-jit)",
+  "text": "<b>try_act, try_catch, host, construct, defined, field_or, obj_with, js_string, js_number, to_fixed</b> are on hazeljs (#2857) only, cherry-picked from trial/908-call (their call and callback came by #2875). Their builtins' types belong on cells-and-actions (#2873) and their jit code on hazel-jit (#2859), merged up, as the stack's rule says.",
+  "added": "2026-12-02",
+  "opened": "2026-12-02T15:34-07:00",
+  "status": "closed",
+  "tags": [],
+  "chips": [
+   "hazel"
+  ],
+  "source": "Matthew, 2026-12-02: \"Yes, merge\" (the builtins into hazeljs, #2857); \"push draw category to 100%\"",
+  "progress": "05:55: Matthew: \"oh --- I mean for you to merge them\". Merged and pushed (no force): cells-and-actions cf5a75a836 (933-cells), hazel-jit 1024c2f5b9 + 028bedca80 (cells-and-actions, 933-jit), hazeljs 2cfaeeb3bd (hazel-jit) + 39d2bf9b57 (932-obj-null, with 985); each builtin once; CI running on the three. Then an npm release of hazeljs (his sign-in). 05:52: Matthew: \"I'll merge them\" (933's two trial branches, 932, 985). 05:52: CI green on both, trial/933-cells and trial/933-jit (fast, static, full tests). Waits on Matthew: merge 933-cells into cells-and-actions, 933-jit into hazel-jit, then hazel-jit up into hazeljs (the same text there, so clean). 12-05 23:37: down the stack on trial branches: trial/933-cells (48a7566054, off cells-and-actions: hazeljs's BuiltinsAct.re, its only difference the 13 host builtins' types: call, callback, try_act, try_catch, try_finally, host, construct, defined, field_or, obj_with, js_string, js_number, to_fixed) and trial/933-jit (e784f0fa15, off hazel-jit, merging 933-cells: hazeljs's HazelJit.re, the builtins' compiled code and two jit changes made on hazeljs, native String/Number builtins and a field asked by in). Both files now the very text hazeljs has, so the merges upward meet it. CI running; then for Matthew to merge: 933-cells into cells-and-actions, 933-jit into hazel-jit, then up into hazeljs. 15:34: on hazeljs as 7fef30e66f (b40ef8cb04..7fef30e66f); the stack's lower branches not yet changed.",
+  "log": [
+   {
+    "at": "2026-12-07T05:52-07:00",
+    "from": "matthew",
+    "chars": 15,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:52-07:00",
+    "from": "claude",
+    "chars": 599,
+    "asks": false,
+    "words": 89,
+    "read_s": 22,
+    "listen_s": 33,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:53-07:00",
+    "from": "matthew",
+    "chars": 35,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:55-07:00",
+    "from": "claude",
+    "chars": 1331,
+    "asks": false,
+    "words": 201,
+    "read_s": 51,
+    "listen_s": 75,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:56-07:00",
+    "from": "matthew",
+    "chars": 82,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T05:56-07:00",
+    "from": "claude",
+    "chars": 2378,
+    "asks": false,
+    "words": 401,
+    "read_s": 101,
+    "listen_s": 150,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-07",
+  "closed_at": "2026-12-07T06:32-07:00",
+  "outcome": "Merged at Matthew's word and green: cells-and-actions cf5a75a836, hazel-jit 028bedca80, hazeljs 39d2bf9b57 (CI fast, static and full tests all passed on the three). Left: an npm release of hazeljs (his sign-in)",
+  "metrics": {
+   "open_minutes": 6658,
+   "matthew_messages": 3,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 4440,
+   "tokens_est": 1110,
+   "sync_minutes_est": 4.0,
+   "replies": 3,
+   "claude_words": 691,
+   "read_minutes_est": 2.9,
+   "listen_minutes_est": 4.3,
+   "read_s_avg": 58,
+   "listen_s_avg": 86,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
   "id": 922,
   "area": "^report(78): Hazel's call, a host's method as an action: where it fits, what it does, how much of the JS-into-Hazel work it unlocks, with Hazel and its compiled JavaScript",
   "text": "<b>A report on the call feature (^ticket(919)'s trial): where it fits among the action builtins, what it does in the interpreter and the jit, how much of Gnome world's JavaScript it unlocks, the birds measured, and concrete examples of Hazel and the jit's JavaScript.</b>",
