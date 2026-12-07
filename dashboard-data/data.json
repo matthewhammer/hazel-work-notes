@@ -1419,6 +1419,18 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T09:30-07:00",
+     "from": "claude",
+     "chars": 4352,
+     "asks": false,
+     "words": 745,
+     "read_s": 188,
+     "listen_s": 279,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -29675,7 +29687,7 @@
   {
    "id": 994,
    "area": "Pinball as a user-defined livelit on a hazel.org slide: two ways of keeping its state (a Hazel value in the AST, or a side store behind a UUID placeholder)",
-   "text": "<b>Prototype livelits for our hazeljs work with pinball, a smaller game than Gnome world: (1) copy pinball's Hazel logic (pinball/rules/Pinball.hz, preamble.hz) into a slide on a hazel.org build, a new WIP PR derived from our latest livelits x modular editors PR (#2817's branch, trial/694-view-jit, unless Matthew says otherwise); (2) port the surrounding JavaScript (events, redraws; pinball/app.js) to Hazel too, as a user-defined livelit, the novel part; (3) keep the game's state two ways: the traditional livelit model, a Hazel labeled tuple or list in the AST; and the new idea, the state on the side, the AST holding only a placeholder with a UUID naming its aux database, which becomes a JS dictionary or array (or a mix), so a state change does not round-trip through the AST and re-trigger type checking.</b> Follows ^report(86) (livelits with indexes).",
+   "text": "<b>Prototype livelits for our hazeljs work with pinball, a smaller game than Gnome world: (1) copy pinball's Hazel logic (pinball/rules/Pinball.hz, preamble.hz) into a slide on a hazel.org build, a new WIP PR derived from our latest livelits x modular editors PR (#2817's branch, trial/694-view-jit, unless Matthew says otherwise); (2) port the surrounding JavaScript (events, redraws; pinball/app.js) to Hazel too, as a user-defined livelit, the novel part; (3) keep the game's state two ways: the traditional livelit model, a Hazel labeled tuple or list in the AST; and the new idea, the state on the side, the AST holding only a placeholder with a UUID naming its aux database, which becomes a JS dictionary or array (or a mix), so a state change does not round-trip through the AST and re-trigger type checking.</b> Follows ^report(86) (livelits with indexes). <b>Measure (Matthew, 09:50): with and without hazel-jit for the view, and separately for the event processing and state update; and with and without the placeholder indirection for the livelit's state: 2 x 2 x 2 configurations of one game, each frame split into update, view, and (AST state) the write-back and recheck. Write the outcome into ^report(86) as a section on the pinball port, with screenshots of the working livelit.</b>",
    "added": "2026-12-07",
    "opened": "2026-12-07T09:45-07:00",
    "status": "open",
@@ -29686,7 +29698,7 @@
     "hazeljs",
     "pinball"
    ],
-   "source": "Matthew, 2026-12-07: \"I want to switch gears when we have a complete report 85 to doing some prototyping of livelits for our hazeljs activities --- gnome world is gigantic, but maybe a smaller one like pinball could work as a focus for: copying the hazel logic for pinball into a slide, on a hazel.org build (new PR, WIP, derived from our latest livelits x modular editing PR). for the surrounding JS logic, handling events, redraws, etc --- we want to port that to hazel too, but within the framework of a user-defined livelit ... we want to try two ways of keeping state for pinball: traditional user-defined livelit style ... our new idea, where the actual state is stored on the side, and the AST only has a placeholder with some UUID ... the 'database' itself should be something that becomes a JS dictionary, or a JS array, or a mix of them, efficiently. the goal of the placeholder is to avoid the round-trip of putting state changes back into the Hazel AST (which re-triggers type checking, etc)\"",
+   "source": "Matthew, 2026-12-07: \"I want to switch gears when we have a complete report 85 to doing some prototyping of livelits for our hazeljs activities --- gnome world is gigantic, but maybe a smaller one like pinball could work as a focus for: copying the hazel logic for pinball into a slide, on a hazel.org build (new PR, WIP, derived from our latest livelits x modular editing PR). for the surrounding JS logic, handling events, redraws, etc --- we want to port that to hazel too, but within the framework of a user-defined livelit ... we want to try two ways of keeping state for pinball: traditional user-defined livelit style ... our new idea, where the actual state is stored on the side, and the AST only has a placeholder with some UUID ... the 'database' itself should be something that becomes a JS dictionary, or a JS array, or a mix of them, efficiently. the goal of the placeholder is to avoid the round-trip of putting state changes back into the Hazel AST (which re-triggers type checking, etc)\" Then: \"yes, let's fill out more of report 86 (practical livelit ideas) with the outcome of doing this pinball port. Ideally, we'd have screenshots of the working livelit, once we get that far. Yes, we want jit here. We want to compare with and without JIT for the view, event processing/state update code. And with and without placeholder-indirection livelit state.\"",
    "progress": "2026-12-07 09:45: minted; queued next after ^report(85) completes. A read-only survey of the livelit framework on #2817's checkout is running.",
    "log": []
   }
@@ -38005,10 +38017,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9080,
-  "words": 2100531,
+  "replies": 9082,
+  "words": 2101044,
   "read_hours_est": 147.1,
-  "listen_hours_est": 218.8,
+  "listen_hours_est": 218.9,
   "read_s_avg": 58,
   "listen_s_avg": 87,
   "days": {
@@ -38438,9 +38450,9 @@
     "chars": 121242
    },
    "2026-12-07": {
-    "replies": 54,
-    "words": 12777,
-    "chars": 75402
+    "replies": 56,
+    "words": 13290,
+    "chars": 78453
    }
   }
  },
