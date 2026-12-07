@@ -29399,9 +29399,35 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 992,
+   "area": "Fumola level trees: sticky ancestors, high-level binary nodes that stay when their element is removed",
+   "text": "<b>Try Matthew's sticky ancestors in Fumola's level trees.</b> Two thresholds on the levels: below the low one, arrays (^report(85) section 2); above a much higher one, the sticky binary level, binary nodes that are <i>sticky</i>, with at least half the binary nodes normal, between the two. A sticky node carries an input symbol whose level is sticky, has no leaf of its own, and its immediate children are sticky or normal nodes. Each element still gets a normal binary node above its leaf: when its symbol's level is sticky, derive symbols from it, S-1, S-2, S-3, ..., until one has a normal level, and use that. Removing an element removes its normal node and leaf and leaves its sticky node. So the top of the division never moves when an element is removed, which is what made every re-sort's root linear (^report(85) sections 6¾ and 8). Plan: (1) the structure in levelTree.fumola beside the canonical one, its build, insert and remove; (2) a test that a run from scratch over the same history (the elements ever present) gives the same tree; (3) the re-sort benches (tools/sort-diff-sweep.py, tools/balanced-diff-bench.py) over it, at the root, at the old top cut and at random positions, 100 and 1,000, against today's numbers; (4) what the sticky nodes cost: how many accumulate, the depth, and when to compact; (5) a section in ^report(85).",
+   "added": "2026-12-07",
+   "opened": "2026-12-07T07:47-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "fumola",
+    "level trees",
+    "experiment",
+    "report"
+   ],
+   "source": "Matthew, 2026-12-07: \"how about this idea for our level trees --- 'sticky ancestors' ... When we remove an element from the levelTree, we do not remove the sticky nodes, just the 'normal' node and its leaf. Please mint and enqueue a ticket to try this idea. I think it folds in what I'm learning about the need for some 'history' to leak into the maintenance structure, but isn't breaking out of the 'trace stability' idea or the DCG idea.\"",
+   "progress": "2026-12-07 07:47: minted; queued after ^ticket(991).",
+   "log": [
+    {
+     "at": "2026-12-07T07:46-07:00",
+     "from": "matthew",
+     "chars": 1150,
+     "asks": false,
+     "note": "the idea, in full in the source"
+    }
+   ]
   }
  ],
- "next_ticket": 992,
+ "next_ticket": 993,
  "current_ticket": 990,
  "current_note": "06:06: ^ticket(990): ^report(85) on sequences after level trees; hazeljs CI running",
  "closed_tickets": [
@@ -37642,6 +37668,7 @@
  "queue": [
   990,
   991,
+  992,
   963,
   961,
   950,
