@@ -29759,9 +29759,25 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 995,
+   "area": "^report(85) figure 8: the balanced sorts' repairs, with and without sticky ancestors (a length the repair keeps cheap)",
+   "text": "<b>Add the balanced sorts (balanced, balanced-cartesian, balanced-treap) to ^report(85)'s repair measurement (tools/repair-sweep.py, figure 8, table 9), with and without sticky ancestors.</b> Today they take the input's length as an argument fixed when built, so a repair cannot run them; give them the length from the input as a size memoized at each level-tree node (through reduce_, like the merges), so a removal changes O(log n) size cells, and let the balanced cut read sizes from there. Expected: sticky gaps become the cuts and no removal takes one, so the worst removal stays flat, with recursion shallower than the tree's. Two-run-diff numbers already in Table 8: at 1,000, root removal 2,611 -> 41 (balanced), 2,171 -> 52 (balanced-cartesian), 4,419 -> 159 (balanced treap).",
+   "added": "2026-12-07",
+   "opened": "2026-12-07T11:05-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "fumola",
+    "report"
+   ],
+   "source": "Matthew, 2026-12-07: \"For figure 8's data --- what is the role of balancing? Did we do any variations that have that extra balance step? ... I'm curious about sticky nodes + balancing\". Then, offered now or after pinball: \"Pinball first\", \"save the other work as a minted ticket and do later.\"",
+   "progress": "2026-12-07 11:05: minted; queued after ^ticket(994) (pinball).",
+   "log": []
   }
  ],
- "next_ticket": 995,
+ "next_ticket": 996,
  "current_ticket": 994,
  "current_note": "06:06: ^ticket(990): ^report(85) on sequences after level trees; hazeljs CI running",
  "closed_tickets": [
@@ -38003,6 +38019,7 @@
   990,
   992,
   994,
+  995,
   991,
   963,
   961,
