@@ -31809,58 +31809,6 @@
    ]
   },
   {
-   "id": 996,
-   "area": "^report(85): granularity control (chunking): coarse against fine-grained DCGs for the best two sorts with sticky ancestors; array leaves and chunked merges up to ~1k elements a node",
-   "text": "<b>Granularity control (Matthew's name; chunking too): the challenge is getting coarse-grained DCGs to be stable for small changes; each chunk boundary is a decision about coarse against fine. A new ^report(85) section after Figure 8 and Table 9: zoom into the best two re-sorts (inductive and cartesian) in their best configuration with sticky ancestors, and vary the level below which subtrees are arrays.</b> Figure 8 and Table 9 have no arrays: every element is a leaf, with its own merge cells at every level above (15-30 DCG nodes per element, Figure 7). Plan: (1) array leaves: gaps below the array level K are not binary nodes; each run between gaps at K or above is one leaf, an array of ~2^K elements, sorted in one step by arraySort (Adapton/fumola#152); (2) chunked merges: sorted streams as lazy lists of arrays, cut where an element's level reaches K (content-defined, the same rule on the output), each merge step taking and giving a chunk, named by the pair of chunk boundaries compared; K from 0 to ~10 (~1k elements a node), sticky level K+3. Measure at every position of 1,000 (and 10,000 if chunking affords it): DCG nodes per element from scratch; repair work (evaluations) best, mean and worst; and elements touched, so a 1,000-element re-sort is not counted as one unit. A figure and a table.",
-   "added": "2026-12-07",
-   "opened": "2026-12-07T11:45-07:00",
-   "status": "open",
-   "tags": [],
-   "chips": [
-    "fumola",
-    "report"
-   ],
-   "source": "Matthew, 2026-12-07: \"let's also add another experiment to report 85 --- a section after Figure 8 and Table 9 that zooms into the best two (Cartesian and inductive), for their best configurations (using sticky level 3 or 4, depending on what you think), and, then vary the level for sub-trees to be arrays. My understanding is that the data in Figure 8 and Table 9 represents no arrays at the leaves (thus we have a high node to element ratio). Let's dig into this, so we can present a potentially more practical approach (having each node correspond to work for multiple input elements, perhaps even up to 1k or so)\" Then: \"the challenge for this approach is getting coarse grained DCGs to be stable for small changes (let's call it granularity control, or another name if you think of a better one) --- we have coarse and fine-grained DCGs, and we want to compare them.\" \"yeah, chunking is another good term for this\" \"but the chunks represent decisions about coarse vs fine-grained DCGs\"",
-   "progress": "2026-12-07 11:45: minted; next after pinball's first build check (^ticket(994)). 2026-12-07 13:59: first half done: chunks at the leaves (Fumola bfca541, reduceChunked_/chunkedMergeSort_), swept K 0-10 at 1,000 elements, 100 positions + root, both sorts, 1,800 repairs all right; ^report(85) section 10 1/2 with Figure 9 and Table 10 (71db48e), citing Chen/Dunfield/Acar PLDI 2012 and Chen/Acar/Tangwongsan ICFP 2014 (probabilistic chunking = our symbol-level rule, B = 2^K). Next: chunked lazy lists (arrays in cons cells, merges a chunk at a time, output cut by the same symbol rule).",
-   "log": [
-    {
-     "at": "2026-12-07T10:52-07:00",
-     "from": "matthew",
-     "chars": 598,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T10:53-07:00",
-     "from": "matthew",
-     "chars": 247,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T10:53-07:00",
-     "from": "matthew",
-     "chars": 44,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T10:53-07:00",
-     "from": "matthew",
-     "chars": 68,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-07T10:57-07:00",
-     "from": "matthew",
-     "chars": 222,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "added": "2026-12-07",
    "opened": "2026-12-07T13:47-07:00",
    "status": "open",
@@ -31941,6 +31889,16 @@
  "current_ticket": 994,
  "current_note": "06:06: ^ticket(990): ^report(85) on sequences after level trees; hazeljs CI running",
  "closed_tickets": [
+  {
+   "id": 996,
+   "area": "^report(85): granularity control (chunking): coarse against fine-grained DCGs for the best two sorts with sticky ancestors; array leaves and chunked merges up to ~1k elements a node",
+   "added": "2026-12-07",
+   "text": "Granularity control (Matthew's name; chunking too): the challenge is getting coarse-grained DCGs to be stable for small changes; each chunk boundary is a decision about coarse against fine. A new ^report(85) section after Figure 8 and Table 9: zoom into the best two re-sorts (inductive and cartesian) in their best configuration with sticky ancestors, and vary the level below which subtrees are arrays.",
+   "source": "Matthew, 2026-12-07: \"let's also add another experiment to report 85 --- a section after Figure 8 and Table 9 that…",
+   "status": "done",
+   "closed": "2026-12-07",
+   "outcome": "Granularity control done: chunks at the leaves and chunk streams; the K=10 wrong repairs were the sweep's (first chunk never searched), fixed with a head pointer; leaf sorts…"
+  },
   {
    "id": 998,
    "area": "Gnome Dig as a user-defined livelit on a hazel.org slide, after pinball: state aside against state in the AST",
@@ -40189,7 +40147,6 @@
   990,
   992,
   994,
-  996,
   997,
   999,
   995,
