@@ -422,7 +422,7 @@
     "bug"
    ],
    "source": "Matthew, 2026-12-07: \"mint and enqueue for after Fumola experiment: bug report in Gnome world. 0.474 --- the ground is dark when I dig too deep.\" (with a screenshot)",
-   "progress": "2026-12-07: minted; queued after ^ticket(990)'s Fumola experiment.",
+   "progress": "2026-12-07: minted; queued after ^ticket(990)'s Fumola experiment. 2026-12-07 17:55: FOUND, blocked on Matthew (a look to choose). Reproduced locally (8143, 0.0.474, ?dark=act): gnome dug 3 m down at column 12; brightness by tile beside him 69-76 at his row, 24-37 four tiles away, 16 (black) two rows deeper except the lantern's circle and his dug column. Cause: the dark layer's depth rule, opacity min(0.9, depth/6) under each column's top (top = min(top, surf0)), lights = lantern r 6.5, lamps, uncollected items r 3.5, cave lights; unchanged since 0.0.76 (6c5db0f, 2026-11-23); Hazel's draw/Dark.hz (0.0.190) is the same rule. Not a port regression. Options: start the dark lower (e.g. depth-3 over 8), light dug cells open to the sky (shafts), or give rooms and ladders lamps.",
    "log": [
     {
      "at": "2026-12-07T06:30-07:00",
@@ -31584,6 +31584,44 @@
      "model": "claude-opus-5-5",
      "effort": "medium",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T17:13-07:00",
+     "from": "claude",
+     "chars": 2886,
+     "asks": false,
+     "words": 507,
+     "read_s": 128,
+     "listen_s": 190,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T17:14-07:00",
+     "from": "matthew",
+     "chars": 12,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T17:14-07:00",
+     "from": "matthew",
+     "chars": 9,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T17:14-07:00",
+     "from": "claude",
+     "chars": 1394,
+     "asks": false,
+     "words": 243,
+     "read_s": 61,
+     "listen_s": 91,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -40170,8 +40208,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9380,
-  "words": 2176476,
+  "replies": 9381,
+  "words": 2176604,
   "read_hours_est": 152.4,
   "listen_hours_est": 226.7,
   "read_s_avg": 58,
@@ -40603,9 +40641,9 @@
     "chars": 242484
    },
    "2026-12-07": {
-    "replies": 239,
-    "words": 51796,
-    "chars": 303956
+    "replies": 240,
+    "words": 51924,
+    "chars": 304691
    }
   }
  },
