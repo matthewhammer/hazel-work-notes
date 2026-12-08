@@ -1,5 +1,48 @@
 [
  {
+  "id": 991,
+  "area": "Gnome world 0.0.474: the ground is dark when the gnome digs too deep",
+  "text": "<b>Bug, from Matthew's screenshot of matthewhammer.org/hazeljs-examples/world/ at 0.0.474 (2026-12-07 06:28): with the gnome 3 m down, the ground below the land is drawn nearly black everywhere but a column round the gnome (the ladders and dug rooms faint, gems dim); the HUD reads 'underfoot: soil: soft and dark'.</b> Find which layer darkens it (the dark layer's depth, the lantern's light, or a drawing ported to Hazel since 0.0.457) and when it began.",
+  "added": "2026-12-07",
+  "opened": "2026-12-07T06:32-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "Gnome world",
+   "hazeljs-examples",
+   "bug"
+  ],
+  "source": "Matthew, 2026-12-07: \"mint and enqueue for after Fumola experiment: bug report in Gnome world. 0.474 --- the ground is dark when I dig too deep.\" (with a screenshot)",
+  "progress": "2026-12-07: minted; queued after ^ticket(990)'s Fumola experiment. 2026-12-07 17:55: FOUND, blocked on Matthew (a look to choose). Reproduced locally (8143, 0.0.474, ?dark=act): gnome dug 3 m down at column 12; brightness by tile beside him 69-76 at his row, 24-37 four tiles away, 16 (black) two rows deeper except the lantern's circle and his dug column. Cause: the dark layer's depth rule, opacity min(0.9, depth/6) under each column's top (top = min(top, surf0)), lights = lantern r 6.5, lamps, uncollected items r 3.5, cave lights; unchanged since 0.0.76 (6c5db0f, 2026-11-23); Hazel's draw/Dark.hz (0.0.190) is the same rule. Not a port regression. Options: start the dark lower (e.g. depth-3 over 8), light dug cells open to the sky (shafts), or give rooms and ladders lamps. 2026-12-07 18:45: Matthew chose \"Start dark deeper\". 0.0.475 (7a48b51): clear for two rows under a column's top, then an eighth a row to 0.9 (was a sixth from the top). Page 3 m down: four tiles from the gnome 53-58 (was 24-37), a row deeper 41-50 (was 15-24); Hazel and JS the same pixels. Pushed; checks running.",
+  "log": [
+   {
+    "at": "2026-12-07T06:30-07:00",
+    "from": "matthew",
+    "chars": 125,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T06:30-07:00",
+    "from": "matthew",
+    "chars": 104,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-07",
+  "closed_at": "2026-12-07T18:30-07:00",
+  "outcome": "Dark ground: by design since 0.0.76 (a sixth a row under a column's top); Matthew chose to start it deeper: 0.0.475 (7a48b51) clear two rows, then an eighth a row to 0.9, in app.js and Dark.hz; 72 checks green, live on matthewhammer.org",
+  "metrics": {
+   "open_minutes": 718,
+   "matthew_messages": 2,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 229,
+   "tokens_est": 57,
+   "sync_minutes_est": 0.0
+  }
+ },
+ {
   "id": 999,
   "added": "2026-12-07",
   "opened": "2026-12-07T16:39-07:00",
