@@ -422,7 +422,7 @@
     "bug"
    ],
    "source": "Matthew, 2026-12-07: \"mint and enqueue for after Fumola experiment: bug report in Gnome world. 0.474 --- the ground is dark when I dig too deep.\" (with a screenshot)",
-   "progress": "2026-12-07: minted; queued after ^ticket(990)'s Fumola experiment. 2026-12-07 17:55: FOUND, blocked on Matthew (a look to choose). Reproduced locally (8143, 0.0.474, ?dark=act): gnome dug 3 m down at column 12; brightness by tile beside him 69-76 at his row, 24-37 four tiles away, 16 (black) two rows deeper except the lantern's circle and his dug column. Cause: the dark layer's depth rule, opacity min(0.9, depth/6) under each column's top (top = min(top, surf0)), lights = lantern r 6.5, lamps, uncollected items r 3.5, cave lights; unchanged since 0.0.76 (6c5db0f, 2026-11-23); Hazel's draw/Dark.hz (0.0.190) is the same rule. Not a port regression. Options: start the dark lower (e.g. depth-3 over 8), light dug cells open to the sky (shafts), or give rooms and ladders lamps.",
+   "progress": "2026-12-07: minted; queued after ^ticket(990)'s Fumola experiment. 2026-12-07 17:55: FOUND, blocked on Matthew (a look to choose). Reproduced locally (8143, 0.0.474, ?dark=act): gnome dug 3 m down at column 12; brightness by tile beside him 69-76 at his row, 24-37 four tiles away, 16 (black) two rows deeper except the lantern's circle and his dug column. Cause: the dark layer's depth rule, opacity min(0.9, depth/6) under each column's top (top = min(top, surf0)), lights = lantern r 6.5, lamps, uncollected items r 3.5, cave lights; unchanged since 0.0.76 (6c5db0f, 2026-11-23); Hazel's draw/Dark.hz (0.0.190) is the same rule. Not a port regression. Options: start the dark lower (e.g. depth-3 over 8), light dug cells open to the sky (shafts), or give rooms and ladders lamps. 2026-12-07 18:45: Matthew chose \"Start dark deeper\". 0.0.475 (7a48b51): clear for two rows under a column's top, then an eighth a row to 0.9 (was a sixth from the top). Page 3 m down: four tiles from the gnome 53-58 (was 24-37), a row deeper 41-50 (was 15-24); Hazel and JS the same pixels. Pushed; checks running.",
    "log": [
     {
      "at": "2026-12-07T06:30-07:00",
@@ -31698,6 +31698,18 @@
      "model": "claude-opus-5-5",
      "effort": "medium",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-07T18:12-07:00",
+     "from": "claude",
+     "chars": 1024,
+     "asks": false,
+     "words": 174,
+     "read_s": 44,
+     "listen_s": 65,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -40211,8 +40223,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9384,
-  "words": 2177788,
+  "replies": 9385,
+  "words": 2177836,
   "read_hours_est": 152.5,
   "listen_hours_est": 226.9,
   "read_s_avg": 59,
@@ -40644,9 +40656,9 @@
     "chars": 242484
    },
    "2026-12-07": {
-    "replies": 243,
-    "words": 53108,
-    "chars": 311622
+    "replies": 244,
+    "words": 53156,
+    "chars": 311892
    }
   }
  },
