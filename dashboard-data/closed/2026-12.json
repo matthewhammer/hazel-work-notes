@@ -1,5 +1,151 @@
 [
  {
+  "id": 995,
+  "area": "^report(85) figure 8: the balanced sorts' repairs, with and without sticky ancestors (a length the repair keeps cheap)",
+  "text": "<b>Add the balanced sorts (balanced, balanced-cartesian, balanced-treap) to ^report(85)'s repair measurement (tools/repair-sweep.py, figure 8, table 9), with and without sticky ancestors.</b> Today they take the input's length as an argument fixed when built, so a repair cannot run them; give them the length from the input as a size memoized at each level-tree node (through reduce_, like the merges), so a removal changes O(log n) size cells, and let the balanced cut read sizes from there. Expected: sticky gaps become the cuts and no removal takes one, so the worst removal stays flat, with recursion shallower than the tree's. Two-run-diff numbers already in Table 8: at 1,000, root removal 2,611 -> 41 (balanced), 2,171 -> 52 (balanced-cartesian), 4,419 -> 159 (balanced treap).",
+  "added": "2026-12-07",
+  "opened": "2026-12-07T11:05-07:00",
+  "status": "done",
+  "tags": [],
+  "chips": [
+   "fumola",
+   "report"
+  ],
+  "source": "Matthew, 2026-12-07: \"For figure 8's data --- what is the role of balancing? Did we do any variations that have that extra balance step? ... I'm curious about sticky nodes + balancing\". Then, offered now or after pinball: \"Pinball first\", \"save the other work as a minted ticket and do later.\"",
+  "progress": "2026-12-07 11:05: minted; queued after ^ticket(994) (pinball).",
+  "log": [
+   {
+    "at": "2026-12-07T10:42-07:00",
+    "from": "matthew",
+    "chars": 116,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:42-07:00",
+    "from": "matthew",
+    "chars": 42,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:42-07:00",
+    "from": "claude",
+    "chars": 768,
+    "asks": true,
+    "words": 125,
+    "read_s": 32,
+    "listen_s": 47,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:43-07:00",
+    "from": "matthew",
+    "chars": 13,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:43-07:00",
+    "from": "matthew",
+    "chars": 52,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:43-07:00",
+    "from": "claude",
+    "chars": 153,
+    "asks": false,
+    "words": 26,
+    "read_s": 7,
+    "listen_s": 10,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:43-07:00",
+    "from": "claude",
+    "chars": 154,
+    "asks": false,
+    "words": 23,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:44-07:00",
+    "from": "matthew",
+    "chars": 116,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:44-07:00",
+    "from": "matthew",
+    "chars": 33,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:44-07:00",
+    "from": "claude",
+    "chars": 224,
+    "asks": false,
+    "words": 35,
+    "read_s": 9,
+    "listen_s": 13,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:45-07:00",
+    "from": "matthew",
+    "chars": 96,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-07T10:45-07:00",
+    "from": "claude",
+    "chars": 136,
+    "asks": false,
+    "words": 23,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-07",
+  "closed_at": "2026-12-07T19:59-07:00",
+  "outcome": "Balanced sorts repaired via levelTree.treeSize (Fumola f36778b); 11,100 repairs 0 wrong; at 1,000 worst w/o sticky 2,242 (balanced-cartesian) vs inductive 3,612, mean 125 vs 74; sticky worst ~flat (334 -> 385) but above level-tree sorts' 287; report 85 Figure 8 / Table 9 seven sorts, live (site ffd088b4)",
+  "metrics": {
+   "open_minutes": 534,
+   "matthew_messages": 7,
+   "questions_to_matthew": 1,
+   "chars_exchanged": 1903,
+   "tokens_est": 475,
+   "sync_minutes_est": 3.0,
+   "replies": 5,
+   "claude_words": 232,
+   "read_minutes_est": 1.0,
+   "listen_minutes_est": 1.5,
+   "read_s_avg": 12,
+   "listen_s_avg": 18,
+   "models": {
+    "Opus 5.5 · Medium": 1.0
+   }
+  }
+ },
+ {
   "id": 991,
   "area": "Gnome world 0.0.474: the ground is dark when the gnome digs too deep",
   "text": "<b>Bug, from Matthew's screenshot of matthewhammer.org/hazeljs-examples/world/ at 0.0.474 (2026-12-07 06:28): with the gnome 3 m down, the ground below the land is drawn nearly black everywhere but a column round the gnome (the ladders and dug rooms faint, gems dim); the HUD reads 'underfoot: soil: soft and dark'.</b> Find which layer darkens it (the dark layer's depth, the lantern's light, or a drawing ported to Hazel since 0.0.457) and when it began.",
