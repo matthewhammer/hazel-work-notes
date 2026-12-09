@@ -35130,6 +35130,25 @@
      "model": "claude-opus-5-5",
      "effort": "medium",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-09T12:35-07:00",
+     "from": "matthew",
+     "chars": 8,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-09T12:35-07:00",
+     "from": "claude",
+     "chars": 277,
+     "asks": false,
+     "words": 50,
+     "read_s": 13,
+     "listen_s": 19,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
     }
    ],
    "progress": "12-09 09:23: boundary steps 1-3 timed in one job (step 3, a switch on a tuple unbuilt: within noise); go/no-go: the runtime as Wasm 1.46-1.63× native; linking probe: Wasm-to-Wasm calls slower than host calls (the work is in the operations); direct reads of a fixed layout 15× faster for element+field. 12-08 14:51: M4 mixed mode done (exp/1004-wasm): compiled bodies run inside the interpreter (fumola_semantics::vm_jit hook), uncovered forms handed back. Report 87's own bench, 39 configurations paired, counts agree, 0 wrong: repair 1.0-9.4x faster (fine grain graph-bound, coarse most), first run 2-4x, plain sort ~13x; compile 65-89 ms per run. Crossover vs Fumola's own sort moves later compiled (10k K=6: 2 -> 9 edits); never vs native yet. Report 87 section 4.6 rewritten + Q and A (live). Draft reply for Carroll: hazel-work-notes/drafts/2026-12-08-carroll-wasm-timing-reply.md. Next: profile where the compiled repair's time goes (graph vs value crossings). 12-08 13:28: M2 and M3 done on GitHub, every answer agreeing with the interpreter. Tail calls as Wasm return_call (aed6184). M3, a chunked sort of 8,192 elements on the graph: repair 11-23x faster compiled (best 3.4 ms against ~200 ms interpreted), build 4-22x. Published as ^report(87) section 4.6 (live). The JIT job now fails when its tests fail (064f121, pipefail; it had reported success on a compile error). Next: the report 87 bench itself compiled; the host's array ops copy. 12-08 13:00: M0 and M1 verified on GitHub, every value agreeing with the interpreter: fib(24) 443 ms interpreted against 3.9 ms compiled (114x, wasmtime's compile included); tail-call sum 14x; plain merge sort of 2,000 8.1x after passing primitive arguments directly (4.3x before). M2 (the graph: named thunks, cells, force and repair protocol driven by the runtime) compiles; its run traps inside the compiled thunk, cause being read (dc463dd prints the error chain). hazelgrove's Actions queue has stopped (nothing in progress), so #3010's deploy and the pinball bisect wait. 12-08 12:42: started 12:18 (timed against the 10-15 h estimate). Design docs/wasm-compiler.md on Adapton/fumola exp/1004-wasm (82b0621): thunks stay as they are; a cache miss runs a compiled body if there is one; graph ops as imports. M0 crate fumola_jit (1687591): numbers, if, let, recursive functions to WAT; compiles locally; wasmtime runs on GitHub (jit.yml). Next M1: tagged values (small Nat inline, else a handle to a runtime Value), tuples, arrays, prims, the plain merge sort. ",
