@@ -411,13 +411,22 @@ def queue_badge(t):
         return ""
     return f'<br><a class="badge queued" href="#queue" title="number {QPOS[t["id"]]} in the work queue">queued</a>'
 
+# (2026-12-09, Matthew: "each ticket leads with notes about how our current tickets relate to a deeper design
+# exploration"; "in a way that the reader can understand") a ticket's `lead`: plain words on how it serves the bigger
+# explorations for Hazel, shown before the ticket's own text wherever that text is shown in full
+def lead_html(t, on=None):
+    if not t.get("lead"):
+        return ""
+    body = linkify(t["lead"], on=on) if on else linkify(t["lead"])
+    return f'<div class="lead"><b>Bigger picture.</b> {body}</div>'
+
 # Our tickets: data.json's next_ticket is never reused, so a number names one
 # ticket for good, open or closed.
 ticket_rows = "\n".join(
     f'<tr id="ticket-{t["id"]}" data-about="{" ".join(about(t))}"{" class=\"current\"" if t is CURRENT else ""}>{num_cell(t)}'
     f'<td>{e(t.get("area", ""))}{"<br><span class=\"badge\">current</span>" + (" " + hand() if WAITING else "") if t is CURRENT else ""}'
     f'{queue_badge(t)}{tag_chips(t)}{about_chips(t)}</td>'
-    f'<td>{linkify(t["text"])}</td><td>{from_cell(t)}</td></tr>'
+    f'<td>{lead_html(t)}{linkify(t["text"])}</td><td>{from_cell(t)}</td></tr>'
     for t in TICKETS)
 
 def elapsed(minutes):
@@ -441,6 +450,7 @@ if CURRENT:
 <div class="current-box">
 <p class="note">{e(t.get("area", ""))} · from {from_cell(t)}{tag_chips(t, " ")}</p>
 {since_line}
+{lead_html(t)}
 <p>{linkify(t["text"])}</p>
 {f'<p><b>Now:</b> {linkify(note)}</p>' if note else ""}
 </div>
@@ -452,17 +462,22 @@ if CURRENT:
 # by its nature (what loads Hazel and switches it, the device's raw events, sound out, files)
 SHARE_FILE = os.path.expanduser("~/hazeljs-examples-ports/world/hazel-share.json")
 SHARE_CATS = [("rules", "🧠 the rules"), ("update", "🔁 applying the game's rules, and the updates"), ("bot", "🏃 the speed run's bot"), ("drawing", "🎨 the drawing"), ("making", "🌍 making the world"),
-              ("hud", "🖼️ the HUD"), ("input", "🎮 input: keys, pad, touch"), ("rides", "🐇 the rides and toggles"), ("sound", "🔊 sound, music and voice"), ("menus", "🪟 menus and the window"),
-              ("files", "📂 loading and files"), ("tour", "🗺️ the tour, agenda, about"), ("checks", "💾 saves and checks"), ("helpers", "🧩 small game helpers"), ("data", "📋 constants: the game's tables"), ("state", "🗄️ the page's state"),
-              ("switches", "🎚️ the Hazel/JS switches"), ("machinery", "⚙️ starting Hazel"), ("page", "🖱️ the page's other odds"), ("glue", "🔌 calling Hazel: the glue")]
+              ("hud", "🖼️ the HUD"), ("input", "🎮 input: what a press means"), ("rides", "🐇 the rides and toggles"), ("sound", "🔊 sound: what to play and say"), ("menus", "🪟 menus: what is in them"),
+              ("files", "📂 loading and files"), ("tour", "🗺️ the tour, agenda, about: their script"), ("checks", "💾 saves and checks"), ("helpers", "🧩 small game helpers"), ("data", "📋 constants: the game's tables"), ("state", "🗄️ the page's state"),
+              ("switches", "🎚️ the Hazel/JS switches"), ("machinery", "⚙️ starting Hazel"), ("page", "🖱️ the page's other odds"), ("glue", "🔌 calling Hazel: the glue"),
+              ("update:browser", "🌐 the browser's frame loop and its clock"), ("input:browser", "🌐 the browser's input: the pad, touches, the buttons"), ("sound:browser", "🌐 the browser's sound: speaking"),
+              ("menus:browser", "🌐 the browser's window: elements, full screen, viewport"), ("tour:browser", "🌐 the browser's tour: its panel, the agenda's box")]   # (2026-12-05, ^ticket(974): each category's half Hazel cannot reach)
 # (Matthew, 2026-12-03, of the rows "we've discussed will not be ported": saves and checks, files, switching from JS to Hazel; with starting
 # Hazel and calling Hazel) the parts meant to stay JavaScript: last, just above the whole, blue, their bars filled from the right, as in the game's bubble
-STAY_JS = ["state", "files", "checks", "switches", "machinery", "glue"]   # (and the state, apart from the constants: Matthew, 12-03, "divide this row into two")
+STAY_JS = ["update:browser", "input:browser", "sound:browser", "menus:browser", "tour:browser", "state", "files", "checks", "switches", "machinery", "glue"]   # (and the state, apart from the constants: Matthew, 12-03, "divide this row into two")
 SHARE_NATURE = {"machinery": "stays JavaScript: it loads and compiles Hazel", "glue": "stays JavaScript: how the page calls Hazel; compressed and redesigned at the fixed point (#946)",
                 "switches": "stays JavaScript: switching each part between JavaScript and Hazel", "checks": "stays JavaScript: saves are out of scope for now (a livelit's own, TBD); the checks referee the twins",
-                "input": "the device's raw listeners stay JavaScript; what each input means to Hazel (#942)", "sound": "audio out stays JavaScript; the music as data and its choice to Hazel (#943, #944)",
-                "files": "stays JavaScript: fetch and files", "menus": "DOM work: can be Hazel through host calls", "rides": "game logic: to Hazel with the input routing (#942)", "data": "to Hazel: one precompiled data part (#937)", "state": "stays JavaScript: the world's and the run's records, the tile arrays, the caches, the settings",
-                "helpers": "to Hazel (#936)", "tour": "to Hazel (#938)", "hud": "most already Hazel (draw/Hud.hz)"}
+                "input": "what each input means: to Hazel (#980; #942)", "sound": "what to play and say: to Hazel (#981; #943, #944)",
+                "input:browser": "stays JavaScript: reading the gamepad, touch events, the on-screen buttons' elements", "sound:browser": "stays JavaScript: speaking (speech) and playing",
+                "menus:browser": "stays JavaScript: the page's elements, full screen, the viewport", "tour:browser": "stays JavaScript: the tour's panel and the agenda's box", "update:browser": "stays JavaScript: the browser's frame loop and its clock",
+                "update": "to Hazel: the cat level's and dreams' steps (#976)", "making": "to Hazel: placing the dreams' and Halloween's things (#977)", "bot": "to Hazel: the level runs (#978)", "drawing": "to Hazel: the cat level's and dreams' drawing (#975, #908)",
+                "files": "stays JavaScript: fetch and files", "menus": "to Hazel (#982)", "rides": "game logic: to Hazel (#979; #942)", "data": "to Hazel: one precompiled data part (#937)", "state": "stays JavaScript: the world's and the run's records, the tile arrays, the caches, the settings",
+                "helpers": "to Hazel (#936)", "tour": "the script: to Hazel (#982)", "hud": "most already Hazel (draw/Hud.hz)"}
 def share_section_html():
     share_section = ""
     try:
@@ -716,6 +731,7 @@ page = f"""<!doctype html>
   /* six columns of sentences: scroll sideways before they squeeze to a word a line */
   table.repos {{ min-width: 56rem; }}
   .good {{ color: var(--good); }} .bad {{ color: var(--bad); }} .wait {{ color: var(--wait); }}
+  .lead {{ margin: 0 0 6px; padding: 4px 8px; border-left: 3px solid var(--good); background: color-mix(in srgb, var(--good) 8%, transparent); }}
   .current-box {{ max-width: 1200px; box-sizing: border-box; padding: 4px 16px; border: 1px solid var(--good); border-left-width: 4px; border-radius: 4px; }}
   .waiting {{ display: inline-block; margin-left: 0.3em; padding: 0.05em 0.4em; border: 3px solid CanvasText; border-radius: 999px; background: Canvas; color: CanvasText; font-weight: 800; line-height: 1.25; vertical-align: 0.05em; white-space: nowrap; }}
   h2 .waiting {{ font-size: 0.85em; }}
@@ -1072,7 +1088,7 @@ def closed_rows(page):
         f'<td class="status"><span class="{STATUS_CLASS.get(t["status"], "")}">{e(t["status"])}</span><br>'
         f'<span class="note">{e(t["closed"])}</span></td>'
         f'<td>{outcome_cell(t, page)}</td>'
-        f'<td>{linkify(t["text"], on=page)}'
+        f'<td>{lead_html(t, on=page)}{linkify(t["text"], on=page)}'
         f'{"<br><span class=" + chr(34) + "note" + chr(34) + ">from " + from_cell(t, on=page) + "</span>" if t.get("source") else ""}</td></tr>'
         for t in sorted(CLOSED, key=lambda t: (t["closed"], t["id"]), reverse=True) if CLOSED_PAGE[t["id"]] == page)
 # (each closed page's line of months: this month's page, then each earlier month's, newest first, with how many each holds)

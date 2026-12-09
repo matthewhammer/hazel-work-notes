@@ -6,6 +6,8 @@ Each version lists the dashboard's features as of that version. The newest versi
 
 Changes since 0.0.4, for the next version.
 
+- **A "Bigger picture" lead on tickets** (2026-12-09, Matthew: "each ticket leads with notes about how our current tickets relate to a deeper design exploration"; "in a way that the reader can understand"). A ticket's `lead` in data.json shows first, in a marked box, wherever its full text is shown: the ticket list, the current-ticket box and the closed pages. Every queued ticket has one, pointing to the hub, ^ticket(1005).
+
 ## 0.0.4 (2026-10-23)
 
 Released at Matthew's word (2026-10-23: "Please release a new dashboard version with all unreleased features --- later, in about an hour"), ^ticket(575).
