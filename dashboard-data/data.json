@@ -34315,7 +34315,7 @@
  ],
  "next_ticket": 1006,
  "current_ticket": 1004,
- "current_note": "07:33: Go/no-go for one representation (^ticket(1005)): Fumola's runtime compiled to Wasm runs 1.46-1.63× slower than native on ^report(87)'s bench, every count the same (run 48321321651). Estimate: linking alone is a modest gain, about cancelled by the slower runtime; the clear gain needs compiled code to read hot values directly too. Also running: ^report(87)'s whole dataset in one job, for Matthew's reorganization (one question per subsection, crossover plots as in the 2017 Adapton talk); a code page with margin notes is built.",
+ "current_note": "08:04: The linking probe (run 48330227804) changes the plan for ^ticket(1005): Wasm-to-Wasm calls into the runtime were 11-13% SLOWER than today's host calls for element, field and push; a host call costs only 2-4 ns, the time is the operations' own work (reference counts, a slot per result, the persistent vector), which runs 1.3-1.8× slower as Wasm. So linking with compiled code reading nothing directly loses; a gain needs compiled code reading fixed layouts directly. A decision for Matthew. ^report(87)'s reorganization is built and waits for its one-job dataset (~08:45).",
  "closed_tickets": [
   {
    "id": 995,
