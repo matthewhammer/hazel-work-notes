@@ -34346,7 +34346,7 @@
  ],
  "next_ticket": 1006,
  "current_ticket": 1004,
- "current_note": "08:04: The linking probe (run 48330227804) changes the plan for ^ticket(1005): Wasm-to-Wasm calls into the runtime were 11-13% SLOWER than today's host calls for element, field and push; a host call costs only 2-4 ns, the time is the operations' own work (reference counts, a slot per result, the persistent vector), which runs 1.3-1.8× slower as Wasm. So linking with compiled code reading nothing directly loses; a gain needs compiled code reading fixed layouts directly. A decision for Matthew. ^report(87)'s reorganization is built and waits for its one-job dataset (~08:45).",
+ "current_note": "08:34: ^report(87) reorganized as Matthew asked: section 3, Experimental results, one question per subsection, from one dataset (run 48322422956: 39 configurations interpreted and compiled, 7,254 repairs, every count agreeing, none wrong); a code page with margin notes; crossover plots after the 2017 Adapton talk; earlier results in Appendix C. Findings: compiled is faster everywhere (a repair 1.1-14.8×); compiled, the graph pays for itself within 3 edits at its best level; Rust's sort still beats one repair. Publishing (the site's deploy is slow). Open for Matthew: the linking probe found Wasm-to-Wasm calls 11-13% slower than host calls (the work is in the operations, not the call); next would be a probe of direct reads from a fixed layout.",
  "closed_tickets": [
   {
    "id": 995,
@@ -42714,7 +42714,7 @@
   },
   "since": "2026-08-27",
   "replies": 9515,
-  "words": 2200097,
+  "words": 2200143,
   "read_hours_est": 154.1,
   "listen_hours_est": 229.2,
   "read_s_avg": 58,
@@ -43157,8 +43157,8 @@
    },
    "2026-12-09": {
     "replies": 13,
-    "words": 3244,
-    "chars": 18929
+    "words": 3290,
+    "chars": 19194
    }
   }
  },
