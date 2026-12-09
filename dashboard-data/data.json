@@ -34981,7 +34981,7 @@
  ],
  "next_ticket": 1006,
  "current_ticket": 1004,
- "current_note": "10:31: The monolithic Wasm MVP works (run 48358258550): the runtime as Wasm and all 51 compiled bodies linked into one module (wasm-merge), every count agreeing. As the probes predicted, repairs are 0.78-0.88× today's speed (the runtime's own work, now Wasm, is ~1.5× slower); the plain sort gains (1.13× at 10,000); small first runs gain from compiling ahead of time. Next rung: fixed layouts so the direct calls become loads. ^report(87) retitled, read through, old appendix dropped, section 3.7 added. Its larger-size dataset (to 200,000) is due ~12:45.",
+ "current_note": "10:41: Matthew found the output walk: every 'repair' in ^report(87)'s section 4 included reading the whole output into an array (linear in n), so repairs scaled like the input and 'never' could not turn. Fixed his way: an output level tree over the sorted stream (levelTree.chunkStreamTree, 775413e), demanded at its root, so demanding is incremental too; the read-out is timed apart. Both jobs rerun on it: the monolith at 500 to 100,000 (~12:15) and the full dataset to 200,000 (~13:30). Then report 87's section 4 and 3.7 get the new numbers; rung 3 (direct handles) after.",
  "closed_tickets": [
   {
    "id": 995,
