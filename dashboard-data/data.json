@@ -1424,7 +1424,8 @@
      "effort": "high",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "^report(85) designs sequences for Hazel with random access, split and merge in less than linear time: the core of cached data structures (thread B). They also serve the boundary (thread A): a sequence whose leaves are JavaScript arrays crosses to a page with no copy."
   },
   {
    "id": 923,
@@ -1461,7 +1462,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "^report(79) asks what types and modules our compiled Hazel needs. Types are what let a compiler pick a native representation safely (the boundary (thread A)), and what a cache's keys can rely on (cached data structures (thread B))."
   },
   {
    "id": 917,
@@ -1505,7 +1507,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "^report(77) maps Gnome world's Hazel and the JavaScript around it: our largest program for measuring the boundary (thread A), in the model-view-update shape that a DCG for Hazel (thread C) would make incremental."
   },
   {
    "id": 915,
@@ -10561,7 +10564,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A tracking ticket for merge day; its link to ^ticket(1005) is through what it tracks, which of the PRs carrying the explorations have landed."
   },
   {
    "id": 664,
@@ -10780,7 +10784,8 @@
      "note": "from the transcripts"
     }
    ],
-   "waiting": "Your answers to the agenda's questions for Wednesday's meeting with Cyrus (you said this morning you had some)."
+   "waiting": "Your answers to the agenda's questions for Wednesday's meeting with Cyrus (you said this morning you had some).",
+   "lead": "The list of tickets to work through with Cyrus: how ^ticket(1005)'s questions get the team's attention and decisions."
   },
   {
    "id": 665,
@@ -10898,7 +10903,8 @@
      "note": "from the transcripts"
     }
    ],
-   "waiting": null
+   "waiting": null,
+   "lead": "Undo in O(log n) needs the editor's history to share structure between versions: a persistent, cached data structure (cached data structures (thread B)), the same tool a DCG uses to keep earlier results (a DCG for Hazel (thread C))."
   },
   {
    "id": 666,
@@ -11985,7 +11991,8 @@
      "note": "from the transcripts"
     }
    ],
-   "url": "https://matthewhammer.org/hazel/reports/037/#worker-sharing"
+   "url": "https://matthewhammer.org/hazel/reports/037/#worker-sharing",
+   "lead": "Data sent to and from the eval worker loses its sharing. That is a cost at a boundary (the boundary (thread A)), and it breaks the caches that rely on a value's identity (cached data structures (thread B), a DCG for Hazel (thread C))."
   },
   {
    "id": 667,
@@ -12015,7 +12022,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Why #2635's evaluator takes half dev's steps tells us where the interpreter, the spec for compiled code, spends its work; its step count is the baseline any compiled or cached version is measured against (faithfulness to the interpreter (thread D))."
   },
   {
    "id": 668,
@@ -12151,7 +12159,8 @@
    ],
    "source": "Matthew, 2026-11-02, in chat, under the agenda's Hazlet item (^report(37)): \"can we add a task for you: What does it take to create a prototype npm package that other people can download and use via npm, that's documented the way that npm documents things, etc? for each discrete task, please create tickets that inter-link with each other\"; and: \"if it's possible to register our \\\"Hazlet\\\" work today under npm, I'd like to try that\"",
    "progress": " 10:36: done for 0.0.1 in ~/hazeljs: package.json (exports for require, import and types; unpkg/jsdelivr fields; files; engines node>=18; \"hazel\" field naming the commit), index.js (CJS), index.mjs (ESM default and named), hazel-lib.js. Not yet: a build script that makes it from a Hazel checkout, and where its source lives (^ticket(673)). 11-03 11:22: started. scripts/build.sh (HAZEL_CHECKOUT COMMIT [BRANCH] [PR]) builds hazel-lib.js from a commit as Hazel's Deploy does and records the commit in package.json; the Build hazel-lib.js workflow runs it on GitHub's machines and pushes a branch build/<commit> (hazeljs a0fe485). First run: #2719's new head a260518eb9 (the ms fix, ^ticket(671)), run 41692648692. 11-03 11:30: WORKS: the Build hazel-lib.js workflow built #2719's a260518eb9 on GitHub and pushed branch build/a260518eb9 (7ed242b), package.json's hazel field naming the commit, branch and PR. A release would merge that branch and publish. 11-03 14:49: used for a release: 0.0.4's hazel-lib.js came from the Build workflow (branch build/1ba138ef28), verified by the Verify workflow (same hash).",
-   "log": []
+   "log": [],
+   "lead": "The package's build is how compiled Hazel reaches other pages; what it exports is the interface where the boundary (thread A) meets a page's own code."
   },
   {
    "id": 673,
@@ -12199,7 +12208,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "The package's name and publishing are housekeeping; their link to ^ticket(1005) is that this package carries compiled Hazel to other people's pages."
   },
   {
    "id": 675,
@@ -12256,7 +12266,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Dress Up's trap room is a JavaScript game scripted in Hazel, calling back and forth many times a frame: a live example of the boundary (thread A), opened to other pages."
   },
   {
    "id": 678,
@@ -12276,7 +12287,8 @@
    ],
    "source": "Matthew, 2026-11-02, in chat: \"Once we publish hazeljs and mudu as npm packages, can we use those here? So the reader can: * see the trap room and * edit the hazel script, with tiles, etc? https://matthewhammer.org/hazel/reports/034/\"",
    "progress": "Not started. 11-03 07:31: CORRECTION found while drafting ^report(39): this ticket's text says the room keeps its rule \"while it is not ok, as the game's panel does\"; the game's code (scriptEventRun) shows the room runs its own JS instead, and the Hazel rule only runs dry for the event log.",
-   "log": []
+   "log": [],
+   "lead": "The report page wires the trap room, the tile editor and hazeljs together: a page where a JavaScript host, the editor and Hazel all meet, as the boundary (thread A) will in other apps."
   },
   {
    "id": 683,
@@ -12328,7 +12340,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Typed completion and errors in a Hazel edit box show a JavaScript developer what Hazel's types give; the same types are what a compiler relies on to choose representations (the boundary (thread A))."
   },
   {
    "id": 684,
@@ -12789,7 +12802,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A livelit whose literal is a program in a grammar's language re-runs its view on every edit; compiled views (the boundary (thread A)) and incremental re-runs (a DCG for Hazel (thread C)) are what would keep it responsive."
   },
   {
    "id": 687,
@@ -16454,7 +16468,8 @@
     "livelits",
     "hazel-jit"
    ],
-   "source": "Matthew, 2026-11-05, after the meeting with Cyrus (^ticket(664)); again 2026-11-06 for the next agenda: \"Can we have some Reason code (hazel-jit let's call this component and code for it) compile some hazel ast into a mostly-equivalent JS code and call that instead?\""
+   "source": "Matthew, 2026-11-05, after the meeting with Cyrus (^ticket(664)); again 2026-11-06 for the next agenda: \"Can we have some Reason code (hazel-jit let's call this component and code for it) compile some hazel ast into a mostly-equivalent JS code and call that instead?\"",
+   "lead": "Compiling a livelit's view to JavaScript is where hazel-jit began: the interpreter keeps the program, compiled code runs its hot functions, and the boundary (thread A) is where the time went."
   },
   {
    "id": 695,
@@ -16561,7 +16576,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Linking hazeljs from Hazel's README makes the package, how compiled Hazel reaches other people's pages, visible to the team (^ticket(1005))."
   },
   {
    "id": 697,
@@ -16931,7 +16947,8 @@
      "note": "from the transcripts"
     }
    ],
-   "waiting": "Matthew's read of ^report(43) and ^report(44)"
+   "waiting": "Matthew's read of ^report(43) and ^report(44)",
+   "lead": "The MUDU report explains scripting a JavaScript game in Hazel, where every script call crosses between the two: a reader's view of the boundary (thread A)."
   },
   {
    "id": 700,
@@ -16974,7 +16991,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Asking what the Cambridge group's tools want tells us whether a Hazel rule's values must cross to outside tools as data, and in what representation (the boundary (thread A))."
   },
   {
    "id": 701,
@@ -17033,7 +17051,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Hazel's editor inside the package means a page holds both the editor's state and compiled code; where that state lives and how it is shared is cached data structures (thread B)."
   },
   {
    "id": 702,
@@ -17092,7 +17111,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Undo in the package's editor is history that shares structure between versions (cached data structures (thread B)), as ^ticket(665) for the app."
   },
   {
    "id": 704,
@@ -17137,7 +17157,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Many listings sharing one Hazel instead of one app each: one runtime serving many compiled parts, the deployment shape the boundary (thread A) points toward."
   },
   {
    "id": 705,
@@ -17181,7 +17202,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Housekeeping: keeping the Petri example on the current package keeps one of our test pages current. Its link to ^ticket(1005) is only as a testbed."
   },
   {
    "id": 708,
@@ -17207,7 +17229,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A Petri net livelit redraws its net after each edit; compiled views (the boundary (thread A)) and redrawing only what changed (a DCG for Hazel (thread C)) are what would make that fast enough."
   },
   {
    "id": 709,
@@ -18189,7 +18212,8 @@
      "note": "from the transcripts"
     }
    ],
-   "url": "https://matthewhammer.org/hazel/reports/047/"
+   "url": "https://matthewhammer.org/hazel/reports/047/",
+   "lead": "A first-order data form, closed values without holes or closures, is the boundary (thread A) from the interpreter's side: exactly the values that could share one representation with compiled code."
   },
   {
    "id": 719,
@@ -18238,7 +18262,8 @@
     }
    ],
    "url": "https://github.com/hazelgrove/hazel/pull/2735",
-   "waiting": "Alexander's answer on #2493 (posted 11-08 09:10)"
+   "waiting": "Alexander's answer on #2493 (posted 11-08 09:10)",
+   "lead": "Alexander's pinned programs test Modules II's fixes; understanding them is part of reviewing the module system that large compiled programs will rely on (^ticket(1005))."
   },
   {
    "id": 721,
@@ -18694,7 +18719,8 @@
      "note": "from the transcripts"
     }
    ],
-   "url": ""
+   "url": "",
+   "lead": "A slider step changes a livelit's model, not the program's code, yet re-runs the syntax work. Treating it as an input is a first step toward a DCG for Hazel (thread C): recompute only what depends on what changed."
   },
   {
    "id": 729,
@@ -18732,7 +18758,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "The oracle apps are small, whole Hazel programs run through hazeljs in a page; they are test cases for compiled Hazel and the boundary (thread A). This ticket is the I Ching's own logic."
   },
   {
    "id": 731,
@@ -18749,7 +18776,8 @@
    ],
    "source": "Matthew, 2026-11-15 07:1x, in chat: \"we recently used the hazel npm package to create a demo app for petri nets. [...] I'd like to create a new repo with a similar flavor, but this time, the focus is on 'ancient oracles'. I want to formalize two oracles, each as a standalone app like the petri net one. They can share a repo, but they should otherwise be separate apps, on separate pages, etc. They share a common front page, explaining the 'series' of oracles, starting with these two: I Ching, Tarot reading. [...] Ultimately, we want the 'core logic' of these two oracles to be expressed in Hazel, and displayed next to some UI showing the interactive features (the I Ching one can reveal the lines, one by one, in a reading --- the tarot can reveal cards one by one, etc).\" His answers to my four questions (07:2x): the repo is hazeljs-oracles; tarot art is the 1909 scans plus our own SVGs; I Ching casts by coins and by yarrow stalks, with a switch; the procedure is in Hazel, the page supplies random numbers. Then: \"create tickets --- this is related to more exercising of the hazeljs npm package, so they are hazel tickets, technically. But let's have another chip for 'hazeljs example', and another chip for 'ancient-oracle'\".",
    "text": "<b>The 1909 cards, scanned, as the Tarot app's faces.</b> Pamela Colman Smith's 78 cards (1909) are in the public domain in the US (the copyright was never renewed) and in the UK and EU since 2022 (she died in 1951). Wikimedia Commons has scans of each; take them from there, check each file's licence tag, credit her and the scan's source in NOTICE, and keep the whole deck small (sized for the page, a few MB at most).",
-   "progress": ""
+   "progress": "",
+   "lead": "Content (the card art), not research. Its link to ^ticket(1005) is the app it serves: the Tarot is one of our small hazeljs programs for measuring compiled Hazel in a page (the boundary (thread A))."
   },
   {
    "id": 732,
@@ -18801,7 +18829,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Content (our own SVG deck), not research. Its link to ^ticket(1005) is the app it serves, one of our small test programs for compiled Hazel in a page."
   },
   {
    "id": 733,
@@ -18818,7 +18847,8 @@
    ],
    "source": "Matthew, 2026-11-15 07:1x, in chat: \"we recently used the hazel npm package to create a demo app for petri nets. [...] I'd like to create a new repo with a similar flavor, but this time, the focus is on 'ancient oracles'. I want to formalize two oracles, each as a standalone app like the petri net one. They can share a repo, but they should otherwise be separate apps, on separate pages, etc. They share a common front page, explaining the 'series' of oracles, starting with these two: I Ching, Tarot reading. [...] Ultimately, we want the 'core logic' of these two oracles to be expressed in Hazel, and displayed next to some UI showing the interactive features (the I Ching one can reveal the lines, one by one, in a reading --- the tarot can reveal cards one by one, etc).\" His answers to my four questions (07:2x): the repo is hazeljs-oracles; tarot art is the 1909 scans plus our own SVGs; I Ching casts by coins and by yarrow stalks, with a switch; the procedure is in Hazel, the page supplies random numbers. Then: \"create tickets --- this is related to more exercising of the hazeljs npm package, so they are hazel tickets, technically. But let's have another chip for 'hazeljs example', and another chip for 'ancient-oracle'\".",
    "text": "<b>The words of each reading, from public-domain books.</b> For the I Ching, James Legge's translation (Sacred Books of the East, vol. XVI, 1882): each hexagram's judgment and its six line texts, taken from a scan of the book (archive.org) rather than a site that sets its own terms. For the Tarot, A. E. Waite's <i>The Pictorial Key to the Tarot</i> (1910): each card's meaning, upright and reversed. Short names and keywords of our own until then.",
-   "progress": "11-17 09:5x: Matthew asked to include Mark McElroy's A Guide to Tarot Card Meanings, license permitting. The text is in dariusk/corpora (data/divination/tarot_interpretations.json), whose CC0 covers Kazemi's compiling, not McElroy's words; his page (madebymark.com) is 404 and the archived copy could not be read from here (the fetch tool refuses web.archive.org; a Node fetch was blocked). Not copied in; blocked on the license, Matthew to check the archived page or say open it in the browser."
+   "progress": "11-17 09:5x: Matthew asked to include Mark McElroy's A Guide to Tarot Card Meanings, license permitting. The text is in dariusk/corpora (data/divination/tarot_interpretations.json), whose CC0 covers Kazemi's compiling, not McElroy's words; his page (madebymark.com) is 404 and the archived copy could not be read from here (the fetch tool refuses web.archive.org; a Node fetch was blocked). Not copied in; blocked on the license, Matthew to check the archived page or say open it in the browser.",
+   "lead": "Content (the oracles' texts), not research. Its link to ^ticket(1005) is the apps it serves, our small test programs for compiled Hazel in a page."
   },
   {
    "id": 756,
@@ -18834,7 +18864,8 @@
    ],
    "source": "Matthew, 2026-11-15 11:4x, in chat, summarizing his meeting with Cyrus on Friday 11-13 at 10:00 Mountain: \"Let me summarize the meeting with Cyrus on Friday. [...] create tickets for tomorrow morning, or late tonight, after other stuff is done. items (all about hazel-jit): * we want semantic consistency with Hazel the interpreter, and to ensure that with CI, and our design decisions.\"",
    "text": "<b>What hazel-jit's code computes is what the interpreter computes,</b> for every program it compiles: the same values, the same errors (stuck terms), the same output. Ensured in CI: a check that runs a set of programs (the slides', the test suite's, the oracles') both ways and fails on any difference. And in the design decisions, written down: numbers, errors, what is not compiled. Today <code>HazelJit.re</code> says numbers \"may differ from Hazel's: allowed, for the best case\": no longer.",
-   "progress": "12:2x 11-15, groundwork while #736's CI ran (no code yet): hazel-jit already has an agreement harness, test/Test_HazelJit.re on trial/694-view-jit (agrees: elaborate, run the interpreter, compile, run the JS, compare shape by shape; 24 programs; and not_compiled cases that must say why), run by CI there. What it lacks for 'semantic consistency': (1) numbers compared as floats (Int and Nat by Bigint.to_float, so big integers cannot disagree visibly); exact, once ^ticket(757) gives big integers; (2) errors: an interpreter result that is not a value (a stuck term, DivideByZero) is 'a value hazel-jit's tests do not compare'; it must agree too (the compiled side's stuck term, ^ticket(758), ^ticket(759)); (3) coverage: 24 chosen programs; next, every program of the evaluator's own tests that hazel-jit compiles, run both ways, in CI; and the slides'. Plan: a sweep test over Test_Evaluator's cases; exact number comparison; the errors' comparison; the design decisions written in HazelJit.re's header (numbers, errors, what is not compiled). | 13:1x: step 1 pushed, branch trial/756-sweep (4b17e3b0ba, from trial/694-view-jit): the comparison moved to test/Test_HazelJit_Agree.re, and Test_Evaluator_Prelude.evaluation_test (all 314 evaluator checks) hands each program to its sweep: compiled or not (why), agreed, differs, threw, or the interpreter's result not a value; a report at the end of the run in CI's log, nothing failing yet. CI 43754503317 running (full tests ~1.5 h). Next: read the report, list the known partings, make a new one fail; then exact numbers (with ^ticket(757)). | 15:4x: CI GREEN (43754503317) and the sweep's first report (Full tests log, line 1194): 316 evaluator checks; 237 compiled, 207 agreed, 0 differ, 0 threw, 30 with an interpreter result that is not a value: all ill-typed test programs (4 : String, 1 + (4 : String), [1, \"hello\" : Int], a label projected from a Bool, ...), where the interpreter stops at a failed run-time type check and hazel-jit, which erases types, returns a value: a real parting, for ^ticket(760)'s rule (a program with type errors is the interpreter's). (Integers were still compared as floats here; exactly on ^ticket(757)'s branch.) Next: the known partings as a list, a new one failing. | 18:0x: step 2 pushed (a71de23ae8): the 30 known partings listed by test name; any other parting (a value that differs, JS that throws, a result not a value elsewhere) fails its evaluator test. CI 43769615063. Branches on top of the first step (757, 759) carry their own harness changes: to reconcile when they are merged in. | 18:5x: CI GREEN on a71de23ae8 (43769615063): the strict sweep, the 30 known partings matched by name, none other; consistency with the interpreter now checked in CI over the evaluator's 316 programs. Left: reconcile with 757's and 759's harness changes (exact integers, invalid operations) when the branches are merged together; and the slides' programs. | 19:4x: the harness reconciled with 757's and 759's on trial/694-merged (see ^ticket(694)); CI running. | 11-16 07:4x: on trial/694-view-jit now (f4f969588b, CI green): the strict sweep with 757's exact integers and 759's invalid operations, 0 differ, 0 threw, 27 not a value, all known. | 11-17 09:1x: the slides' own programs in the check, branch trial/756-slides (684f1d3bd0, from build 48), CI running: Test_HazelJit's 'the slides' programs' (`Slow): every .hz under hazel-programs outside mega/ (CorpusUtil.slide_corpus, 133 files) parsed as the evaluator's tests parse, a static error stays with the interpreter (760), the rest compiled; those compiled run by the interpreter too and compared as the sweep compares; a difference or a throw fails. Prints 'hazel-jit slides (ticket 756)' beside the sweep. | 11-17 10:2x: on Matthew's 'please time the tests in interpreter vs jit and present those results in report 54' and 'can we repeat the work 100 or 1000 times to get a multi ms number in the interpreter?': the sweep times each program (trial/756-timing 4c51a00490, run 44133893762): repeated, the interpreter to 20 ms (10-1000 times), the JS to 5 ms (to 100000). 232 programs: the interpreter 24.0 ms a run in all, compiled 0.169 ms; the median program 222 times as fast (32 us against 0.19 us), from 1.4 to 1530; the 69 at 0.1 ms or more a median 336. First runs: the interpreter 86 ms, hazel-jit compiling 19 ms, the JS parsed 2.5 and run 25 ms; with compiling, the median 1.4 times, 53 slower. ^report(54) #timed, with a scatter and the 12 slowest."
+   "progress": "12:2x 11-15, groundwork while #736's CI ran (no code yet): hazel-jit already has an agreement harness, test/Test_HazelJit.re on trial/694-view-jit (agrees: elaborate, run the interpreter, compile, run the JS, compare shape by shape; 24 programs; and not_compiled cases that must say why), run by CI there. What it lacks for 'semantic consistency': (1) numbers compared as floats (Int and Nat by Bigint.to_float, so big integers cannot disagree visibly); exact, once ^ticket(757) gives big integers; (2) errors: an interpreter result that is not a value (a stuck term, DivideByZero) is 'a value hazel-jit's tests do not compare'; it must agree too (the compiled side's stuck term, ^ticket(758), ^ticket(759)); (3) coverage: 24 chosen programs; next, every program of the evaluator's own tests that hazel-jit compiles, run both ways, in CI; and the slides'. Plan: a sweep test over Test_Evaluator's cases; exact number comparison; the errors' comparison; the design decisions written in HazelJit.re's header (numbers, errors, what is not compiled). | 13:1x: step 1 pushed, branch trial/756-sweep (4b17e3b0ba, from trial/694-view-jit): the comparison moved to test/Test_HazelJit_Agree.re, and Test_Evaluator_Prelude.evaluation_test (all 314 evaluator checks) hands each program to its sweep: compiled or not (why), agreed, differs, threw, or the interpreter's result not a value; a report at the end of the run in CI's log, nothing failing yet. CI 43754503317 running (full tests ~1.5 h). Next: read the report, list the known partings, make a new one fail; then exact numbers (with ^ticket(757)). | 15:4x: CI GREEN (43754503317) and the sweep's first report (Full tests log, line 1194): 316 evaluator checks; 237 compiled, 207 agreed, 0 differ, 0 threw, 30 with an interpreter result that is not a value: all ill-typed test programs (4 : String, 1 + (4 : String), [1, \"hello\" : Int], a label projected from a Bool, ...), where the interpreter stops at a failed run-time type check and hazel-jit, which erases types, returns a value: a real parting, for ^ticket(760)'s rule (a program with type errors is the interpreter's). (Integers were still compared as floats here; exactly on ^ticket(757)'s branch.) Next: the known partings as a list, a new one failing. | 18:0x: step 2 pushed (a71de23ae8): the 30 known partings listed by test name; any other parting (a value that differs, JS that throws, a result not a value elsewhere) fails its evaluator test. CI 43769615063. Branches on top of the first step (757, 759) carry their own harness changes: to reconcile when they are merged in. | 18:5x: CI GREEN on a71de23ae8 (43769615063): the strict sweep, the 30 known partings matched by name, none other; consistency with the interpreter now checked in CI over the evaluator's 316 programs. Left: reconcile with 757's and 759's harness changes (exact integers, invalid operations) when the branches are merged together; and the slides' programs. | 19:4x: the harness reconciled with 757's and 759's on trial/694-merged (see ^ticket(694)); CI running. | 11-16 07:4x: on trial/694-view-jit now (f4f969588b, CI green): the strict sweep with 757's exact integers and 759's invalid operations, 0 differ, 0 threw, 27 not a value, all known. | 11-17 09:1x: the slides' own programs in the check, branch trial/756-slides (684f1d3bd0, from build 48), CI running: Test_HazelJit's 'the slides' programs' (`Slow): every .hz under hazel-programs outside mega/ (CorpusUtil.slide_corpus, 133 files) parsed as the evaluator's tests parse, a static error stays with the interpreter (760), the rest compiled; those compiled run by the interpreter too and compared as the sweep compares; a difference or a throw fails. Prints 'hazel-jit slides (ticket 756)' beside the sweep. | 11-17 10:2x: on Matthew's 'please time the tests in interpreter vs jit and present those results in report 54' and 'can we repeat the work 100 or 1000 times to get a multi ms number in the interpreter?': the sweep times each program (trial/756-timing 4c51a00490, run 44133893762): repeated, the interpreter to 20 ms (10-1000 times), the JS to 5 ms (to 100000). 232 programs: the interpreter 24.0 ms a run in all, compiled 0.169 ms; the median program 222 times as fast (32 us against 0.19 us), from 1.4 to 1530; the 69 at 0.1 ms or more a median 336. First runs: the interpreter 86 ms, hazel-jit compiling 19 ms, the JS parsed 2.5 and run 25 ms; with compiling, the median 1.4 times, 53 slower. ^report(54) #timed, with a scatter and the 12 slowest.",
+   "lead": "A CI check that compiled code computes what the interpreter computes is the safety net for every representation change in ^ticket(1005) (faithfulness to the interpreter (thread D))."
   },
   {
    "id": 757,
@@ -18850,7 +18881,8 @@
    ],
    "source": "Matthew, 2026-11-15 11:4x, in chat, summarizing his meeting with Cyrus on Friday 11-13 at 10:00 Mountain: \"Let me summarize the meeting with Cyrus on Friday. [...] create tickets for tomorrow morning, or late tonight, after other stuff is done. items (all about hazel-jit): * arb precision Ints and Nats --- we want to use bignum in the output if we can, or something comparable, not native JS numbers for Ints and Nats.\"",
    "text": "<b>Int and Nat as big integers in hazel-jit's output.</b> The interpreter's Int and Nat are <code>Bigint.t</code> (<code>Atom.re</code>); hazel-jit makes them JS numbers. Compile them to JS <code>BigInt</code> (or something comparable), with their operations, conversions and printing as the interpreter's. Measure what it costs against JS numbers.",
-   "progress": "14:1x 11-15: measured first, in Node, hazel-jit-shaped code (scratchpad bigint757.mjs). Plain JS BigInt against JS numbers: fib(25) x4.1, a 5000-list's sum or length x1.5, 2000 model updates (multiplies, compares, a divide) x9.6-10.9. The 'something comparable', a hybrid: an Int a JS number while it is a safe integer (|n| <= 2^53-1), a BigInt past that, every result normalized (so === still compares, and a number and a BigInt are never the same value): fib x1.6, the lists x0.7-0.9 (noise), the model updates x3.7. Exact either way (2^53+1 is 9007199254740993n; 3^40 a BigInt; division as (a - a % b) / b, exact where Math.trunc(a / b) rounds above 2^52). What a program computes is the same as with BigInt alone, the interpreter's Bigint (Jane Street's, dividing toward zero as JS BigInt does): the representation is the implementation's, so the hybrid. Plan: HazelJit.re's Int and Nat literals, patterns, operators ($R.iadd ... ipow, idiv raising the interpreter's errors), the integer builtins; HazelJitValue (to and from JS, both forms); print_js (JSON.stringify throws on a BigInt); HazelJitDOM's int(); the harness's exact comparison (^ticket(756)). Built on trial/756-sweep. SInt stays a JS number: its width is ^ticket(758). | 14:3x: written and pushed, branch trial/757-bigint (b908b4ed2e, on trial/756-sweep): the runtime's iadd/isub/imul/ineg/idiv/ipow/inorm; literals and patterns by js_int; the integer builtins in both forms; invalid operations throw 'hazel-jit: invalid operation: <error>' (the run falls back, the interpreter makes the stuck term: ^ticket(759)); HazelJitValue both forms each way; print_js and the CLI print a BigInt; the harness compares integers exactly. 10 new tests. CI 43759076087 running. | 16:3x: CI GREEN on b908b4ed2e (43759076087: static, fast, full tests, the 10 new tests). Its sweep, integers now compared exactly by their digits: 316 evaluator checks, 237 compiled, 207 agreed, 0 differ, 0 threw (the same 30 ill-typed programs not a value). The Witch's step in Firefox dispatched (jit.yml 43763443448), against build 45. | 17:2x MEASURED on the Witch (one run): the compiled run per event 6-9 ms against build 45's 4-8; view per frame 6.6 ms (about 152 fps) against 5.8; same 30 compiled-run draws. Run 43763443448."
+   "progress": "14:1x 11-15: measured first, in Node, hazel-jit-shaped code (scratchpad bigint757.mjs). Plain JS BigInt against JS numbers: fib(25) x4.1, a 5000-list's sum or length x1.5, 2000 model updates (multiplies, compares, a divide) x9.6-10.9. The 'something comparable', a hybrid: an Int a JS number while it is a safe integer (|n| <= 2^53-1), a BigInt past that, every result normalized (so === still compares, and a number and a BigInt are never the same value): fib x1.6, the lists x0.7-0.9 (noise), the model updates x3.7. Exact either way (2^53+1 is 9007199254740993n; 3^40 a BigInt; division as (a - a % b) / b, exact where Math.trunc(a / b) rounds above 2^52). What a program computes is the same as with BigInt alone, the interpreter's Bigint (Jane Street's, dividing toward zero as JS BigInt does): the representation is the implementation's, so the hybrid. Plan: HazelJit.re's Int and Nat literals, patterns, operators ($R.iadd ... ipow, idiv raising the interpreter's errors), the integer builtins; HazelJitValue (to and from JS, both forms); print_js (JSON.stringify throws on a BigInt); HazelJitDOM's int(); the harness's exact comparison (^ticket(756)). Built on trial/756-sweep. SInt stays a JS number: its width is ^ticket(758). | 14:3x: written and pushed, branch trial/757-bigint (b908b4ed2e, on trial/756-sweep): the runtime's iadd/isub/imul/ineg/idiv/ipow/inorm; literals and patterns by js_int; the integer builtins in both forms; invalid operations throw 'hazel-jit: invalid operation: <error>' (the run falls back, the interpreter makes the stuck term: ^ticket(759)); HazelJitValue both forms each way; print_js and the CLI print a BigInt; the harness compares integers exactly. 10 new tests. CI 43759076087 running. | 16:3x: CI GREEN on b908b4ed2e (43759076087: static, fast, full tests, the 10 new tests). Its sweep, integers now compared exactly by their digits: 316 evaluator checks, 237 compiled, 207 agreed, 0 differ, 0 threw (the same 30 ill-typed programs not a value). The Witch's step in Firefox dispatched (jit.yml 43763443448), against build 45. | 17:2x MEASURED on the Witch (one run): the compiled run per event 6-9 ms against build 45's 4-8; view per frame 6.6 ms (about 152 fps) against 5.8; same 30 compiled-run draws. Run 43763443448.",
+   "lead": "Int and Nat have arbitrary precision in the interpreter; compiled code must match (faithfulness to the interpreter (thread D)) while keeping small numbers as plain JavaScript numbers (the boundary (thread A)), as Fumola's compiled code keeps small numbers unboxed."
   },
   {
    "id": 759,
@@ -18866,7 +18898,8 @@
    ],
    "source": "Matthew, 2026-11-15 11:4x, in chat, summarizing his meeting with Cyrus on Friday 11-13 at 10:00 Mountain: \"Let me summarize the meeting with Cyrus on Friday. [...] create tickets for tomorrow morning, or late tonight, after other stuff is done. items (all about hazel-jit): * similar for divide by zero\"",
    "text": "<b>Divide by zero, as the interpreter has it.</b> Integer division by zero in the interpreter is <code>InvalidOperationError.DivideByZero</code> (<code>Operators.int_divide</code>, <code>sint_divide</code>), a stuck term saying \"Error: Divide by Zero\"; hazel-jit's <code>Math.trunc(a / b)</code> gives Infinity or NaN. Compile the check, and the same stuck term (Int, SInt and Nat; modulo too).",
-   "progress": "14:5x 11-15: the interpreter's stuck term, checked through hazeljs: Int / 0 and SInt / 0 are DynamicErrorHole(the division, DivideByZero). Design: every operation the interpreter stops at throws 'hazel-jit: invalid operation: <error>' in the compiled run (^ticket(757)'s runtime: idiv, ipow, int_of_string, int_mod; here SInt's sdiv, spow, sint_mod), and the run falls back to the interpreter, which makes the stuck term: the same term by construction, and on the main thread the page draws the worker's run (which holds it). (Making the stuck term in JS and evaluating around it, as the interpreter's indet terms do, would be a much larger piece; not needed for consistency.) The harness counts a compiled run stopped at X as agreeing with an interpreter result stuck at X; floats compare equal first (infinity). Branch trial/759-divide-by-zero (997295cd11, on trial/757-bigint), 5 tests; CI 43759464480 running. | 16:0x: CI on 997295cd11 failed 2 tests, both about the interpreter: int_of_string(\"seven\") is stuck as an unreduced builtin application (not a DynamicErrorHole): the harness accepts either now; int_mod(7, 0) makes the interpreter itself raise InvalidBuiltin(\"mod\") (sint_mod, nat_mod, float_mod too, on dev since at least 2025-07-02): ^ticket(764), that test out until it is fixed. 4b5222feb8 pushed, CI 43761005154. (The quick tests' sweep line there: 313 checks, 234 compiled, 204 agreed, 0 differ, 0 threw, 30 not a value.) | 17:5x: CI GREEN on 4b5222feb8 (43761005154: static, fast, full tests)."
+   "progress": "14:5x 11-15: the interpreter's stuck term, checked through hazeljs: Int / 0 and SInt / 0 are DynamicErrorHole(the division, DivideByZero). Design: every operation the interpreter stops at throws 'hazel-jit: invalid operation: <error>' in the compiled run (^ticket(757)'s runtime: idiv, ipow, int_of_string, int_mod; here SInt's sdiv, spow, sint_mod), and the run falls back to the interpreter, which makes the stuck term: the same term by construction, and on the main thread the page draws the worker's run (which holds it). (Making the stuck term in JS and evaluating around it, as the interpreter's indet terms do, would be a much larger piece; not needed for consistency.) The harness counts a compiled run stopped at X as agreeing with an interpreter result stuck at X; floats compare equal first (infinity). Branch trial/759-divide-by-zero (997295cd11, on trial/757-bigint), 5 tests; CI 43759464480 running. | 16:0x: CI on 997295cd11 failed 2 tests, both about the interpreter: int_of_string(\"seven\") is stuck as an unreduced builtin application (not a DynamicErrorHole): the harness accepts either now; int_mod(7, 0) makes the interpreter itself raise InvalidBuiltin(\"mod\") (sint_mod, nat_mod, float_mod too, on dev since at least 2025-07-02): ^ticket(764), that test out until it is fixed. 4b5222feb8 pushed, CI 43761005154. (The quick tests' sweep line there: 313 checks, 234 compiled, 204 agreed, 0 differ, 0 threw, 30 not a value.) | 17:5x: CI GREEN on 4b5222feb8 (43761005154: static, fast, full tests).",
+   "lead": "Divide by zero should stop compiled code with the interpreter's own error: part of faithfulness to the interpreter (thread D)."
   },
   {
    "id": 760,
@@ -18882,7 +18915,8 @@
    ],
    "source": "Matthew, 2026-11-15 11:4x, in chat, summarizing his meeting with Cyrus on Friday 11-13 at 10:00 Mountain: \"Let me summarize the meeting with Cyrus on Friday. [...] create tickets for tomorrow morning, or late tonight, after other stuff is done. items (all about hazel-jit): * for the output of hazel-jit, we should continue to avoid translating code with holes, and we should exclude \"stepper functions\" (don't know what that is myself, please explain later).\"",
    "text": "<b>What hazel-jit leaves to the interpreter, kept and written down:</b> code with holes (empty holes, multiholes, dynamic error holes, invalid text: already Unsupported), and the stepper's functions: the filters <code>hide P in e</code>, <code>eval P in e</code>, <code>pause P in e</code> and <code>debug P in e</code>, which tell the stepper which steps to show or skip (already Unsupported, \"a stepper filter\"), and, to check, any run shown in the stepper, which needs every step.",
-   "progress": "15:0x 11-15: holes and the stepper's filters were already Unsupported; the rule is now written in HazelJit.re's header (holes; the stepper's filters and anything the stepper shows; an invalid operation, ^ticket(759); a run past its budget, ^ticket(763): the interpreter's, by design; the rest limits, ^ticket(761)). Checked 'anything the stepper shows': the main stepper (StepperView) evaluates by the interpreter's own steps, hazel-jit runs only for livelits' views and events; but a livelit in a probe drawer's stepper over one of its samples (ProjectorBase.info.stepping) could be drawn from the compiled run's latest answer, and an event there ran compiled code: LivelitProj's user_view and event_inject now take ~stepping, draw_answer draws through Hazel and no compiled run starts. (First read info.stepping as the main stepper's; it is the probe drawer's stepper; comments say so.) Branch trial/760-stepper (11e5e2d424), CI 43759719275 running. Not checked in a browser (no headless browser here): a probe drawer stepping a sample with a livelit in it. | 15:4x: the sweep (^ticket(756)) found the next rule: 30 evaluator checks are ill-typed programs (4 : String, ...), where the interpreter stops at a failed run-time type check and hazel-jit, erasing types, returns a value. A program with type errors, like one with holes, should be the interpreter's: hazel-jit compiles only programs with no static errors (HazelJitRun's slides have the statics at hand to check; the compiler sees only the elaborated term). | 17:0x: CI GREEN on 11e5e2d424 (43759719275: static, fast, full tests). Still to do: the rule for ill-typed programs (the sweep's 30), and a browser check of a livelit in a probe drawer's stepper. | 17:2x: the type-error rule pushed (1b89af31c5): ProjectorView passes note_program a lazy Statics.Map.error_ids check, forced once at compile; with errors, not compiled. Jit check on all six slides dispatched (43765797166): their compiled-run draws (30 or 36 at build 45) must stay on. | 17:4x: the jit check on all six slides (43765797166, 1b89af31c5): no slide lost its compiled runs (Full Body 30, Hands 30, Scenes 36 as at build 45; the Witch 28 against 30, frame timing; off it would be 0); no problems. So the slides have no static errors and the rule touches only ill-typed programs. | 18:2x: CI GREEN on 1b89af31c5 (43765791344): the type-error rule. Done on its branch: the rule written, the probe drawer's stepper, programs with type errors; left: a browser check of a livelit in a probe drawer's stepper (no headless browser here). | 11-16 07:3x: a TYPE HOLE is a hole too (f4f969588b, on trial/694-merged): the merged sweep found a parting with no static error, Evaluator.Function's 'Ascription around deferral', f([1.0, 2.0] : ?) with f taking [Int]: the interpreter stops at the failed cast ([1.0 : Int, 2.0 : Int]), compiled code runs on ([1.0, 2.0]); a Float and an Int are both a JS number, so no run-time check could tell. Now ? in any ascription, pattern ascription or type application is Unsupported 'a type hole'. No slide writes a type hole. CI running. | 11-16 07:4x: CI GREEN on f4f969588b (43887985051); 'a type hole' stops 10 of the sweep's evaluator checks."
+   "progress": "15:0x 11-15: holes and the stepper's filters were already Unsupported; the rule is now written in HazelJit.re's header (holes; the stepper's filters and anything the stepper shows; an invalid operation, ^ticket(759); a run past its budget, ^ticket(763): the interpreter's, by design; the rest limits, ^ticket(761)). Checked 'anything the stepper shows': the main stepper (StepperView) evaluates by the interpreter's own steps, hazel-jit runs only for livelits' views and events; but a livelit in a probe drawer's stepper over one of its samples (ProjectorBase.info.stepping) could be drawn from the compiled run's latest answer, and an event there ran compiled code: LivelitProj's user_view and event_inject now take ~stepping, draw_answer draws through Hazel and no compiled run starts. (First read info.stepping as the main stepper's; it is the probe drawer's stepper; comments say so.) Branch trial/760-stepper (11e5e2d424), CI 43759719275 running. Not checked in a browser (no headless browser here): a probe drawer stepping a sample with a livelit in it. | 15:4x: the sweep (^ticket(756)) found the next rule: 30 evaluator checks are ill-typed programs (4 : String, ...), where the interpreter stops at a failed run-time type check and hazel-jit, erasing types, returns a value. A program with type errors, like one with holes, should be the interpreter's: hazel-jit compiles only programs with no static errors (HazelJitRun's slides have the statics at hand to check; the compiler sees only the elaborated term). | 17:0x: CI GREEN on 11e5e2d424 (43759719275: static, fast, full tests). Still to do: the rule for ill-typed programs (the sweep's 30), and a browser check of a livelit in a probe drawer's stepper. | 17:2x: the type-error rule pushed (1b89af31c5): ProjectorView passes note_program a lazy Statics.Map.error_ids check, forced once at compile; with errors, not compiled. Jit check on all six slides dispatched (43765797166): their compiled-run draws (30 or 36 at build 45) must stay on. | 17:4x: the jit check on all six slides (43765797166, 1b89af31c5): no slide lost its compiled runs (Full Body 30, Hands 30, Scenes 36 as at build 45; the Witch 28 against 30, frame timing; off it would be 0); no problems. So the slides have no static errors and the rule touches only ill-typed programs. | 18:2x: CI GREEN on 1b89af31c5 (43765791344): the type-error rule. Done on its branch: the rule written, the probe drawer's stepper, programs with type errors; left: a browser check of a livelit in a probe drawer's stepper (no headless browser here). | 11-16 07:3x: a TYPE HOLE is a hole too (f4f969588b, on trial/694-merged): the merged sweep found a parting with no static error, Evaluator.Function's 'Ascription around deferral', f([1.0, 2.0] : ?) with f taking [Int]: the interpreter stops at the failed cast ([1.0 : Int, 2.0 : Int]), compiled code runs on ([1.0, 2.0]); a Float and an Int are both a JS number, so no run-time check could tell. Now ? in any ascription, pattern ascription or type application is Unsupported 'a type hole'. No slide writes a type hole. CI running. | 11-16 07:4x: CI GREEN on f4f969588b (43887985051); 'a type hole' stops 10 of the sweep's evaluator checks.",
+   "lead": "Code with holes stays in the interpreter. Writing down exactly what stays there defines the line between interpreter and compiled code (the boundary (thread A), faithfulness to the interpreter (thread D))."
   },
   {
    "id": 761,
@@ -20563,7 +20597,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Probes and the forms hazel-jit gives up on are where compiled code cannot yet do what the interpreter does (faithfulness to the interpreter (thread D)). Each one closed widens what runs compiled."
   },
   {
    "id": 762,
@@ -20601,7 +20636,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A function without a declared result type makes the interpreter cast its results, 5-7x a step. That run-time cost of gradual typing also decides how much a compiler can unbox (the boundary (thread A)) when types are only partly known."
   },
   {
    "id": 763,
@@ -20688,7 +20724,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A step limit keeps the interpreter's promise that a runaway program stops (faithfulness to the interpreter (thread D)); in mixed mode the count must also cross the boundary (thread A)."
   },
   {
    "id": 764,
@@ -20754,7 +20791,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A crash in the interpreter's modulo builtins is a bug in the spec that compiled code is checked against (faithfulness to the interpreter (thread D)); fixing it keeps the two comparable."
   },
   {
    "id": 765,
@@ -22995,7 +23033,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Checkers' search repeats positions across moves and players. Measuring how much is the first test of a shared memo table, the simplest of cached data structures (thread B), and a precursor to the reuse of a DCG for Hazel (thread C)."
   },
   {
    "id": 846,
@@ -23092,7 +23131,8 @@
      "note": "from the transcripts"
     }
    ],
-   "waiting": "After ^ticket(847)'s decisions: how Seq enters Hazel (builtin type and operations; the treap, or funkia's list behind a page edge that copies), https://matthewhammer.org/hazel/reports/054/#seq"
+   "waiting": "After ^ticket(847)'s decisions: how Seq enters Hazel (builtin type and operations; the treap, or funkia's list behind a page edge that copies), https://matthewhammer.org/hazel/reports/054/#seq",
+   "lead": "A Seq type, a balanced tree with JavaScript arrays at its leaves, is the sequence of cached data structures (thread B) for Hazel: cheap updates in the middle, and leaves that are already native arrays (the boundary (thread A))."
   },
   {
    "id": 847,
@@ -23521,7 +23561,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Records as plain JavaScript objects is the boundary (thread A) for records: compiled code and the page would hold the same object, so a list of records crosses with no copy."
   },
   {
    "id": 852,
@@ -23748,7 +23789,8 @@
      "note": "from the transcripts"
     }
    ],
-   "waiting": "The kids' next play on the iPad (0.0.115, reloaded once): does the world still vanish? If so, 🐞 under ⚙️ Advanced, pasted into the etherpad (canvas memory, refusals and when, fps). https://matthewhammer.org/hazeljs-examples/world/"
+   "waiting": "The kids' next play on the iPad (0.0.115, reloaded once): does the world still vanish? If so, 🐞 under ⚙️ Advanced, pasted into the etherpad (canvas memory, refusals and when, fps). https://matthewhammer.org/hazeljs-examples/world/",
+   "lead": "A request from M and N for their game, not research. Its link to ^ticket(1005) is the game itself: Gnome world is the largest Hazel program we measure, and a game they keep playing stays a real workload for the boundary (thread A)."
   },
   {
    "id": 853,
@@ -26400,7 +26442,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "That day's plan made hazel-jit's output look like ReScript's and Melange's: plain JavaScript values wherever possible. It is the boundary (thread A), approached from the compiled side."
   },
   {
    "id": 858,
@@ -26428,7 +26471,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Unboxed options make Some(x) just x in compiled code: one more step toward plain JavaScript values (the boundary (thread A)). The decision is whether pages and the interpreter can share that representation too."
   },
   {
    "id": 859,
@@ -26455,7 +26499,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "#2859's description is how the team learns what hazel-jit is; it should say plainly that its representation choices aim at one form of values shared by the interpreter and compiled code (^ticket(1005))."
   },
   {
    "id": 863,
@@ -26482,7 +26527,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A request from M and N for their game, not research. Its link to ^ticket(1005) is the game itself: Gnome world is the largest Hazel program we measure, and a game they keep playing stays a real workload for the boundary (thread A)."
   },
   {
    "id": 882,
@@ -26881,7 +26927,8 @@
    ],
    "waiting": true,
    "source": "Claude, 2026-11-26, from N's level (^ticket(888)): the booklet left out of 0.0.140, said in chat then",
-   "progress": "11-26 20:4x: found while N's level was released; nothing changed in the booklet. WAITING ON MATTHEW: give up MORE TO COLOR for the level, or go to sixteen pages?"
+   "progress": "11-26 20:4x: found while N's level was released; nothing changed in the booklet. WAITING ON MATTHEW: give up MORE TO COLOR for the level, or go to sixteen pages?",
+   "lead": "A request from M and N for their game, not research. Its link to ^ticket(1005) is the game itself: Gnome world is the largest Hazel program we measure, and a game they keep playing stays a real workload for the boundary (thread A)."
   },
   {
    "id": 894,
@@ -28030,7 +28077,8 @@
      "effort": "xhigh",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "The glue between the page and Hazel is the boundary (thread A) counted in code: 0.15 M of JavaScript that converts and dispatches. A shared representation is what would let most of it go."
   },
   {
    "id": 948,
@@ -28122,7 +28170,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "The porting guide says how to write Hazel that compiles well; it is where the representation choices of the boundary (thread A) (lists, records and floats as plain JavaScript) become advice a developer can follow."
   },
   {
    "id": 949,
@@ -28137,7 +28186,8 @@
    ],
    "source": "split from ^ticket(947) when it closed, 2026-12-03",
    "progress": "12-05 23:36: 0.0.474 (green, 73 checks): the canvas fitted (fit, in two functions as one chain overflowed the stack as built; FIT_HZ, as it runs before KEYH is made) in page/Menus.hz, heropick-check 600 fittings the same. Left in menus:browser: unzoom and fsAnchor (an iPad's zoom in full screen, the viewport meta), the browser's own. 12-05 23:28: 0.0.473 (green, 73 checks): where the HUD sits (hudPlace, hudBox) in page/Menus.hz too, heropick-check 500 placings the same. The menu's logic is Hazel now: panels, opening, heroes, the code view, the HUD's place. Left in menus:browser: the window's own plumbing, fit (the canvas's size and the tile, through the page's T, VW, VH), unzoom and fsAnchor (the viewport's zoom, full screen). 12-05 23:21: 0.0.471 the heroes (heroPicker: painting lent, marks, a click handler by callback that chooses, keeps, marks and says so) and 0.0.472 the code view (codeView) in page/Menus.hz, each with its JS twin and node/heropick-check.mjs (300 menus clicked, 400 turns, the same both ways); both releases green (73 checks). Left in menus:browser: fit (the canvas's size, the tile, the page's T/VW/VH), unzoom and fsAnchor (the viewport's zoom, full screen), hudPlace/hudBox, the viewport meta: the page's own lets and the browser's resize/zoom events; each a port through host calls with setters for the page's lets. 12-05 18:11: at 0.0.456 the menus category has 0 base JavaScript, but by accounting: codeView, fsAnchor, heroPicker, fit, unzoom, hudPlace and hudBox are counted as menus:browser (9.3k), the page's DOM layout and handlers, not ported. Left, if Matthew wants them in Hazel: each through host calls, heroPicker and codeView first (the most logic). ",
-   "log": []
+   "log": [],
+   "lead": "Menus are state the game keeps between frames; moving them into Hazel grows the share of the game that runs as compiled Hazel, and they are a future livelit, so they test where such state lives (cached data structures (thread B))."
   },
   {
    "id": 950,
@@ -28580,7 +28630,8 @@
      "note": "from the transcripts"
     }
    ],
-   "progress": "NOTES (13:27): #2493 at 414bf2a644, CI green. Alexander's 11-03 review: both points fixed with tests (15d52a42d6 renames a Fun's annotation, pinned in Test_Exp; 9aab442d17 decides duplicate/not-a-name sig items once). The 12-03 Core port (03df81afab, 38 files) checked mechanically: no structural == became phys_equal; for_all2 kept as for_all2_exn. FINDING on the branch preview (build.hazel.org/modules-ii/1-sig-types): Cyrus's #2732 capture bug (his 12-03 changes-requested) reproduces here, and in a module form: let f = fun (x : M.T) -> x in module M = { type T = Int } in f(true) rejects true against M.T (with T = Bool it is accepted; without the later module only the unbound error), so a later module captures a free path root. Minor: an unbound root reads 'Expected a module or tuple type, found type M', where a bare T reads 'T not found'. Verdict: approve once #2732's fix is carried in with the module program as a test; the base #2732 is blocked on Cyrus's review anyway."
+   "progress": "NOTES (13:27): #2493 at 414bf2a644, CI green. Alexander's 11-03 review: both points fixed with tests (15d52a42d6 renames a Fun's annotation, pinned in Test_Exp; 9aab442d17 decides duplicate/not-a-name sig items once). The 12-03 Core port (03df81afab, 38 files) checked mechanically: no structural == became phys_equal; for_all2 kept as for_all2_exn. FINDING on the branch preview (build.hazel.org/modules-ii/1-sig-types): Cyrus's #2732 capture bug (his 12-03 changes-requested) reproduces here, and in a module form: let f = fun (x : M.T) -> x in module M = { type T = Int } in f(true) rejects true against M.T (with T = Bool it is accepted; without the later module only the unbound error), so a later module captures a free path root. Minor: an unbound root reads 'Expected a module or tuple type, found type M', where a bare T reads 'T not found'. Verdict: approve once #2732's fix is carried in with the module program as a test; the base #2732 is blocked on Cyrus's review anyway.",
+   "lead": "Modules II part 1: signature types and module values decide how large Hazel programs (the games, hazel-jit's own libraries) are organized and checked. A compiler, and a cache keyed by what a module exposes, both rely on knowing exactly that (^ticket(1005); ^report(79))."
   },
   {
    "id": 951,
@@ -28598,7 +28649,8 @@
    "text": "<b>Review #2794</b> (https://github.com/hazelgrove/hazel/pull/2794, modules-ii/path-types): Modules II part 1b: types shown through module paths. +876/-174, draft.",
    "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
    "log": [],
-   "progress": "NOTES (13:37): #2794 at 99081f99d1, CI green. Verdict: changes requested, small. The six 11-03 inline comments addressed (fixes now e5c4a903b0, fbce5e7550, 40065e4456, e137c95ea2). CONFIRMED on the preview: a case arm's binder path leaks: fun m -> case m | n => (n.x : n.T) end, then a later n, gives 'n.T inconsistent with Int' (the fun version: no problems); with the later n's T = Int and a Bool module passed: no errors, evaluates true + 1 (branch_fresh_syn, Statics.re:2692, uses raw arm types). CONFIRMED: extend_ctx (Typ.re:1408) closes a shadowed root only for a signature type, so g : ? -> Bool (part 1's code). Nits from reading: avoid catch-alls, unreachable free_vars arm, docs/modules.md:255. Draft: scratchpad review-2794.md."
+   "progress": "NOTES (13:37): #2794 at 99081f99d1, CI green. Verdict: changes requested, small. The six 11-03 inline comments addressed (fixes now e5c4a903b0, fbce5e7550, 40065e4456, e137c95ea2). CONFIRMED on the preview: a case arm's binder path leaks: fun m -> case m | n => (n.x : n.T) end, then a later n, gives 'n.T inconsistent with Int' (the fun version: no problems); with the later n's T = Int and a Bool module passed: no errors, evaluates true + 1 (branch_fresh_syn, Statics.re:2692, uses raw arm types). CONFIRMED: extend_ctx (Typ.re:1408) closes a shadowed root only for a signature type, so g : ? -> Bool (part 1's code). Nits from reading: avoid catch-alls, unreachable free_vars arm, docs/modules.md:255. Draft: scratchpad review-2794.md.",
+   "lead": "Types shown through module paths make compiled programs' types readable to the people who use them. A smaller link to ^ticket(1005): it is part of the module system large compiled programs rely on."
   },
   {
    "id": 952,
@@ -28616,7 +28668,8 @@
    "text": "<b>Review #2494</b> (https://github.com/hazelgrove/hazel/pull/2494, modules-ii/2-width-subtyping): Modules II part 2: sealing at explicit coercion sites. +927/-142, draft; Matthew's 09-13 pass (#2544).",
    "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
    "log": [],
-   "progress": "NOTES (13:33): #2494 at b005988369, CI green. Verdict: changes requested, small. Statics match the coercion-sites design; Matthew's 09-13 2.3-2.5 resolved, 2.1 moved to #2493. CONFIRMED on the preview (problems panel open): Ap argument (Statics.re:2137) and module item (:3007/:423) coerce with no cast, so Wrap({x=1;y=2}) == Wrap({x=1}) and M.same are stuck with 'No problems' (annotated let gives true). CONFIRMED: f(wide, 1) accepted but f(wide, _) and let p : (m = {...}) = wide rejected (DeferredAp :2243, autolabel :637 drop ~coercible). From reading: :2321 casts bodies beyond sealing (per-call cost), Test_Typ.re:1570 name, docs/modules.md:363 stale. Draft: scratchpad review-2494.md. Found by a review subagent, checked by hand on build.hazel.org/modules-ii/2-width-subtyping."
+   "progress": "NOTES (13:33): #2494 at b005988369, CI green. Verdict: changes requested, small. Statics match the coercion-sites design; Matthew's 09-13 2.3-2.5 resolved, 2.1 moved to #2493. CONFIRMED on the preview (problems panel open): Ap argument (Statics.re:2137) and module item (:3007/:423) coerce with no cast, so Wrap({x=1;y=2}) == Wrap({x=1}) and M.same are stuck with 'No problems' (annotated let gives true). CONFIRMED: f(wide, 1) accepted but f(wide, _) and let p : (m = {...}) = wide rejected (DeferredAp :2243, autolabel :637 drop ~coercible). From reading: :2321 casts bodies beyond sealing (per-call cost), Test_Typ.re:1570 name, docs/modules.md:363 stale. Draft: scratchpad review-2494.md. Found by a review subagent, checked by hand on build.hazel.org/modules-ii/2-width-subtyping.",
+   "lead": "Sealing at coercion sites marks where an abstraction boundary holds, which is where a compiler may trust it. That matters to the boundary (thread A): a representation hidden behind a sealed interface can change without breaking callers."
   },
   {
    "id": 953,
@@ -28634,7 +28687,8 @@
    "text": "<b>Review #2495</b> (https://github.com/hazelgrove/hazel/pull/2495, modules-ii/3-abstract-types): Modules II part 3: abstract type members, sealing, path types. +1513/-162, draft; Matthew's 09-13 pass (#2544).",
    "source": "Matthew, 2026-12-03, in this session: \"When you are ready ---let's write reviews for Modules II, parts 1 through 3. This is part 1, IIUC. https://github.com/hazelgrove/hazel/pull/2493\"",
    "log": [],
-   "progress": "NOTES (13:33): #2495 at c82a7b13a4, CI green. Verdict: changes requested. Holds: distinct modules' abstract types apart, M.x + 1 rejected. CONFIRMED on the preview: (1) a sibling-rooted abstract member escapes: M.y + 1 accepted; with an outer Inner, Inner.get(M.y) accepted and evaluates to if 1 then 1 else 0 (unsound); (2) #2545 still open, and module Q = M.P loses identity; (3) regression vs #2494: let y : P.a = 1 through a labeled-tuple alias rejected; (4) shadowing M makes an earlier M.x usable as Int (v + 1 = 2). Minor from reading: test_sealed_module_type can't tell M.T from ?, Sig.re:335 comment. 09-13: 3.1, 3.3 settled; 3.2 = #2545; 3.4 now #2493's; 3.5 = item 3. Draft: scratchpad review-2495.md."
+   "progress": "NOTES (13:33): #2495 at c82a7b13a4, CI green. Verdict: changes requested. Holds: distinct modules' abstract types apart, M.x + 1 rejected. CONFIRMED on the preview: (1) a sibling-rooted abstract member escapes: M.y + 1 accepted; with an outer Inner, Inner.get(M.y) accepted and evaluates to if 1 then 1 else 0 (unsound); (2) #2545 still open, and module Q = M.P loses identity; (3) regression vs #2494: let y : P.a = 1 through a labeled-tuple alias rejected; (4) shadowing M makes an earlier M.x usable as Int (v + 1 = 2). Minor from reading: test_sealed_module_type can't tell M.T from ?, Sig.re:335 comment. 09-13: 3.1, 3.3 settled; 3.2 = #2545; 3.4 now #2493's; 3.5 = item 3. Draft: scratchpad review-2495.md.",
+   "lead": "Abstract type members hide a type's representation. That is what lets the runtime and compiled code change how values are held (the boundary (thread A)) without changing the programs that use them."
   },
   {
    "id": 961,
@@ -29519,7 +29573,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Acting on Cyrus's reviews moves the PRs that carry hazel-jit and the language changes toward merge; ^ticket(1005)'s ideas matter to Hazel once they land."
   },
   {
    "id": 962,
@@ -29538,7 +29593,8 @@
    ],
    "source": "split from ^ticket(954) to ^ticket(960) when they closed, 2026-12-04",
    "progress": "",
-   "log": []
+   "log": [],
+   "lead": "A request from M and N for their game, not research. Its link to ^ticket(1005) is the game itself: Gnome world is the largest Hazel program we measure, and a game they keep playing stays a real workload for the boundary (thread A)."
   },
   {
    "id": 963,
@@ -29850,7 +29906,8 @@
      "effort": "high",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "A speed-run bot per level gives Gnome world repeatable workloads, so each change to its compiled Hazel, to the boundary (thread A), or later caching can be timed on the same play."
   },
   {
    "id": 992,
@@ -29876,7 +29933,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Sticky ancestors keep a level tree's shape when elements are removed, so a repair reuses more of the last result. A data-structure choice that makes change propagation effective (cached data structures (thread B) and a DCG for Hazel (thread C)), tried first in Fumola."
   },
   {
    "id": 993,
@@ -32256,7 +32314,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Pinball as a livelit is a small, whole program where the interpreter, compiled code and editor state all meet. Its two ways of keeping state (in the syntax tree, or in a side store) test where cached state should live (cached data structures (thread B))."
   },
   {
    "added": "2026-12-07",
@@ -32293,7 +32352,8 @@
    "area": "^report(86): finished, with its numbers and a main conclusion",
    "text": "<b>Finish ^report(86): every claim with its number, and a main conclusion, stated up front and in a closing section.</b> Section 9 (pinball) has Table 1 (the nine-way comparison) and Table 2 (CLI); still to do: a closing section that says what the report concludes (livelits can keep state and indexes beside the AST; programs reach them by queries at a chosen granularity, through steps of the compiled run; what that costs and saves, with pinball's numbers), the In short paragraph agreeing with it, any section without numbers given them or marked as design, and the open items (zone click recompiles the slide, about 1 s; interpreted view path 400-900 ms; transient ticks' long frames) listed with what would settle each.",
    "source": "Matthew, 2026-12-07: \"mint and enqueue --- 1. let's finish report 86 with numbers, and a main conclusion, if not done already, and then 2. let's start to port Gnome Dig (not Gnome World) --- it's a one-screen game (no scrolling around a huge world) but it will still start to press on the difference between aside and AST\"",
-   "progress": "2026-12-07 13:47: minted; queued after ^ticket(996)."
+   "progress": "2026-12-07 13:47: minted; queued after ^ticket(996).",
+   "lead": "^report(86) holds measurements ^ticket(1005) rests on; finishing it with a clear conclusion makes its numbers usable when we choose among designs."
   },
   {
    "id": 1000,
@@ -32364,7 +32424,8 @@
      "note": "from the transcripts"
     }
    ],
-   "progress": "12-08 09:20: PR #3010's title and description updated on GitHub (Matthew: \"Yes, post it\"): both games, state aside, the design doc, the robots, the review fixes, what is open. 12-08 08:54: docs/livelits-aside.md on trial/994-pinball-livelit (013bec2a69): the form, the store, queries and checkpoints, splices, shape, counters, open questions; linked from docs/livelits.md; two stale comments in LivelitProj fixed. Found and fixed in ^report(86): Dig's slide asks for no checkpoints. PR #3010 description rewrite drafted, blocked on Matthew: ~/hazel-work-notes/drafts/2026-12-08-pr3010-description.md. 12-08 08:51: started (Matthew: \"keep going\")."
+   "progress": "12-08 09:20: PR #3010's title and description updated on GitHub (Matthew: \"Yes, post it\"): both games, state aside, the design doc, the robots, the review fixes, what is open. 12-08 08:54: docs/livelits-aside.md on trial/994-pinball-livelit (013bec2a69): the form, the store, queries and checkpoints, splices, shape, counters, open questions; linked from docs/livelits.md; two stale comments in LivelitProj fixed. Found and fixed in ^report(86): Dig's slide asks for no checkpoints. PR #3010 description rewrite drafted, blocked on Matthew: ~/hazel-work-notes/drafts/2026-12-08-pr3010-description.md. 12-08 08:51: started (Matthew: \"keep going\").",
+   "lead": "The Aside design keeps a livelit's state beside the program, not inside its syntax tree. That is state the editor keeps across edits (cached data structures (thread B)), and its checkpoints are a first step toward recording a run so a later run can reuse it (a DCG for Hazel (thread C))."
   },
   {
    "id": 1001,
@@ -32408,7 +32469,8 @@
      "note": "from the transcripts"
     }
    ],
-   "progress": "12-08 12:42: caret fix verified on GitHub (Dig caret in its definition: 39.6 s without, 21.0 with, no caret 21.9) and pushed to #3010 with the HazelJit 013 test fix (List.map not compiled on this branch) and Dig's clock steps (06a5f3ec52..63c800f325); ported to #2583 (b37645fd76). Pinball's clock-paced slide does not load, caret or none: bisect on trial/1002-pin-bisect. 12-08 09:18: critical review done for #3010, #2873/#2859/#2870 (12-07 commits) and fumola#152; findings and status in ~/hazel-work-notes/drafts/2026-12-08-critical-review.md. Fixed and pushed: fumola#152 arraySort could panic on a mixed array (4324698); #3010 four bugs (161defbbac: recompile on every aside edit, fallback write every tick, shape cache thrash, nested splice flag; plus JS state back with compiled views off); #2859 try_act/try_catch swallowed hazel-jit's own errors (54e90cb019 on hazel-jit, merged into hazeljs 6b6ba62889). Open, blocked on Matthew: which of #3010's remaining items to fix here (effects dropped, resubscribe, duplicate keys, merge labels, store never cleared, preventDefault for all livelits, scope splits), and #2873's unsound by-type `m; e` (Cyrus's commit) and the 13 host builtins with no interpreter meaning. "
+   "progress": "12-08 12:42: caret fix verified on GitHub (Dig caret in its definition: 39.6 s without, 21.0 with, no caret 21.9) and pushed to #3010 with the HazelJit 013 test fix (List.map not compiled on this branch) and Dig's clock steps (06a5f3ec52..63c800f325); ported to #2583 (b37645fd76). Pinball's clock-paced slide does not load, caret or none: bisect on trial/1002-pin-bisect. 12-08 09:18: critical review done for #3010, #2873/#2859/#2870 (12-07 commits) and fumola#152; findings and status in ~/hazel-work-notes/drafts/2026-12-08-critical-review.md. Fixed and pushed: fumola#152 arraySort could panic on a mixed array (4324698); #3010 four bugs (161defbbac: recompile on every aside edit, fallback write every tick, shape cache thrash, nested splice flag; plus JS state back with compiled views off); #2859 try_act/try_catch swallowed hazel-jit's own errors (54e90cb019 on hazel-jit, merged into hazeljs 6b6ba62889). Open, blocked on Matthew: which of #3010's remaining items to fix here (effects dropped, resubscribe, duplicate keys, merge labels, store never cleared, preventDefault for all livelits, scope splits), and #2873's unsound by-type `m; e` (Cyrus's commit) and the 13 host builtins with no interpreter meaning. ",
+   "lead": "Reviewing our own PRs keeps the work that carries ^ticket(1005) (hazel-jit, livelits, the asides) mergeable, so the ideas reach Hazel's main line instead of staying on branches."
   },
   {
    "id": 1002,
@@ -32435,7 +32497,8 @@
      "note": "from the transcripts"
     }
    ],
-   "progress": "12-08 13:47: pinball bisect (trial/1002-pin-bisect@3e4bc73, clock steps): the AST pinball slide loads in 10.8 s; the ASIDE pinball slide hangs (timed out at 154 s); Gnome Dig aside loads (30 s). The two pinball files differ only in aside(key, snapshot) and the 2-second snapshot query, so the hang is in aside + clock steps; next: whether each snapshot write re-runs the program long enough to keep one always due. (The first check ran before the deploy, all Not Found.) 12-08 09:39: the games stepped once per animation frame, so Alexander's 165 Hz screen ran them 2.75x fast (Slack thread 12-08); fixed in 04c60dfbbf: steps by the wall clock, at most 4 a frame; 60.1 steps/s at 61 and 85 frames/s. Reply to Alexander drafted for Matthew. 12-08 09:18: both robots ported and checked in the browser on 53ab2bf542: Gnome Dig's own Hazel robot (Dig.robot) cleared level 1 in about 15 s; pinball's look-ahead robot (pinball/robot.js) ported to Hazel kept all 3 balls for 70 s, 8,370 points, 0.9 ms a tick compiled, frames p50 16.4 ms p95 17 ms. Button '🤖 Hazel plays' and the R key. ^report(86) Figure 1 now shows Dig after the robot dug. "
+   "progress": "12-08 13:47: pinball bisect (trial/1002-pin-bisect@3e4bc73, clock steps): the AST pinball slide loads in 10.8 s; the ASIDE pinball slide hangs (timed out at 154 s); Gnome Dig aside loads (30 s). The two pinball files differ only in aside(key, snapshot) and the 2-second snapshot query, so the hang is in aside + clock steps; next: whether each snapshot write re-runs the program long enough to keep one always due. (The first check ran before the deploy, all Not Found.) 12-08 09:39: the games stepped once per animation frame, so Alexander's 165 Hz screen ran them 2.75x fast (Slack thread 12-08); fixed in 04c60dfbbf: steps by the wall clock, at most 4 a frame; 60.1 steps/s at 61 and 85 frames/s. Reply to Alexander drafted for Matthew. 12-08 09:18: both robots ported and checked in the browser on 53ab2bf542: Gnome Dig's own Hazel robot (Dig.robot) cleared level 1 in about 15 s; pinball's look-ahead robot (pinball/robot.js) ported to Hazel kept all 3 balls for 70 s, 8,370 points, 0.9 ms a tick compiled, frames p50 16.4 ms p95 17 ms. Button '🤖 Hazel plays' and the R key. ^report(86) Figure 1 now shows Dig after the robot dug. ",
+   "lead": "Bots that play the games give repeatable workloads: the same play every run, so frame times can be compared as compiled code, the boundary (thread A) and later caching change."
   },
   {
    "id": 1003,
@@ -33477,7 +33540,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "lead": "Measures in milliseconds what change propagation buys in Fumola: the evidence for whether a DCG for Hazel (thread C) would pay, and at what sizes. Its chunk-size trade-off is the same question as array leaves in Hazel's sequences (cached data structures (thread B))."
   },
   {
    "id": 1004,
@@ -34039,12 +34103,39 @@
      "model": "claude-opus-5-5",
      "effort": "medium",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-09T06:54-07:00",
+     "from": "matthew",
+     "chars": 16,
+     "asks": false,
+     "note": "from the transcripts"
     }
    ],
-   "progress": "12-08 14:51: M4 mixed mode done (exp/1004-wasm): compiled bodies run inside the interpreter (fumola_semantics::vm_jit hook), uncovered forms handed back. Report 87's own bench, 39 configurations paired, counts agree, 0 wrong: repair 1.0-9.4x faster (fine grain graph-bound, coarse most), first run 2-4x, plain sort ~13x; compile 65-89 ms per run. Crossover vs Fumola's own sort moves later compiled (10k K=6: 2 -> 9 edits); never vs native yet. Report 87 section 4.6 rewritten + Q and A (live). Draft reply for Carroll: hazel-work-notes/drafts/2026-12-08-carroll-wasm-timing-reply.md. Next: profile where the compiled repair's time goes (graph vs value crossings). 12-08 13:28: M2 and M3 done on GitHub, every answer agreeing with the interpreter. Tail calls as Wasm return_call (aed6184). M3, a chunked sort of 8,192 elements on the graph: repair 11-23x faster compiled (best 3.4 ms against ~200 ms interpreted), build 4-22x. Published as ^report(87) section 4.6 (live). The JIT job now fails when its tests fail (064f121, pipefail; it had reported success on a compile error). Next: the report 87 bench itself compiled; the host's array ops copy. 12-08 13:00: M0 and M1 verified on GitHub, every value agreeing with the interpreter: fib(24) 443 ms interpreted against 3.9 ms compiled (114x, wasmtime's compile included); tail-call sum 14x; plain merge sort of 2,000 8.1x after passing primitive arguments directly (4.3x before). M2 (the graph: named thunks, cells, force and repair protocol driven by the runtime) compiles; its run traps inside the compiled thunk, cause being read (dc463dd prints the error chain). hazelgrove's Actions queue has stopped (nothing in progress), so #3010's deploy and the pinball bisect wait. 12-08 12:42: started 12:18 (timed against the 10-15 h estimate). Design docs/wasm-compiler.md on Adapton/fumola exp/1004-wasm (82b0621): thunks stay as they are; a cache miss runs a compiled body if there is one; graph ops as imports. M0 crate fumola_jit (1687591): numbers, if, let, recursive functions to WAT; compiles locally; wasmtime runs on GitHub (jit.yml). Next M1: tagged values (small Nat inline, else a handle to a runtime Value), tuples, arrays, prims, the plain merge sort. "
+   "progress": "12-08 14:51: M4 mixed mode done (exp/1004-wasm): compiled bodies run inside the interpreter (fumola_semantics::vm_jit hook), uncovered forms handed back. Report 87's own bench, 39 configurations paired, counts agree, 0 wrong: repair 1.0-9.4x faster (fine grain graph-bound, coarse most), first run 2-4x, plain sort ~13x; compile 65-89 ms per run. Crossover vs Fumola's own sort moves later compiled (10k K=6: 2 -> 9 edits); never vs native yet. Report 87 section 4.6 rewritten + Q and A (live). Draft reply for Carroll: hazel-work-notes/drafts/2026-12-08-carroll-wasm-timing-reply.md. Next: profile where the compiled repair's time goes (graph vs value crossings). 12-08 13:28: M2 and M3 done on GitHub, every answer agreeing with the interpreter. Tail calls as Wasm return_call (aed6184). M3, a chunked sort of 8,192 elements on the graph: repair 11-23x faster compiled (best 3.4 ms against ~200 ms interpreted), build 4-22x. Published as ^report(87) section 4.6 (live). The JIT job now fails when its tests fail (064f121, pipefail; it had reported success on a compile error). Next: the report 87 bench itself compiled; the host's array ops copy. 12-08 13:00: M0 and M1 verified on GitHub, every value agreeing with the interpreter: fib(24) 443 ms interpreted against 3.9 ms compiled (114x, wasmtime's compile included); tail-call sum 14x; plain merge sort of 2,000 8.1x after passing primitive arguments directly (4.3x before). M2 (the graph: named thunks, cells, force and repair protocol driven by the runtime) compiles; its run traps inside the compiled thunk, cause being read (dc463dd prints the error chain). hazelgrove's Actions queue has stopped (nothing in progress), so #3010's deploy and the pinball bisect wait. 12-08 12:42: started 12:18 (timed against the 10-15 h estimate). Design docs/wasm-compiler.md on Adapton/fumola exp/1004-wasm (82b0621): thunks stay as they are; a cache miss runs a compiled body if there is one; graph ops as imports. M0 crate fumola_jit (1687591): numbers, if, let, recursive functions to WAT; compiles locally; wasmtime runs on GitHub (jit.yml). Next M1: tagged values (small Nat inline, else a handle to a runtime Value), tuples, arrays, prims, the plain merge sort. ",
+   "lead": "The probe for all of ^ticket(1005) at once. Fumola already has a working change-propagation graph, and now compiled code runs inside it. So in a small language we control, it shows what Hazel would face: what the boundary between compiled code and the runtime costs (the boundary (thread A)), and how compiled code and a DCG fit together (a DCG for Hazel (thread C)). Next it tests the shared representation: compiled code linked to the runtime, itself compiled to Wasm, both using one form of values."
+  },
+  {
+   "id": 1005,
+   "area": "Hazel design exploration: one representation across interpreter and compiled code, cached data structures, and a DCG for Hazel (the bigger picture every ticket's lead refers to)",
+   "text": "<b>The bigger picture our tickets serve, in four threads.</b> <b>(A) The boundary.</b> Compiled code and the interpreter (or runtime) hold values in different forms, and converting at every crossing is now the largest measured cost: about a third to a half of a compiled Fumola repair (^report(87)); in Hazel, lists crossing to a page 7-9x on fresh inputs, and 0.15 M of glue in Gnome world. The aim, in Matthew's words of 2026-12-09, is to avoid conversion entirely: one representation both sides use. For Fumola: compile the runtime to Wasm and link compiled code to it, sharing one memory, compiled code calling the runtime's functions (reading nothing directly at first). For Hazel: the interpreter holds final values (no holes, no casts) in the plain JavaScript forms hazel-jit's code already uses. <b>(B) Cached data structures.</b> Structures that keep work between runs: sequences with sublinear split, merge and update (Fumola's level trees, a Seq for Hazel, hazel-jit's segments), history that shares structure (undo), memo tables, and sharing kept across boundaries (the eval worker). <b>(C) A DCG for Hazel.</b> A demanded computation graph, as in Adapton and Fumola: after a change (an edit, a slider step, a game step) recompute only what depends on it. Fumola is the probe: compiled code now runs inside its graph (^ticket(1004)), so we can see how a JIT and a DCG fit together before Hazel commits to either design. <b>(D) Faithfulness.</b> The interpreter stays the spec: compiled and cached versions must compute what it computes (holes, casts, errors, step limits, probes), checked in CI. Each ticket in the queue now leads with a note saying which threads it serves and how.",
+   "added": "2026-12-09",
+   "opened": "2026-12-09T07:10-07:00",
+   "status": "open",
+   "tags": [],
+   "chips": [
+    "hazel",
+    "jit",
+    "wasm",
+    "dcg",
+    "design"
+   ],
+   "source": "Matthew, 2026-12-09: \"I was hoping we'd avoid conversion entirely, by having the runtime be compiled to Wasm, and having the object Wasm and the runtime Wasm use a common representation\"; \"this is related to our long-term plan for Hazel too, if we had the compiled Hazel code from JIT use the same representation as the interpreter\"; \"each ticket leads with notes about how our current tickets relate to a deeper design exploration for JIT with Hazel, Wasm and interpreter/object code boundaries. Including thoughts about cached data structures, and even DCGs for Hazel, in the future\"; \"It's important that each ticket relates back to our bigger explorations for Hazel, in a way that the reader can understand.\"",
+   "lead": "This is the hub: the other tickets' leads point here. It is a design exploration, not a single task; it stays open while the threads are explored, and gains reports and decisions as they come.",
+   "progress": ""
   }
  ],
- "next_ticket": 1005,
+ "next_ticket": 1006,
  "current_ticket": 1004,
  "current_note": "12:31: ^ticket(1004): Fumola to Wasm, the design and the first cases",
  "closed_tickets": [
@@ -42367,7 +42458,6 @@
   757,
   763,
   756,
-  758,
   721,
   694,
   729,
@@ -42394,6 +42484,7 @@
   704,
   706,
   708,
+  1005,
   700,
   863,
   852,
@@ -42413,9 +42504,9 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9505,
-  "words": 2198040,
-  "read_hours_est": 153.9,
+  "replies": 9509,
+  "words": 2198525,
+  "read_hours_est": 154.0,
   "listen_hours_est": 229.0,
   "read_s_avg": 58,
   "listen_s_avg": 87,
@@ -42856,9 +42947,9 @@
     "chars": 92650
    },
    "2026-12-09": {
-    "replies": 3,
-    "words": 1187,
-    "chars": 6925
+    "replies": 7,
+    "words": 1672,
+    "chars": 9901
    }
   }
  },
