@@ -35811,11 +35811,22 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1007,
+   "area": "Fumola: the monolith in a browser",
+   "text": "<b>Link compiled bodies to the runtime while the program runs, so an edit recompiles only what changed; measure it against the browser hybrid; land it in Fumola's main.</b> The runtime compiled to Wasm is one instance (its memory holds the values and the DCG); each compiled body is a small module importing the runtime's memory, function table and operations, linked by a JS host (node first, then a page). After an edit, only the changed bodies are compiled and set into the table; the DCG survives in the runtime's memory. Compare, for an edit to a function: this, against the browser hybrid (the runtime as Wasm, the edited code interpreted): time to the first result, and repairs after. Then the PRs that bring exp/1004 (the compiler, the layouts, the monolith) and this into main. ^report(87) section 3.9.",
+   "source": "Matthew, 2026-12-10: \"let's create a new section in 87 ... And let's work towards getting this feature into main in the Fumola repo. And let's compare how well this works to using the browser-hybrid approach\"",
+   "url": "https://matthewhammer.org/hazel/reports/087/#c-edit",
+   "tags": [
+    "report"
+   ],
+   "minted": "2026-12-10T08:53-07:00"
   }
  ],
- "next_ticket": 1007,
- "current_ticket": 1004,
- "current_note": "12-10 ~08:05, Matthew away (his go: 'begin doing what you can on the PRs'): dev merged into #2815, #2697, #2606, #2673, #2873, #2676, #2603; #2873 merged up into #2859 and #2857. Fixed: #2873 F2; #2859 bugs 1-5 + tests; #2673 nits; #2606 doc keys; #2610 sweep gate; #2815 selection checked by hand. Replies drafted, not posted: hazel-work-notes/drafts/2026-12-10-pr-replies-for-cyrus.md. His calls: #2873 F1/F3, #2681 depth-1 memo, #2828, #2729. ^report(87) revised and live; step 6 timing and 300k-500k (newest runtime, memory-guarded) on GitHub.",
+ "next_ticket": 1008,
+ "current_ticket": 1007,
+ "current_note": "Report 87 section 3.9 (bodies linked as compiled, after an edit), then the node host and the edit measurement, then PRs toward Fumola main.",
  "closed_tickets": [
   {
    "id": 995,
@@ -44102,6 +44113,7 @@
   }
  ],
  "queue": [
+  1007,
   1004,
   1003,
   1000,
@@ -44170,7 +44182,7 @@
   889,
   962
  ],
- "current_since": "2026-12-08T12:31-07:00",
+ "current_since": "2026-12-10T08:53-07:00",
  "next_meeting": {
   "report": 81,
   "with": "Cyrus",
@@ -44183,10 +44195,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9592,
-  "words": 2214833,
-  "read_hours_est": 155.1,
-  "listen_hours_est": 230.7,
+  "replies": 9599,
+  "words": 2216060,
+  "read_hours_est": 155.2,
+  "listen_hours_est": 230.8,
   "read_s_avg": 58,
   "listen_s_avg": 87,
   "days": {
@@ -44631,9 +44643,9 @@
     "chars": 83442
    },
    "2026-12-10": {
-    "replies": 9,
-    "words": 3610,
-    "chars": 21762
+    "replies": 16,
+    "words": 4837,
+    "chars": 28798
    }
   }
  },
