@@ -35392,7 +35392,7 @@
  ],
  "next_ticket": 1006,
  "current_ticket": 1004,
- "current_note": "15:42: ^report(87) section 3.7 from the monolith rerun (run 48400927793, the 32-bit fix, Xeon 6975P-C; every count agrees to 100,000), with three passes over the whole report. Linking the runtime and compiled code alone about breaks even: from 30,000 up, two of three runs put it at 0.97-1.04× today (the first run's 1.2-1.3× was the runner), slower for small inputs. Direct handles help more in the monolith (up to 9%) than natively; with them it is 1.02-1.07× faster at large sizes. The big gain the probe promises needs fixed layouts (rung 3 step 2, which changes Value::Array): awaiting Matthew's go-ahead.",
+ "current_note": "17:15: rung 3 step 2 started (Matthew: 'Yes, start it'). Fumola's arrays are now a length and a shared contiguous buffer (arr.rs), not a persistent vector: pushes append in place even when shared (only past every array's view), sets copy unless sole owner. Step 5 adds an inlinable fast path for an array's element and size. Running: layout.yml (old commit vs new, native + monolith, one runner) and mono.yml (step 4 vs 5). ^report(87): 3.3 documents the array techniques and why writes are exclusive (Figure 3); read-out comparisons removed (his rule).",
  "closed_tickets": [
   {
    "id": 995,
