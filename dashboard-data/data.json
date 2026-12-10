@@ -35480,7 +35480,7 @@
  ],
  "next_ticket": 1006,
  "current_ticket": 1004,
- "current_note": "17:15: rung 3 step 2 started (Matthew: 'Yes, start it'). Fumola's arrays are now a length and a shared contiguous buffer (arr.rs), not a persistent vector: pushes append in place even when shared (only past every array's view), sets copy unless sole owner. Step 5 adds an inlinable fast path for an array's element and size. Running: layout.yml (old commit vs new, native + monolith, one runner) and mono.yml (step 4 vs 5). ^report(87): 3.3 documents the array techniques and why writes are exclusive (Figure 3); read-out comparisons removed (his rule).",
+ "current_note": "18:38 MST: arrays in a fixed layout timed (GitHub run 48439782969): the plain sort and one chunk's repair 1.2-1.3x faster, middle levels unchanged; ^report(87) section 3.5 published. Waiting on the step-5 monolith runs.",
  "closed_tickets": [
   {
    "id": 995,
