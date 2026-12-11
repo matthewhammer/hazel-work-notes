@@ -1,5 +1,38 @@
 [
  {
+  "id": 1010,
+  "area": "Hazel report: ^report(86) to a final draft",
+  "text": "<b>Read ^report(86) top to bottom and finalize it for Matthew’s review.</b> Done 12-11: robots and Gnome Dig stepping by the clock (4.4), the critical review’s five fixes (4.6, ^ticket(1001)), the design doc docs/livelits-aside.md, open items (pinball by the clock; reload, undo, keys); tagged final draft on the page and the series card.",
+  "source": "Matthew, 2026-12-11 ~08:20: \"please read https://matthewhammer.org/hazel/reports/086/ to to bottom and finalize into a final draft for me to review.\"",
+  "url": "https://matthewhammer.org/hazel/reports/086/",
+  "tags": [
+   "report",
+   "meeting 2026-12-11"
+  ],
+  "minted": "2026-12-11T08:35-07:00",
+  "opened": "2026-12-11T08:20-07:00",
+  "log": [
+   {
+    "at": "2026-12-11T08:20-07:00",
+    "from": "matthew",
+    "chars": 140,
+    "asks": false
+   }
+  ],
+  "status": "done",
+  "closed": "2026-12-11",
+  "closed_at": "2026-12-11T08:22-07:00",
+  "outcome": "^report(86) finalized: robots and Dig by the clock (4.4), the critical review's five fixes (4.6), the design doc linked, open items listed; tagged final draft and live",
+  "metrics": {
+   "open_minutes": 3,
+   "matthew_messages": 1,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 140,
+   "tokens_est": 35,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 995,
   "area": "^report(85) figure 8: the balanced sorts' repairs, with and without sticky ancestors (a length the repair keeps cheap)",
   "text": "<b>Add the balanced sorts (balanced, balanced-cartesian, balanced-treap) to ^report(85)'s repair measurement (tools/repair-sweep.py, figure 8, table 9), with and without sticky ancestors.</b> Today they take the input's length as an argument fixed when built, so a repair cannot run them; give them the length from the input as a size memoized at each level-tree node (through reduce_, like the merges), so a removal changes O(log n) size cells, and let the balanced cut read sizes from there. Expected: sticky gaps become the cuts and no removal takes one, so the worst removal stays flat, with recursion shallower than the tree's. Two-run-diff numbers already in Table 8: at 1,000, root removal 2,611 -> 41 (balanced), 2,171 -> 52 (balanced-cartesian), 4,419 -> 159 (balanced treap).",

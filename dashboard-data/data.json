@@ -37052,7 +37052,7 @@
   {
    "id": 1008,
    "area": "Fumola: report 88",
-   "text": "<b>^report(88): the most aggressive contrasts, the best parameters per size, and mergeSort across the merge function's cost.</b> Vanilla Rust (native and Wasm, the same comparator) against Fumola with the DCG at its best parameters (chunk level K, hybrid or monolith, step), in time and in space. The comparator's cost as an axis: first a tunable comparator (a key costing c steps, c = 0, 10, 100, 1,000), then records compared lexicographically, big numbers, derived keys. Prediction to test: as c grows the turn against Rust moves to far smaller sizes, as a repair's comparisons follow the edit's path. Needs a sortBy primitive (or a Fumola sort inside each chunk) so the chunk sort takes the comparator.",
+   "text": "<b>^report(88): the most aggressive contrasts, the best parameters per size, and mergeSort across the merge function's cost.</b> Vanilla Rust (native and Wasm, the same comparator) against Fumola with the DCG at its best parameters (chunk level K, hybrid or monolith, step), in time and in space. The comparator's cost as an axis: first a tunable comparator (a key costing c steps, c = 0, 10, 100, 1,000), then records compared lexicographically, big numbers, derived keys. Prediction to test: as c grows the turn against Rust moves to far smaller sizes, as a repair's comparisons follow the edit's path. Needs a sortBy primitive (or a Fumola sort inside each chunk) so the chunk sort takes the comparator. <b>Progress (12-10 to 12-11):</b> all five comparators measured in both divisions (tree and balanced), 50/50 stability runs; crossover plots (Figure 1, his ask 12-11); the Hazel sections 10 to 12 measured (hazel-jit sorts 10,000 in 4.5 to 7.8 ms, the interpreter 19 to 35 s; hazeljs-examples sort88.yml run 48798702921). Next: the balanced repair without per-repair walks (a size-annotated level tree).",
    "source": "Matthew, 2026-12-10: \"I'd like report 88 to focus into the most aggressive contrasts, and best performing parameters for each size, and re-compare mergeSort but for varying complexities of merge function\"; \"Yes, start it\" (the tunable comparator first)",
    "url": "",
    "tags": [
@@ -37099,12 +37099,85 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1009,
+   "area": "Meeting: agenda for Cyrus, 2026-12-11",
+   "text": "<b>^report(89), the agenda for today’s meeting with Cyrus (public WIP), iterated with Matthew over the two hours before it.</b> Five items in his order: (1) hazel-jit: new features for Gnome world, mutable cells (#2873), aside; (2) hazeljs; (3) Gnome world toward 100% Hazel, with the dashboard’s 🌰 table; (4) Pinball and Gnome Dig as livelits in slides; (5) collections: canonical sequences and maps, trace maintenance against data-structure maintenance. Figures borrowed from ^report(82) to ^report(88).",
+   "source": "Matthew, 2026-12-11 ~08:05: \"we have two hours to prepare a presentation to Cyrus about our work for the last 9 days or so. Let's publish a WIP report with a meeting agenda\"; then \"I want to iterate on this document/agenda over the next two hours, and pull in figures from earlier reports over the week\"",
+   "url": "https://matthewhammer.org/hazel/reports/089/",
+   "tags": [
+    "report",
+    "meeting 2026-12-11"
+   ],
+   "minted": "2026-12-11T08:35-07:00",
+   "opened": "2026-12-11T08:09-07:00",
+   "log": [
+    {
+     "at": "2026-12-11T08:05-07:00",
+     "from": "matthew",
+     "chars": 900,
+     "asks": false,
+     "note": "his list"
+    }
+   ]
+  },
+  {
+   "id": 1011,
+   "area": "Hazel report: ^report(84) to a final draft",
+   "text": "<b>The same for ^report(84)</b> (the glue between a page and its Hazel parts): read top to bottom, bring up to date with Gnome world 0.0.476, final draft for Matthew’s review. In progress (a forked agent).",
+   "source": "Matthew, 2026-12-11 ~08:25: \"similar --- https://matthewhammer.org/hazel/reports/084/\"",
+   "url": "https://matthewhammer.org/hazel/reports/084/",
+   "tags": [
+    "report",
+    "meeting 2026-12-11"
+   ],
+   "minted": "2026-12-11T08:35-07:00",
+   "opened": "2026-12-11T08:25-07:00",
+   "log": [
+    {
+     "at": "2026-12-11T08:25-07:00",
+     "from": "matthew",
+     "chars": 60,
+     "asks": false
+    }
+   ]
+  },
+  {
+   "id": 1012,
+   "area": "Hazel report: ^report(82) to a final draft",
+   "text": "<b>The same for ^report(82)</b> (Hazel features for the 100% campaign): read top to bottom, record that the features are implemented, typed on #2873 and reviewed, final draft for Matthew’s review. In progress (a forked agent).",
+   "source": "Matthew, 2026-12-11 ~08:30: \"same -- https://matthewhammer.org/hazel/reports/082/\"",
+   "url": "https://matthewhammer.org/hazel/reports/082/",
+   "tags": [
+    "report",
+    "meeting 2026-12-11"
+   ],
+   "minted": "2026-12-11T08:35-07:00",
+   "opened": "2026-12-11T08:30-07:00",
+   "log": [
+    {
+     "at": "2026-12-11T08:30-07:00",
+     "from": "matthew",
+     "chars": 55,
+     "asks": false
+    }
+   ]
   }
  ],
- "next_ticket": 1009,
- "current_ticket": 1007,
- "current_note": "Report 87 section 3.9 (bodies linked as compiled, after an edit), then the node host and the edit measurement, then PRs toward Fumola main.",
+ "next_ticket": 1013,
+ "current_ticket": 1009,
+ "current_note": "^report(89), the agenda for the 12-11 meeting with Cyrus, iterated with Matthew; ^report(84) and ^report(82) to final drafts in forked agents; ^report(86) final draft done.",
  "closed_tickets": [
+  {
+   "id": 1010,
+   "area": "Hazel report: ^report(86) to a final draft",
+   "text": "Read ^report(86) top to bottom and finalize it for Matthew’s review.",
+   "source": "Matthew, 2026-12-11 ~08:20: \"please read https://matthewhammer.org/hazel/reports/086/ to to bottom and finalize into a…",
+   "status": "done",
+   "closed": "2026-12-11",
+   "outcome": "^report(86) finalized: robots and Dig by the clock (4.4), the critical review's five fixes (4.6), the design doc linked, open items listed; tagged final draft and live"
+  },
   {
    "id": 995,
    "area": "^report(85) figure 8: the balanced sorts' repairs, with and without sticky ancestors (a length the repair keeps cheap)",
@@ -45390,6 +45463,9 @@
   }
  ],
  "queue": [
+  1009,
+  1011,
+  1012,
   1007,
   1008,
   1004,
@@ -45460,12 +45536,12 @@
   889,
   962
  ],
- "current_since": "2026-12-10T08:53-07:00",
+ "current_since": "2026-12-11T08:09-07:00",
  "next_meeting": {
-  "report": 81,
+  "report": 89,
   "with": "Cyrus",
-  "date": "2026-12-02",
-  "time": "10:00 MST"
+  "date": "2026-12-11",
+  "time": "about 10:00 MST"
  },
  "reading": {
   "rates": {
@@ -45474,7 +45550,7 @@
   },
   "since": "2026-08-27",
   "replies": 9667,
-  "words": 2228645,
+  "words": 2228684,
   "read_hours_est": 156.1,
   "listen_hours_est": 232.2,
   "read_s_avg": 58,
@@ -45927,8 +46003,8 @@
    },
    "2026-12-11": {
     "replies": 5,
-    "words": 1380,
-    "chars": 7737
+    "words": 1419,
+    "chars": 7949
    }
   }
  },
