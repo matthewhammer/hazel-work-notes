@@ -37338,9 +37338,29 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1013,
+   "area": "Hazel: bit operations as builtins with syntax (a PR)",
+   "text": "<b>Open a PR adding the standard bit operations to Hazel, as builtin primitives with dedicated syntax, proposing Motoko’s.</b> Motoko writes <code>&amp;</code> and, <code>|</code> or, <code>^</code> xor (and unary <code>^</code>, complement), <code>&lt;&lt;</code> and <code>&gt;&gt;</code> shifts, <code>&lt;&lt;&gt;</code> and <code>&lt;&gt;&gt;</code> rotates (with compound assignments, and popcount and the like as library functions). Check each against Hazel’s grammar first: <code>|</code> starts a case arm and <code>^</code> is the livelit sigil (<code>^pinball</code>), so those two may need other spellings; then the statics (Int, and SInt’s 64 bits, #2828), the interpreter, hazel-jit (JS’s 32-bit bit operators do not cover 64 bits), tests, and ExplainThis. Then the PR, from dev.",
+   "source": "Matthew, 2026-12-11 ~10:50: \"mint and enqueue --- open a PR to add standard bit operations to Hazel, as builtin primitives with dedicated syntax.  Look at Motoko's syntax for the bit operations and propose that.\"",
+   "url": "",
+   "tags": [
+    "hazel",
+    "pr"
+   ],
+   "minted": "2026-12-11T10:50-07:00",
+   "log": [
+    {
+     "at": "2026-12-11T10:50-07:00",
+     "from": "matthew",
+     "chars": 170,
+     "asks": false
+    }
+   ]
   }
  ],
- "next_ticket": 1013,
+ "next_ticket": 1014,
  "current_ticket": 1009,
  "current_note": "^report(89), the agenda for the 12-11 meeting with Cyrus, iterated with Matthew; ^report(84) and ^report(82) to final drafts in forked agents; ^report(86) final draft done.",
  "closed_tickets": [
@@ -45639,6 +45659,7 @@
  ],
  "queue": [
   1009,
+  1013,
   1011,
   1012,
   1007,
@@ -45724,8 +45745,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9681,
-  "words": 2230638,
+  "replies": 9685,
+  "words": 2230899,
   "read_hours_est": 156.2,
   "listen_hours_est": 232.4,
   "read_s_avg": 58,
@@ -46177,9 +46198,9 @@
     "chars": 94006
    },
    "2026-12-11": {
-    "replies": 19,
-    "words": 3373,
-    "chars": 19097
+    "replies": 23,
+    "words": 3634,
+    "chars": 20673
    }
   }
  },
