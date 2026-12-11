@@ -37029,7 +37029,7 @@
   {
    "id": 1014,
    "area": "Pinball (#3010): the score history table, fixed as a Foreign query",
-   "text": "<b>High priority (Matthew, after the 12-11 meeting): pinball’s history table has never shown a finished game in any of Matthew’s tests; fix it, in the spirit of the Foreign node.</b> Today the table is a second livelit (<code>^history</code>) whose rows are a splice of the program’s <code>q.history</code>, re-read from each checkpoint’s run (b30d7ff256 kept only its time-zone switch aside; nothing ever verified that rows appear). The Foreign framing (Cyrus, 12-11): the game’s data is a Hazel value beside the program (its log of finished games, a list of rows), and a query is ordinary Hazel over it: a labeled field, a component, a list position, the standard List library’s functions (#2687). So: (1) reproduce on build.hazel.org with the robot playing a game to the end, a short bounded run (no flat-out pace: the 12-08 freeze); (2) find where the rows are lost (the game’s log, the checkpoint, the splice, the table’s view); (3) make the history a Foreign query, e.g. <code>List.take(q.history, 20)</code> and fields read by the program, shown by the table, with a check that a finished game appears within one checkpoint; (4) only then onto #3010’s played build. <b>Found 12-11 ~11:10:</b> on trial/994-foreign’s Foreign slide a splice in a foreign model does refresh: the answer livelit showed the new summary after a checkpoint (2 compiled steps, 0 text writes). So pinball’s empty table is likely elsewhere: the game’s log (is a finished game appended?), or its expansion’s history, not the splice. Also: the store starts from the livelit’s init, not the use’s snapshot.",
+   "text": "<b>High priority (Matthew, after the 12-11 meeting): pinball’s history table has never shown a finished game in any of Matthew’s tests; fix it, in the spirit of the Foreign node.</b> Today the table is a second livelit (<code>^history</code>) whose rows are a splice of the program’s <code>q.history</code>, re-read from each checkpoint’s run (b30d7ff256 kept only its time-zone switch aside; nothing ever verified that rows appear). The Foreign framing (Cyrus, 12-11): the game’s data is a Hazel value beside the program (its log of finished games, a list of rows), and a query is ordinary Hazel over it: a labeled field, a component, a list position, the standard List library’s functions (#2687). So: (1) reproduce on build.hazel.org with the robot playing a game to the end, a short bounded run (no flat-out pace: the 12-08 freeze); (2) find where the rows are lost (the game’s log, the checkpoint, the splice, the table’s view); (3) make the history a Foreign query, e.g. <code>List.take(q.history, 20)</code> and fields read by the program, shown by the table, with a check that a finished game appears within one checkpoint; (4) only then onto #3010’s played build. <b>Found 12-11 ~11:10:</b> on trial/994-foreign’s Foreign slide a splice in a foreign model does refresh: the answer livelit showed the new summary after a checkpoint (2 compiled steps, 0 text writes). So pinball’s empty table is likely elsewhere: the game’s log (is a finished game appended?), or its expansion’s history, not the splice. Also: the store starts from the livelit’s init, not the use’s snapshot. <b>12-11 ~11:45:</b> with 📜 make history (849425ac89) the table fills: 9 games in 14 s, rows refreshed every 2 s; nothing in the table’s path was changed, so in Matthew’s tests most likely no game had finished (3 balls take minutes by hand). Checkpoints measured one at a time: 1.3 to 3.2 ms (an earlier 180 ms average held a cold compile). Left: Matthew to confirm in his browser; the store starting from init, not the snapshot (a design question).",
    "source": "Matthew, 2026-12-11 ~11:05: \"Our pinball demonstration doesn't fully work, because the game score history table never worked in any of my tests.  Did you fix that? Let's mint and enqueue a high-priority ticket to fix this, and do so in the spirit of the Foreign node idea, now clarified even more\"",
    "url": "https://github.com/hazelgrove/hazel/pull/3010",
    "tags": [
@@ -37094,6 +37094,65 @@
      "listen_s": 12,
      "model": "claude-opus-5-5",
      "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T11:18-07:00",
+     "from": "matthew",
+     "chars": 309,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T11:19-07:00",
+     "from": "matthew",
+     "chars": 60,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T11:19-07:00",
+     "from": "matthew",
+     "chars": 34,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T11:19-07:00",
+     "from": "matthew",
+     "chars": 32,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T11:20-07:00",
+     "from": "claude",
+     "chars": 142,
+     "asks": false,
+     "words": 28,
+     "read_s": 7,
+     "listen_s": 10,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T11:20-07:00",
+     "from": "claude",
+     "chars": 179,
+     "asks": false,
+     "words": 32,
+     "read_s": 8,
+     "listen_s": 12,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T11:21-07:00",
+     "from": "matthew",
+     "chars": 93,
+     "asks": false,
      "note": "from the transcripts"
     }
    ]
@@ -45546,7 +45605,7 @@
   },
   "since": "2026-08-27",
   "replies": 9703,
-  "words": 2233950,
+  "words": 2234082,
   "read_hours_est": 156.4,
   "listen_hours_est": 232.7,
   "read_s_avg": 58,
@@ -45999,8 +46058,8 @@
    },
    "2026-12-11": {
     "replies": 41,
-    "words": 6685,
-    "chars": 38766
+    "words": 6817,
+    "chars": 39557
    }
   }
  },
