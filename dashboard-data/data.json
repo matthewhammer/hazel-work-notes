@@ -37300,6 +37300,30 @@
      "chars": 666,
      "asks": false,
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T10:47-07:00",
+     "from": "claude",
+     "chars": 1135,
+     "asks": true,
+     "words": 188,
+     "read_s": 47,
+     "listen_s": 70,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-11T10:47-07:00",
+     "from": "claude",
+     "chars": 94,
+     "asks": false,
+     "words": 15,
+     "read_s": 4,
+     "listen_s": 6,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -37365,9 +37389,30 @@
      "asks": false
     }
    ]
+  },
+  {
+   "id": 1014,
+   "area": "Pinball (#3010): the score history table, fixed as a Foreign query",
+   "text": "<b>High priority (Matthew, after the 12-11 meeting): pinball’s history table has never shown a finished game in any of Matthew’s tests; fix it, in the spirit of the Foreign node.</b> Today the table is a second livelit (<code>^history</code>) whose rows are a splice of the program’s <code>q.history</code>, re-read from each checkpoint’s run (b30d7ff256 kept only its time-zone switch aside; nothing ever verified that rows appear). The Foreign framing (Cyrus, 12-11): the game’s data is a Hazel value beside the program (its log of finished games, a list of rows), and a query is ordinary Hazel over it: a labeled field, a component, a list position, the standard List library’s functions (#2687). So: (1) reproduce on build.hazel.org with the robot playing a game to the end, a short bounded run (no flat-out pace: the 12-08 freeze); (2) find where the rows are lost (the game’s log, the checkpoint, the splice, the table’s view); (3) make the history a Foreign query, e.g. <code>List.take(q.history, 20)</code> and fields read by the program, shown by the table, with a check that a finished game appears within one checkpoint; (4) only then onto #3010’s played build. <b>Found 12-11 ~11:10:</b> on trial/994-foreign’s Foreign slide a splice in a foreign model does refresh: the answer livelit showed the new summary after a checkpoint (2 compiled steps, 0 text writes). So pinball’s empty table is likely elsewhere: the game’s log (is a finished game appended?), or its expansion’s history, not the splice. Also: the store starts from the livelit’s init, not the use’s snapshot.",
+   "source": "Matthew, 2026-12-11 ~11:05: \"Our pinball demonstration doesn't fully work, because the game score history table never worked in any of my tests.  Did you fix that? Let's mint and enqueue a high-priority ticket to fix this, and do so in the spirit of the Foreign node idea, now clarified even more\"",
+   "url": "https://github.com/hazelgrove/hazel/pull/3010",
+   "tags": [
+    "hazel",
+    "high priority",
+    "meeting 2026-12-11"
+   ],
+   "minted": "2026-12-11T11:05-07:00",
+   "log": [
+    {
+     "at": "2026-12-11T11:05-07:00",
+     "from": "matthew",
+     "chars": 290,
+     "asks": true
+    }
+   ]
   }
  ],
- "next_ticket": 1014,
+ "next_ticket": 1015,
  "current_ticket": 1009,
  "current_note": "^report(89), the agenda for the 12-11 meeting with Cyrus, iterated with Matthew; ^report(84) and ^report(82) to final drafts in forked agents; ^report(86) final draft done.",
  "closed_tickets": [
@@ -45665,6 +45710,7 @@
   }
  ],
  "queue": [
+  1014,
   1009,
   1013,
   1011,
@@ -45752,10 +45798,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9686,
-  "words": 2231355,
+  "replies": 9687,
+  "words": 2231536,
   "read_hours_est": 156.3,
-  "listen_hours_est": 232.4,
+  "listen_hours_est": 232.5,
   "read_s_avg": 58,
   "listen_s_avg": 86,
   "days": {
@@ -46205,9 +46251,9 @@
     "chars": 94006
    },
    "2026-12-11": {
-    "replies": 24,
-    "words": 4090,
-    "chars": 23376
+    "replies": 25,
+    "words": 4271,
+    "chars": 24457
    }
   }
  },
