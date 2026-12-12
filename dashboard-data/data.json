@@ -38918,7 +38918,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "progress": "12-12: started as Adapton/adapton-rs (public): the crate (cell, get, put, thunk, force, memo, within_space, peek, poke, scratch, reset over Data), Fumola's List and levelTree ported with Fumola's symbol hashing, report 92's bench and turn-key renderer; CI green pending."
   },
   {
    "id": 1022,
@@ -38943,448 +38944,6 @@
      "at": "2026-12-12T09:46-07:00",
      "from": "matthew",
      "chars": 97,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
-   "id": 1027,
-   "area": "Fumola main reflects reports 87, 88 and 92",
-   "text": "<b>Land the code behind reports 87, 88 and 92 on Fumola's main.</b> The stack #152 (array primitives) → #154 (collections and the runtime) → #155 (the compiler) → #156 (the monolith), green and mergeable, with #154 keeping arrays on im_rc::Vector (no force-push: a commit on #154, merged upward); then one follow-up PR on #156 with exp/1017-demand's remaining ~1,700 lines in commits by topic: the performance mode; the graph's memory fixes (collection after a complete propagation, shadowed traces, the top level's trace); prims rssKb, perfMode, coreSizes, natToFloat, floatToNat; the level demand; the bench tools and workflows. Merges are Matthew's.",
-   "added": "2026-12-12",
-   "opened": "2026-12-12T10:24-07:00",
-   "minted": "2026-12-12T10:24-07:00",
-   "status": "open",
-   "tags": [
-    "fumola"
-   ],
-   "chips": [
-    "fumola",
-    "report 92"
-   ],
-   "source": "Matthew, 2026-12-12 10:20: \"I want fumola main branch to reflect these reports, if at all possible\"; 10:24: \"this is a good way to close out this chapter, and leave it in a good place for Hazel later\"",
-   "progress": "12-12 11:40: #154 has Vector arrays, merged up through #155 and #156; #157 (pr/1017-reports) carries the rest in commits by topic, plus the fixes since. Waiting on Matthew to merge #152, #154 to #157.",
-   "url": "https://github.com/Adapton/fumola/pulls",
-   "log": [
-    {
-     "at": "2026-12-12T10:08-07:00",
-     "from": "matthew",
-     "chars": 132,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:08-07:00",
-     "from": "claude",
-     "chars": 3063,
-     "asks": false,
-     "words": 527,
-     "read_s": 133,
-     "listen_s": 198,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:08-07:00",
-     "from": "claude",
-     "chars": 1745,
-     "asks": false,
-     "words": 290,
-     "read_s": 73,
-     "listen_s": 109,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:09-07:00",
-     "from": "claude",
-     "chars": 1425,
-     "asks": false,
-     "words": 241,
-     "read_s": 61,
-     "listen_s": 90,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:11-07:00",
-     "from": "matthew",
-     "chars": 24,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:11-07:00",
-     "from": "matthew",
-     "chars": 14,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:11-07:00",
-     "from": "claude",
-     "chars": 687,
-     "asks": false,
-     "words": 120,
-     "read_s": 30,
-     "listen_s": 45,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:15-07:00",
-     "from": "matthew",
-     "chars": 65,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:15-07:00",
-     "from": "claude",
-     "chars": 274,
-     "asks": false,
-     "words": 50,
-     "read_s": 13,
-     "listen_s": 19,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:17-07:00",
-     "from": "claude",
-     "chars": 3636,
-     "asks": false,
-     "words": 643,
-     "read_s": 162,
-     "listen_s": 241,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:18-07:00",
-     "from": "claude",
-     "chars": 326,
-     "asks": false,
-     "words": 58,
-     "read_s": 15,
-     "listen_s": 22,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:20-07:00",
-     "from": "matthew",
-     "chars": 93,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:20-07:00",
-     "from": "claude",
-     "chars": 267,
-     "asks": false,
-     "words": 50,
-     "read_s": 13,
-     "listen_s": 19,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:21-07:00",
-     "from": "matthew",
-     "chars": 97,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:28-07:00",
-     "from": "matthew",
-     "chars": 158,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:28-07:00",
-     "from": "claude",
-     "chars": 1703,
-     "asks": false,
-     "words": 282,
-     "read_s": 71,
-     "listen_s": 106,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:32-07:00",
-     "from": "claude",
-     "chars": 2165,
-     "asks": false,
-     "words": 376,
-     "read_s": 95,
-     "listen_s": 141,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:39-07:00",
-     "from": "matthew",
-     "chars": 11,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:41-07:00",
-     "from": "claude",
-     "chars": 3390,
-     "asks": true,
-     "words": 665,
-     "read_s": 168,
-     "listen_s": 249,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:42-07:00",
-     "from": "matthew",
-     "chars": 126,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:43-07:00",
-     "from": "matthew",
-     "chars": 2,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:45-07:00",
-     "from": "claude",
-     "chars": 1074,
-     "asks": false,
-     "words": 193,
-     "read_s": 49,
-     "listen_s": 72,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:46-07:00",
-     "from": "matthew",
-     "chars": 160,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:46-07:00",
-     "from": "claude",
-     "chars": 43,
-     "asks": false,
-     "words": 8,
-     "read_s": 2,
-     "listen_s": 3,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:47-07:00",
-     "from": "matthew",
-     "chars": 75,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:47-07:00",
-     "from": "claude",
-     "chars": 2140,
-     "asks": false,
-     "words": 368,
-     "read_s": 93,
-     "listen_s": 138,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:48-07:00",
-     "from": "matthew",
-     "chars": 119,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:49-07:00",
-     "from": "claude",
-     "chars": 1032,
-     "asks": false,
-     "words": 162,
-     "read_s": 41,
-     "listen_s": 61,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:54-07:00",
-     "from": "claude",
-     "chars": 1136,
-     "asks": false,
-     "words": 210,
-     "read_s": 53,
-     "listen_s": 79,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:05-07:00",
-     "from": "matthew",
-     "chars": 11,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:05-07:00",
-     "from": "claude",
-     "chars": 2415,
-     "asks": false,
-     "words": 428,
-     "read_s": 108,
-     "listen_s": 160,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:06-07:00",
-     "from": "claude",
-     "chars": 525,
-     "asks": false,
-     "words": 97,
-     "read_s": 24,
-     "listen_s": 36,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:18-07:00",
-     "from": "matthew",
-     "chars": 68,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:18-07:00",
-     "from": "claude",
-     "chars": 542,
-     "asks": false,
-     "words": 98,
-     "read_s": 25,
-     "listen_s": 37,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:18-07:00",
-     "from": "claude",
-     "chars": 366,
-     "asks": false,
-     "words": 58,
-     "read_s": 15,
-     "listen_s": 22,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:19-07:00",
-     "from": "matthew",
-     "chars": 852,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:20-07:00",
-     "from": "claude",
-     "chars": 766,
-     "asks": false,
-     "words": 123,
-     "read_s": 31,
-     "listen_s": 46,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:23-07:00",
-     "from": "claude",
-     "chars": 1475,
-     "asks": true,
-     "words": 197,
-     "read_s": 50,
-     "listen_s": 74,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:26-07:00",
-     "from": "matthew",
-     "chars": 10,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:29-07:00",
-     "from": "claude",
-     "chars": 1850,
-     "asks": false,
-     "words": 269,
-     "read_s": 68,
-     "listen_s": 101,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:30-07:00",
-     "from": "matthew",
-     "chars": 1040,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:31-07:00",
-     "from": "claude",
-     "chars": 696,
-     "asks": true,
-     "words": 110,
-     "read_s": 28,
-     "listen_s": 41,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T11:32-07:00",
-     "from": "matthew",
-     "chars": 122,
      "asks": false,
      "note": "from the transcripts"
     }
@@ -39572,12 +39131,42 @@
    ],
    "source": "Matthew, 2026-12-12, with a screenshot of adapton.org in light mode, its page dark",
    "progress": "Not started; the rule is in memory (web-layout-ratio-and-theme-everywhere)."
+  },
+  {
+   "id": 1031,
+   "area": "Report 93: Fumola and Rust side by side; within one language, a DCG's benefit",
+   "text": "<b>Matthew, 12-12: \"write 93 as the Fumola vs Rust comparison\"; \"patch report 92 to point forward to report 93, and any others that mention 'Rust' as a comparison point --- it only makes sense to compare within one language exec env, when talking about the benefits of a DCG, and let's confirm this claim with data.\"</b> Report 92's program in Fumola and in Rust over adapton_rs (same input, same symbols' levels, same chunks and trees), on the same GitHub runners: the DCG's ratios to its own plain sort within each language, against the ratios across languages. Then forward notes in reports 87, 88, 89 and 92.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:15-07:00",
+   "minted": "2026-12-12T12:15-07:00",
+   "status": "open",
+   "tags": [
+    "reports",
+    "fumola",
+    "adapton"
+   ],
+   "chips": [
+    "report 93",
+    "adapton-rs"
+   ],
+   "source": "Matthew, 2026-12-12 11:50",
+   "progress": "Rust sweeps at report 92 sizes: laptop data in 093/data/rust; the GitHub-runner sweep running (Adapton/adapton-rs)."
   }
  ],
- "next_ticket": 1031,
- "current_ticket": 1027,
- "current_note": "Fumola main reflecting report 92: the PR stack waits on merges",
+ "next_ticket": 1032,
+ "current_ticket": 1031,
+ "current_note": "Report 93: Fumola and Rust side by side",
  "closed_tickets": [
+  {
+   "id": 1027,
+   "area": "Fumola main reflects reports 87, 88 and 92",
+   "added": "2026-12-12",
+   "text": "Land the code behind reports 87, 88 and 92 on Fumola's main.",
+   "source": "Matthew, 2026-12-12 10:20: \"I want fumola main branch to reflect these reports, if at all possible\"; 10:24: \"this is a…",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "Fumola's main has it all: #152 (0f0b529), #154 (002d8df, Vector arrays), #155 (d9f001b), #156 (818577f), #157 (0f5ebd0, the code behind reports 87, 88, 92 and tools/report92),…"
+  },
   {
    "id": 1023,
    "area": "Gnome World (#3202): the slide loads in minutes (220 s Chrome, 377 s Firefox)",
@@ -48000,7 +47589,8 @@
   1018,
   1016,
   1017,
-  1027,
+  1021,
+  1031,
   1030,
   1028,
   1029,
@@ -48072,10 +47662,9 @@
   863,
   852,
   889,
-  962,
-  1021
+  962
  ],
- "current_since": "2026-12-12T11:40-07:00",
+ "current_since": "2026-12-12T12:15-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
@@ -48088,10 +47677,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9848,
-  "words": 2259313,
+  "replies": 9851,
+  "words": 2259599,
   "read_hours_est": 158.2,
-  "listen_hours_est": 235.3,
+  "listen_hours_est": 235.4,
   "read_s_avg": 58,
   "listen_s_avg": 86,
   "days": {
@@ -48546,9 +48135,9 @@
     "chars": 61951
    },
    "2026-12-12": {
-    "replies": 122,
-    "words": 21422,
-    "chars": 123535
+    "replies": 125,
+    "words": 21708,
+    "chars": 125205
    }
   }
  },
