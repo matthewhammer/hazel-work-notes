@@ -40264,7 +40264,7 @@
     "report 95"
    ],
    "source": "found by Claude, 2026-12-12 13:22",
-   "progress": "12-12 13:37: tiny repro n 60, K 1, sticky K+3, #all: query, remove 0, query, remove 1, query → the last merge chunk misses 8075. Puts that never keep an equal thunk (ADAPTON_NO_KEEP=1): right. Added Put edges and Fumola's check_double_use (history mode, ADAPTON_HISTORY=1): no double use within one evaluation; the wider check finds many cross-thunk re-allocations (chunk boundaries moving between allocators). Dirtying through allocation edges (ADAPTON_DIRTY_ALLOC=1): still wrong. Rereading Nominal Adapton's rules before changing more."
+   "progress": "12-12 13:46: FIXED in Adapton/adapton-rs ca56b5d (0.1.1, not yet on crates.io). Cause: no allocation (Put) edges at all in 0.1.0, so a merge's rest thunk that allocated a name and returned a handle to it was never re-checked when another thunk re-allocated that name with other arguments (chunk boundaries move between allocators). Fix, as Nominal Adapton (OOPSLA 2015, Figures 5-6, section 5.2): Put edges recorded for every put inside a thunk in every mode; dirtied when the name's contents change; checked by consistent-action in repair. Also Fumola's signal rule for Get (only when the value differs). Checked: exhaustive small search (n 10-300, K 1-4, sticky K+1..3) clean; report95 agreement tests incl. 1,200 random-order removals pass in both modes; tests/repair_after_reallocation.rs fails on v0.1.0, passes now. Open: Fumola's signal skips Put edges (its item 3) -- does Fumola hit the same case? Check exp/1048-history running. Redo of reports 93/94 started: Rust K sweeps on 0.1.1 at 50k-1M (runs 49024206255, 49024209183, 49024212282, 49024215750)."
   },
   {
    "id": 1049,
