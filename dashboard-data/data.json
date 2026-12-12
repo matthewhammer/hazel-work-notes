@@ -40043,6 +40043,67 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:13-07:00",
+     "from": "matthew",
+     "chars": 12,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:13-07:00",
+     "from": "matthew",
+     "chars": 90,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:13-07:00",
+     "from": "claude",
+     "chars": 146,
+     "asks": false,
+     "words": 24,
+     "read_s": 6,
+     "listen_s": 9,
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:15-07:00",
+     "from": "matthew",
+     "chars": 29,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:15-07:00",
+     "from": "matthew",
+     "chars": 142,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:15-07:00",
+     "from": "matthew",
+     "chars": 22,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:15-07:00",
+     "from": "matthew",
+     "chars": 32,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T13:16-07:00",
+     "from": "matthew",
+     "chars": 196,
+     "asks": false,
+     "note": "from the transcripts"
     }
    ]
   },
@@ -40063,9 +40124,28 @@
     "report 95"
    ],
    "source": "found by Claude, 2026-12-12 13:22"
+  },
+  {
+   "id": 1049,
+   "area": "Projected get and force edges: a pure projection on the edge, in Fumola and adapton-rs",
+   "text": "<b>Matthew, 12-12: \"a 'purely-projected' get/force edge, that also carries a pure function to further refine the value that gets: returned to the user program; compared upon change --- the projection (of a field, or array cell, etc) -- get's stored on the edge and used again during dirtying logic for increased precision. for both Fumola and adapton-rs\"</b> A get (of a cell) or force (of a thunk) that takes a pure projection p (a field, an array cell, a tuple component, ...): the program gets p(v), not v; the edge records p and p(v); signaling a <code>Get</code> edge compares p(new) with the recorded p(v) (Fumola's <code>misaligned</code> test, ^ticket(1048)'s alignment), and repairing a projected <code>Force</code> edge compares p(result), so an edit to a part of a value no reader projected marks nothing. Fumola: syntax or a prim (e.g. <code>@c.field</code>, <code>force t |> p</code>), the edge action and the recipe's rules; adapton-rs: <code>get_with(&c, p)</code> and <code>force_with(&t, p)</code> with <code>p: fn(&T) -> U</code> (a function pointer, compared by address, as thunk bodies are). Measure on report 92's programs: e.g. the sort reading a chunk cell's elements but not its name, or the level tree reading only a node's level.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T13:29-07:00",
+   "minted": "2026-12-12T13:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "design"
+   ],
+   "chips": [
+    "fumola",
+    "adapton-rs"
+   ],
+   "source": "Matthew, 2026-12-12 13:29"
   }
  ],
- "next_ticket": 1049,
+ "next_ticket": 1050,
  "current_ticket": 1047,
  "current_note": "Report 95: salsa against adapton-rs",
  "closed_tickets": [
@@ -48507,6 +48587,7 @@
   1046,
   1047,
   1048,
+  1049,
   1034,
   1035,
   1036,
@@ -48606,9 +48687,9 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9886,
-  "words": 2265169,
-  "read_hours_est": 158.6,
+  "replies": 9890,
+  "words": 2265686,
+  "read_hours_est": 158.7,
   "listen_hours_est": 236.0,
   "read_s_avg": 58,
   "listen_s_avg": 86,
@@ -49064,9 +49145,9 @@
     "chars": 61951
    },
    "2026-12-12": {
-    "replies": 160,
-    "words": 27278,
-    "chars": 157647
+    "replies": 164,
+    "words": 27795,
+    "chars": 160816
    }
   }
  },
