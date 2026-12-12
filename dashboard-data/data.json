@@ -39702,9 +39702,27 @@
     "thesis"
    ],
    "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1046,
+   "area": "Fumola: e.1.size() and e.0.1 parse as one FloatLike index; the VM stops (Adapton/fumola#158)",
+   "text": "<b>Matthew, 12-12: \"let's fix that parse issue, later tonight.\"</b> The parser's <code>e . FloatIndex</code> rule makes <code>cs[start].1.size()</code> and <code>((a, b), c).0.1</code> a single <code>ProjIndex::FloatLike</code>, which <code>vm_stack_cont.rs</code> leaves <code>nyi!</code> (lines 381, 389). Fix in the parser (split the float-like index into two projections) or in the VM (project by each part); a test for both forms; the workaround in cmp-sweep.py's lazy plain sort can go back to the plain form. https://github.com/Adapton/fumola/issues/158",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:42-07:00",
+   "minted": "2026-12-12T12:42-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "parser"
+   ],
+   "chips": [
+    "fumola#158"
+   ],
+   "source": "Matthew, 2026-12-12 12:42",
+   "url": "https://github.com/Adapton/fumola/issues/158"
   }
  ],
- "next_ticket": 1046,
+ "next_ticket": 1047,
  "current_ticket": 1032,
  "current_note": "Report 94: report 92 for Rust",
  "closed_tickets": [
@@ -48143,6 +48161,7 @@
   1021,
   1031,
   1032,
+  1046,
   1034,
   1035,
   1036,
