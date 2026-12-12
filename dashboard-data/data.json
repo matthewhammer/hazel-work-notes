@@ -40636,7 +40636,7 @@
     "report 95"
    ],
    "source": "found by Claude, 2026-12-12 13:22",
-   "progress": "12-12 14:35: FUMOLA HAS THE SAME BUG. Its correctness workflow (exact checks, run 49025131321): kept, queried removals go wrong at #all / #fraction 0.25 for n 300 K 3 (0..257) and n 3000 K 4, in every mode (perf and history, JIT and not); scratch removals all right; K 6 and 8 all right. Cause as in adapton-rs: signal skipped Put edges. Fix on exp/1048-correctness (signal marks Put edges whose allocation differs; repair checks them by consistent-action), correctness rerun 49029209346. Report 92: its demand sweeps (scratch) re-run with exact checks at 50k and 100k: 72 rows all right; its 50k memory sequence re-run kept and checked: K 8 (one, frac 0.25, all, minimum) all right, K 12 rerunning. Reports 94 and 93 re-measured on adapton-rs 0.1.1 with every result checked and republished with revision notes; 93's claim 'alike at K = 8' weakened to 'same shape, different levels'; its false 'both pay against plain tree reduction' fixed. adapton-rs README re-generated. Next: Fumola fix to main (PR, Matthew's OK), then report 92 re-measured on the fixed engine.",
+   "progress": "12-12 15:59: FUMOLA FIXED, PR Adapton/fumola#159 open (Matthew's OK to merge). Fumola had a second, different bug: a thunk dirtied while it ran (a later re-evaluation re-allocated a name it had used) had its demand edge aligned at force_end, hiding a stale result behind a clean edge where signaling stops; minimal case n 200 K 1 two kept removals; found with FUMOLA_ENGINE_LOG. Fix (Nominal Adapton's all-clean-out at the end): force_end keeps the demand edge signaled when the trace is dirty; repair_resume realigns only clean targets; a repair walk re-walks if edges were signaled again; plus allocation edges marked and checked. Verified: correctness.yml 120/120 configurations (run 49034992357); report 92's 50k memory sequences right for every arm (49035015205); engine tests pass. adapton-rs got the same rules (5d8555e, not published). Report 92 re-measuring on the fixed engine: demand 50k 49037427587, 100k 49037429860, K sweep 100k 49037432110, min 49037434312/49037436536, mem 49037438914/49037441507.",
    "log": [
     {
      "at": "2026-12-12T13:36-07:00",
@@ -49346,8 +49346,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9915,
-  "words": 2269074,
+  "replies": 9916,
+  "words": 2269260,
   "read_hours_est": 158.9,
   "listen_hours_est": 236.4,
   "read_s_avg": 58,
@@ -49804,9 +49804,9 @@
     "chars": 61951
    },
    "2026-12-12": {
-    "replies": 189,
-    "words": 31183,
-    "chars": 181108
+    "replies": 190,
+    "words": 31369,
+    "chars": 182190
    }
   }
  },
