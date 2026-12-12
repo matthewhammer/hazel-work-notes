@@ -39130,7 +39130,7 @@
     "matthewhammer.org"
    ],
    "source": "Matthew, 2026-12-12, with a screenshot of adapton.org in light mode, its page dark",
-   "progress": "Not started; the rule is in memory (web-layout-ratio-and-theme-everywhere).",
+   "progress": "Not started; the rule is in memory (web-layout-ratio-and-theme-everywhere). 12-12 13:57: adapton.org: the theme now drives the whole page (light default, dark palette under the system's dark preference and data-theme=dark, every colour a token, theme-support meta); live. The layout ratio still to do there, and on fumola.org.",
    "log": [
     {
      "at": "2026-12-12T11:39-07:00",
@@ -40344,7 +40344,8 @@
      "effort": "high",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "progress": "12-12 13:57: Adapton/report95 created (public): salsa 0.28.7 and adapton-rs 0.1.1, the same lazy chunked merge sort and demand in both (src/salsa_sort.rs keeps adapton-rs's shape: inputs as list cells, tracked runs, interned merge rests, tracked subtrees), plain baselines, bench rows checked against a sort from scratch; tests (both modes); tools/run.py (each system tuned for K) + render.py (plots, tables, standalone SVGs); CI + report.yml publishing to adapton.github.io/report95. First runs going. Its agreement test found ^ticket(1048)."
   },
   {
    "id": 1048,
@@ -40363,7 +40364,7 @@
     "report 95"
    ],
    "source": "found by Claude, 2026-12-12 13:22",
-   "progress": "12-12 13:46: FIXED in Adapton/adapton-rs ca56b5d (0.1.1, not yet on crates.io). Cause: no allocation (Put) edges at all in 0.1.0, so a merge's rest thunk that allocated a name and returned a handle to it was never re-checked when another thunk re-allocated that name with other arguments (chunk boundaries move between allocators). Fix, as Nominal Adapton (OOPSLA 2015, Figures 5-6, section 5.2): Put edges recorded for every put inside a thunk in every mode; dirtied when the name's contents change; checked by consistent-action in repair. Also Fumola's signal rule for Get (only when the value differs). Checked: exhaustive small search (n 10-300, K 1-4, sticky K+1..3) clean; report95 agreement tests incl. 1,200 random-order removals pass in both modes; tests/repair_after_reallocation.rs fails on v0.1.0, passes now. Open: Fumola's signal skips Put edges (its item 3) -- does Fumola hit the same case? Check exp/1048-history running. Redo of reports 93/94 started: Rust K sweeps on 0.1.1 at 50k-1M (runs 49024206255, 49024209183, 49024212282, 49024215750).",
+   "progress": "12-12 13:57: adapton-rs 0.1.1 published to crates.io (tag v0.1.1). Correctness audit of recent reports: Rust bench's memory arms now check every kept edit (they checked nothing); Fumola's bench checks every repair exactly against the sort from scratch (it checked only sorted + long enough) and, CHECK=1, every kept edit; Fumola correctness workflow (exp/1048-correctness, run 49025131321) running incl. the two sequences that broke adapton-rs. Report 94 redo: K re-tuned on 0.1.1 (50k 10/12, 100k 12/14, 500k 12/16, 1M 12/16); checked full sweeps 50k-500k in, 252 rows all right; 1M pending. Then 93, README figures.",
    "log": [
     {
      "at": "2026-12-12T13:36-07:00",
