@@ -37607,10 +37607,46 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1015,
+   "area": "Hazel performance: load time (^ticket(1006) follow-up)",
+   "text": "<b>Cache the game slides' parse and type check, the largest cost left in a slide's load after ^report(91)'s fix.</b> On build B5 pinball spends ~2 s in the type check and ~0.9 s parsing before it draws. First count (profile branch trial/1006-load-profile, LoadCounts): how many times one load type-checks and parses, and whether the same text twice. Then cache by text where it repeats (in memory first; across loads only if saving the map costs less than computing it). Noticed on the way: MakeTerm's <code>from_zip_for_sem_with_completion</code> memo stores the function still waiting for <code>~root</code>, so it never saves work. Results go into ^report(91).",
+   "source": "Matthew, 2026-12-12: chose \"Cache slide type checks\" as the next load-time step; 06:38 \"be sure to mint and enqueue tickets for each piece of work we are doing\"",
+   "url": "https://github.com/hazelgrove/hazel/pull/3010",
+   "tags": [
+    "hazel",
+    "performance"
+   ],
+   "minted": "2026-12-12T06:38-07:00"
+  },
+  {
+   "id": 1016,
+   "area": "PR #3010: full tests time out",
+   "text": "<b>Every full-test run on #3010 since 12-08 passed its 100 minutes.</b> The hazel-jit slide sweep (test/Test_HazelJit.re) runs each slide in the interpreter with no limit, and the four game programs added 12-07 (pinball, gnome-dig and their foreign-model versions) take ~40 min there (runs 48871929448, 48891222585). baa3e94494 leaves them out of the sweep under a named reason, and names any slide over 30 s in the trail. Done when the full tests pass on #3010.",
+   "source": "Found 2026-12-12 06:00 checking #3010's CI after the compiled-init change; Matthew 06:38: mint a ticket for each piece of work",
+   "url": "https://github.com/hazelgrove/hazel/pull/3010",
+   "tags": [
+    "hazel",
+    "ci"
+   ],
+   "minted": "2026-12-12T06:38-07:00"
+  },
+  {
+   "id": 1017,
+   "area": "Fumola DCG: ^report(92), Varying Demand for Incremental Sorting Traces",
+   "text": "<b>A new WIP report: \"Varying Demand for Incremental Sorting Traces\".</b> Repeat the Fumola sort experiments at ~50k elements, demanding a prefix of the sorted output of varying size after each edit. Compare against plain Fumola sort from scratch on the same size (no plain-Rust comparisons: that is about compiling, not DCG mechanics). Pick the best two K (lowest crossover; fastest expected repair), hold each fixed, one crossover plot per K with one line per demand size. Interpreted or compiled, whichever gets numbers fastest. Publish live and say when.",
+   "source": "Matthew, 2026-12-12 ~06:30: \"I also want to draft a new WIP report, title: 'Varying Demand for Incremental Sorting Traces' ... Let me know when you have the initial numbers and plots live somewhere to see.\"",
+   "url": "https://matthewhammer.org/hazel/reports/092/",
+   "tags": [
+    "report",
+    "fumola"
+   ],
+   "minted": "2026-12-12T06:38-07:00"
   }
  ],
- "next_ticket": 1015,
- "current_ticket": 1014,
+ "next_ticket": 1018,
+ "current_ticket": 1017,
  "current_note": "^ticket(1014): the foreign checkpoint hitch (about 180 ms with the history growing) and the store starting from init; the Slack invitation waits on #3010s deploy",
  "closed_tickets": [
   {
@@ -45974,6 +46010,9 @@
   }
  ],
  "queue": [
+  1016,
+  1015,
+  1017,
   1014,
   1013,
   1007,
@@ -46042,7 +46081,7 @@
   889,
   962
  ],
- "current_since": "2026-12-11T11:40-07:00",
+ "current_since": "2026-12-12T06:38-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
