@@ -1,5 +1,312 @@
 [
  {
+  "id": 1026,
+  "area": "Series index: the reports in the 70s lost their thumbnails",
+  "text": "<b>Matthew, 12-12: the series index \"is missing lots of thumbnails --- the reports in the 70s\".</b> An earlier publish had copied the reports repo's index.html over the site's, dropping 39 cards.",
+  "added": "2026-12-12",
+  "opened": "2026-12-12T09:50-07:00",
+  "minted": "2026-12-12T09:50-07:00",
+  "status": "done",
+  "tags": [
+   "reports"
+  ],
+  "chips": [
+   "reports site"
+  ],
+  "source": "Matthew, 2026-12-12",
+  "progress": "matthewhammer.github.io f66ee81d: 92 cards again",
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T09:47-07:00",
+  "outcome": "92 cards on the live index (f66ee81d)",
+  "metrics": {
+   "open_minutes": -2,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
+  "id": 1025,
+  "area": "Fumola: arrays back on im_rc::Vector",
+  "text": "<b>Matthew, 12-12: \"The underlying array representation from im_rc should have an efficient way to share\"; \"let's use Vector from im_rc instead of raw arrays\".</b> The contiguous Rc buffer of the Wasm work (acd12a6) copied a split's suffix and every slice and concat, which made the array plain sort's memory higher than the tree sort's in ^report(92).",
+  "added": "2026-12-12",
+  "opened": "2026-12-12T09:50-07:00",
+  "minted": "2026-12-12T09:50-07:00",
+  "status": "done",
+  "tags": [
+   "fumola",
+   "performance"
+  ],
+  "chips": [
+   "fumola",
+   "report 92"
+  ],
+  "source": "Matthew, 2026-12-12, on ^report(92) figure 5",
+  "progress": "exp/1017-demand 5002148, b37dc51",
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T09:47-07:00",
+  "outcome": "exp/1017-demand 5002148; correct with and without perf mode (b37dc51)",
+  "metrics": {
+   "open_minutes": -2,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
+  "id": 1024,
+  "area": "Fumola: nodes no edge reaches, removed after a complete change propagation (performance mode)",
+  "text": "<b>Matthew, 12-12: \"Now try to introduce a fix, that's enabled by adapton performance mode\"; \"defer that removal step to after a complete change propagation\"; \"we shouldn't do a walk to find nodes to collect, somehow we need to maintain a list of candidates\".</b> The repair's del-edges-out records each target as a candidate; when the force that began the propagation finishes (at whatever stack depth it began), the candidates no edge reads any more are removed with their versions and trace edges, whose targets join the worklist.",
+  "added": "2026-12-12",
+  "opened": "2026-12-12T09:50-07:00",
+  "minted": "2026-12-12T09:50-07:00",
+  "status": "done",
+  "tags": [
+   "fumola",
+   "adapton",
+   "performance"
+  ],
+  "chips": [
+   "fumola",
+   "report 92"
+  ],
+  "source": "Matthew, 2026-12-12, on ^report(92)'s memory growth",
+  "progress": "exp/1017-demand 657fe2a, 9bccffb",
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T09:47-07:00",
+  "outcome": "Runs once per propagation; on ^report(92)'s bench every candidate is re-read by the re-created named nodes, so it removes none there (perf-check 48995491748). The growth is being found by ^ticket(1020).",
+  "metrics": {
+   "open_minutes": -2,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
+  "id": 1015,
+  "area": "Hazel performance: load time (^ticket(1006) follow-up)",
+  "text": "<b>Cache the game slides' parse and type check, the largest cost left in a slide's load after ^report(91)'s fix.</b> On build B5 pinball spends ~2 s in the type check and ~0.9 s parsing before it draws. First count (profile branch trial/1006-load-profile, LoadCounts): how many times one load type-checks and parses, and whether the same text twice. Then cache by text where it repeats (in memory first; across loads only if saving the map costs less than computing it). Noticed on the way: MakeTerm's <code>from_zip_for_sem_with_completion</code> memo stores the function still waiting for <code>~root</code>, so it never saves work. Results go into ^report(91).",
+  "source": "Matthew, 2026-12-12: chose \"Cache slide type checks\" as the next load-time step; 06:38 \"be sure to mint and enqueue tickets for each piece of work we are doing\"",
+  "url": "https://github.com/hazelgrove/hazel/pull/3010",
+  "tags": [
+   "hazel",
+   "performance"
+  ],
+  "minted": "2026-12-12T06:38-07:00",
+  "log": [
+   {
+    "at": "2026-12-12T06:33-07:00",
+    "from": "matthew",
+    "chars": 23,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:37-07:00",
+    "from": "claude",
+    "chars": 1013,
+    "asks": false,
+    "words": 178,
+    "read_s": 45,
+    "listen_s": 67,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:38-07:00",
+    "from": "matthew",
+    "chars": 94,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:39-07:00",
+    "from": "matthew",
+    "chars": 285,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:40-07:00",
+    "from": "matthew",
+    "chars": 355,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:40-07:00",
+    "from": "claude",
+    "chars": 158,
+    "asks": false,
+    "words": 24,
+    "read_s": 6,
+    "listen_s": 9,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:41-07:00",
+    "from": "claude",
+    "chars": 550,
+    "asks": false,
+    "words": 95,
+    "read_s": 24,
+    "listen_s": 36,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:42-07:00",
+    "from": "matthew",
+    "chars": 164,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:42-07:00",
+    "from": "matthew",
+    "chars": 96,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T06:42-07:00",
+    "from": "matthew",
+    "chars": 60,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "status": "done",
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T09:47-07:00",
+  "outcome": "Counted on trial/1006-load-profile (LoadCounts): one load type-checks and parses each text once, so a cache by text within a load saves nothing. The parse cost of a big slide is in ^ticket(1023).",
+  "metrics": {
+   "open_minutes": null,
+   "matthew_messages": 7,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 2798,
+   "tokens_est": 699,
+   "sync_minutes_est": 9.0,
+   "replies": 3,
+   "claude_words": 297,
+   "read_minutes_est": 1.2,
+   "listen_minutes_est": 1.9,
+   "read_s_avg": 25,
+   "listen_s_avg": 37,
+   "models": {
+    "Opus 5.5 · Medium": 1.0
+   }
+  }
+ },
+ {
+  "id": 1019,
+  "area": "Fumola: a performance mode, every overhead switched off and each measured",
+  "text": "<b>A performance mode for Fumola's graph runtime</b>, so timing and memory runs measure the DCG, not its instrumentation. Found 12-12 on ^report(92): the graph's History (every event, node version and edge, copied, an output used by no algorithm) was always on, and memory grew with every edit. Candidates, each a switch, each measured alone (an ablation run): (1) the History, now off by FUMOLA_ADAPTON_HISTORY=0 (exp/1017-demand a265ad9); (2) old node versions kept per meta-time beside the latest (whether repair or time navigation needs them: Matthew's call); (3) Counters.add/inc in the library's chunk code, a peek and a poke per leaf and per merged chunk; (4) BigUint edge ids and meta-times (a u64 would do); (5) im_rc persistent maps for the graph's tables (what makes A.scratch cheap; plain maps without scratch); (6) settings checked on every put (check_double_use, put_matches_equal_values); (7) the second index time_space beside space_time; (8) per-step statistics and hooks (JIT counts, clock hook). Also for fair memory: prim rssKb calls malloc_trim(0) first (a265ad9). <b>Plan (Matthew, 12-12: \"Let's redo everything in report 92 once we have a performance mode for Fumola, with no history\"):</b> one switch, FUMOLA_PERF=1; first the safe items (history, the library's counters, the double-use check, per-step statistics), then the representation changes (u64 ids, plain maps, the second index), each measured alone; then every sweep of ^report(92) again under it. Open question for Matthew: may the mode keep only each node's latest version (item 2)?",
+  "source": "Matthew, 2026-12-12: \"oh --- we should be running with no history --- that's a huge overhead\"; \"maybe we need to have an optimized (performance) mode for Fumola, and think through all of the things affected\"",
+  "tags": [
+   "fumola",
+   "performance"
+  ],
+  "minted": "2026-12-12T08:08-07:00",
+  "log": [
+   {
+    "at": "2026-12-12T08:07-07:00",
+    "from": "matthew",
+    "chars": 71,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T08:07-07:00",
+    "from": "matthew",
+    "chars": 110,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T08:07-07:00",
+    "from": "claude",
+    "chars": 315,
+    "asks": false,
+    "words": 47,
+    "read_s": 12,
+    "listen_s": 18,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T08:07-07:00",
+    "from": "claude",
+    "chars": 161,
+    "asks": false,
+    "words": 28,
+    "read_s": 7,
+    "listen_s": 10,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T08:08-07:00",
+    "from": "matthew",
+    "chars": 94,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T08:08-07:00",
+    "from": "claude",
+    "chars": 114,
+    "asks": false,
+    "words": 18,
+    "read_s": 5,
+    "listen_s": 7,
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T08:09-07:00",
+    "from": "matthew",
+    "chars": 191,
+    "asks": false,
+    "note": "from the transcripts"
+   }
+  ],
+  "status": "done",
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T09:47-07:00",
+  "outcome": "The mode is on exp/1017-demand (FUMOLA_PERF=1): history off, newest version only per space-time, Counters off, check_double_use off; ^report(92) redone under it. Each switch alone is ^ticket(1022).",
+  "metrics": {
+   "open_minutes": null,
+   "matthew_messages": 4,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 1056,
+   "tokens_est": 264,
+   "sync_minutes_est": 2.0,
+   "replies": 3,
+   "claude_words": 93,
+   "read_minutes_est": 0.4,
+   "listen_minutes_est": 0.6,
+   "read_s_avg": 8,
+   "listen_s_avg": 12,
+   "models": {
+    "Opus 5.5 · Medium": 1.0
+   }
+  }
+ },
+ {
   "id": 1009,
   "area": "Meeting: agenda for Cyrus, 2026-12-11",
   "text": "<b>^report(89), the agenda for today’s meeting with Cyrus (public WIP), iterated with Matthew over the two hours before it.</b> Five items in his order: (1) hazel-jit: new features for Gnome world, mutable cells (#2873), aside; (2) hazeljs; (3) Gnome world toward 100% Hazel, with the dashboard’s 🌰 table; (4) Pinball and Gnome Dig as livelits in slides; (5) collections: canonical sequences and maps, trace maintenance against data-structure maintenance. Figures borrowed from ^report(82) to ^report(88).",

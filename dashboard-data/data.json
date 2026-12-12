@@ -37704,105 +37704,6 @@
    ]
   },
   {
-   "id": 1015,
-   "area": "Hazel performance: load time (^ticket(1006) follow-up)",
-   "text": "<b>Cache the game slides' parse and type check, the largest cost left in a slide's load after ^report(91)'s fix.</b> On build B5 pinball spends ~2 s in the type check and ~0.9 s parsing before it draws. First count (profile branch trial/1006-load-profile, LoadCounts): how many times one load type-checks and parses, and whether the same text twice. Then cache by text where it repeats (in memory first; across loads only if saving the map costs less than computing it). Noticed on the way: MakeTerm's <code>from_zip_for_sem_with_completion</code> memo stores the function still waiting for <code>~root</code>, so it never saves work. Results go into ^report(91).",
-   "source": "Matthew, 2026-12-12: chose \"Cache slide type checks\" as the next load-time step; 06:38 \"be sure to mint and enqueue tickets for each piece of work we are doing\"",
-   "url": "https://github.com/hazelgrove/hazel/pull/3010",
-   "tags": [
-    "hazel",
-    "performance"
-   ],
-   "minted": "2026-12-12T06:38-07:00",
-   "log": [
-    {
-     "at": "2026-12-12T06:33-07:00",
-     "from": "matthew",
-     "chars": 23,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:37-07:00",
-     "from": "claude",
-     "chars": 1013,
-     "asks": false,
-     "words": 178,
-     "read_s": 45,
-     "listen_s": 67,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:38-07:00",
-     "from": "matthew",
-     "chars": 94,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:39-07:00",
-     "from": "matthew",
-     "chars": 285,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:40-07:00",
-     "from": "matthew",
-     "chars": 355,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:40-07:00",
-     "from": "claude",
-     "chars": 158,
-     "asks": false,
-     "words": 24,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:41-07:00",
-     "from": "claude",
-     "chars": 550,
-     "asks": false,
-     "words": 95,
-     "read_s": 24,
-     "listen_s": 36,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:42-07:00",
-     "from": "matthew",
-     "chars": 164,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:42-07:00",
-     "from": "matthew",
-     "chars": 96,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T06:42-07:00",
-     "from": "matthew",
-     "chars": 60,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 1016,
    "area": "PR #3010: full tests time out",
    "text": "<b>Every full-test run on #3010 since 12-08 passed its 100 minutes.</b> The hazel-jit slide sweep (test/Test_HazelJit.re) runs each slide in the interpreter with no limit, and the four game programs added 12-07 (pinball, gnome-dig and their foreign-model versions) take ~40 min there (runs 48871929448, 48891222585). baa3e94494 leaves them out of the sweep under a named reason, and names any slide over 30 s in the trail. Done when the full tests pass on #3010.",
@@ -37890,7 +37791,8 @@
      "effort": "medium",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "progress": "12-12 09:44: the demand, minimum-element and memory sweeps rerun on 5e54619 (perf mode, im_rc Vector arrays, ^ticket(1024)'s collection); the timing sections republish after them, the memory section after ^ticket(1020)'s table."
   },
   {
    "id": 1018,
@@ -38934,84 +38836,8 @@
      "note": "from the transcripts"
     }
    ],
-   "url": "https://github.com/hazelgrove/hazel/pull/3202"
-  },
-  {
-   "id": 1019,
-   "area": "Fumola: a performance mode, every overhead switched off and each measured",
-   "text": "<b>A performance mode for Fumola's graph runtime</b>, so timing and memory runs measure the DCG, not its instrumentation. Found 12-12 on ^report(92): the graph's History (every event, node version and edge, copied, an output used by no algorithm) was always on, and memory grew with every edit. Candidates, each a switch, each measured alone (an ablation run): (1) the History, now off by FUMOLA_ADAPTON_HISTORY=0 (exp/1017-demand a265ad9); (2) old node versions kept per meta-time beside the latest (whether repair or time navigation needs them: Matthew's call); (3) Counters.add/inc in the library's chunk code, a peek and a poke per leaf and per merged chunk; (4) BigUint edge ids and meta-times (a u64 would do); (5) im_rc persistent maps for the graph's tables (what makes A.scratch cheap; plain maps without scratch); (6) settings checked on every put (check_double_use, put_matches_equal_values); (7) the second index time_space beside space_time; (8) per-step statistics and hooks (JIT counts, clock hook). Also for fair memory: prim rssKb calls malloc_trim(0) first (a265ad9). <b>Plan (Matthew, 12-12: \"Let's redo everything in report 92 once we have a performance mode for Fumola, with no history\"):</b> one switch, FUMOLA_PERF=1; first the safe items (history, the library's counters, the double-use check, per-step statistics), then the representation changes (u64 ids, plain maps, the second index), each measured alone; then every sweep of ^report(92) again under it. Open question for Matthew: may the mode keep only each node's latest version (item 2)?",
-   "source": "Matthew, 2026-12-12: \"oh --- we should be running with no history --- that's a huge overhead\"; \"maybe we need to have an optimized (performance) mode for Fumola, and think through all of the things affected\"",
-   "tags": [
-    "fumola",
-    "performance"
-   ],
-   "minted": "2026-12-12T08:08-07:00",
-   "log": [
-    {
-     "at": "2026-12-12T08:07-07:00",
-     "from": "matthew",
-     "chars": 71,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T08:07-07:00",
-     "from": "matthew",
-     "chars": 110,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T08:07-07:00",
-     "from": "claude",
-     "chars": 315,
-     "asks": false,
-     "words": 47,
-     "read_s": 12,
-     "listen_s": 18,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T08:07-07:00",
-     "from": "claude",
-     "chars": 161,
-     "asks": false,
-     "words": 28,
-     "read_s": 7,
-     "listen_s": 10,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T08:08-07:00",
-     "from": "matthew",
-     "chars": 94,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T08:08-07:00",
-     "from": "claude",
-     "chars": 114,
-     "asks": false,
-     "words": 18,
-     "read_s": 5,
-     "listen_s": 7,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T08:09-07:00",
-     "from": "matthew",
-     "chars": 191,
-     "asks": false,
-     "note": "from the transcripts"
-    }
-   ]
+   "url": "https://github.com/hazelgrove/hazel/pull/3202",
+   "progress": "PR #3202 draft. Level 1 with digging, HUD and minimap, Rules/Ops modules (6727f32); 34-48 fps in Chrome once loaded. The load time is ^ticket(1023)."
   },
   {
    "id": 1020,
@@ -39058,7 +38884,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "progress": "12-12 09:40: prim \"coreSizes\" (exp/1017-demand 86124b0, 5e54619): entries and JSON bytes for the store, env, stack, debug output and every component of the DCG; cmp-sweep.py SIZES=bytes prints it after each kept removal, tools/sizes-table.py the growth per removal. First table running in perf-check."
   },
   {
    "id": 1021,
@@ -39092,12 +38919,100 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1022,
+   "area": "Fumola: the performance mode's switches, each measured alone (^ticket(1019) follow-up)",
+   "text": "<b>An ablation of the performance mode:</b> each switch turned on alone against the full mode (history off; newest version only per space-time; Counters off; check_double_use off), timed and in memory on ^report(92)'s bench, then the remaining candidates of ^ticket(1019) (BigUint ids and meta-times, persistent maps, settings checked per put), each a switch. Results into ^report(92) section 2.6.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T09:50-07:00",
+   "minted": "2026-12-12T09:50-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "performance"
+   ],
+   "chips": [
+    "fumola",
+    "report 92"
+   ],
+   "source": "Split from ^ticket(1019), 12-12 09:50, when the mode itself was done (Matthew: \"please update the dashboard by closing tickets, and minting new ones for new work or ongoing work\")",
+   "progress": "Not started; the mode it ablates is on exp/1017-demand (FUMOLA_PERF=1)."
+  },
+  {
+   "id": 1023,
+   "area": "Gnome World (#3202): the slide loads in minutes (220 s Chrome, 377 s Firefox)",
+   "text": "<b>Gnome World's slide takes minutes to load in every browser</b>, then plays at ~50 updates a second; Firefox's \"Stack overflow\" (^ticket(1018)) is gone since the modules (6727f32), and what looked like a Firefox hang is this load (run 48995876911: 377 s, no error). gnome-dig (124 KB) loads in 11 s; Gnome World (165 KB, Rules and Ops modules) in 220 s, with 4 errors on the page. A Chrome profile of the load (run 48997077115, a build with names): the main thread is idle 81% of it, its work ~65 s parsing the slide's text (parse_text, remold); the rest is in the evaluation worker, profiled next. Then find the 4 errors, remove the cost, and check load time in Chrome and Firefox.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T09:50-07:00",
+   "minted": "2026-12-12T09:50-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "livelits",
+    "performance"
+   ],
+   "chips": [
+    "gnome world",
+    "load time"
+   ],
+   "source": "Found 12-12 09:20 by the Firefox slide check (scripts/slide_check_firefox.py) waiting out the page",
+   "progress": "Main-thread profile done; worker profile running (slide-check.yml on trial/1018-gnome-world, 2393d1a20e).",
+   "url": "https://github.com/hazelgrove/hazel/pull/3202"
   }
  ],
- "next_ticket": 1022,
- "current_ticket": 1018,
- "current_note": "^ticket(1014): the foreign checkpoint hitch (about 180 ms with the history growing) and the store starting from init; the Slack invitation waits on #3010s deploy",
+ "next_ticket": 1027,
+ "current_ticket": 1023,
+ "current_note": "Gnome World load: the evaluation worker's profile",
  "closed_tickets": [
+  {
+   "id": 1026,
+   "area": "Series index: the reports in the 70s lost their thumbnails",
+   "added": "2026-12-12",
+   "text": "Matthew, 12-12: the series index \"is missing lots of thumbnails --- the reports in the 70s\".",
+   "source": "Matthew, 2026-12-12",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "92 cards on the live index (f66ee81d)"
+  },
+  {
+   "id": 1025,
+   "area": "Fumola: arrays back on im_rc::Vector",
+   "added": "2026-12-12",
+   "text": "Matthew, 12-12: \"The underlying array representation from im_rc should have an efficient way to share\"; \"let's use Vector from im_rc instead of raw arrays\".",
+   "source": "Matthew, 2026-12-12, on ^report(92) figure 5",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "exp/1017-demand 5002148; correct with and without perf mode (b37dc51)"
+  },
+  {
+   "id": 1024,
+   "area": "Fumola: nodes no edge reaches, removed after a complete change propagation (performance mode)",
+   "added": "2026-12-12",
+   "text": "Matthew, 12-12: \"Now try to introduce a fix, that's enabled by adapton performance mode\"; \"defer that removal step to after a complete change propagation\"; \"we shouldn't do a walk to find nodes to collect, somehow we need to maintain a list of candidates\".",
+   "source": "Matthew, 2026-12-12, on ^report(92)'s memory growth",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "Runs once per propagation; on ^report(92)'s bench every candidate is re-read by the re-created named nodes, so it removes none there (perf-check 48995491748). The growth is being…"
+  },
+  {
+   "id": 1015,
+   "area": "Hazel performance: load time (^ticket(1006) follow-up)",
+   "text": "Cache the game slides' parse and type check, the largest cost left in a slide's load after ^report(91)'s fix.",
+   "source": "Matthew, 2026-12-12: chose \"Cache slide type checks\" as the next load-time step; 06:38 \"be sure to mint and enqueue…",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "Counted on trial/1006-load-profile (LoadCounts): one load type-checks and parses each text once, so a cache by text within a load saves nothing. The parse cost of a big slide is…"
+  },
+  {
+   "id": 1019,
+   "area": "Fumola: a performance mode, every overhead switched off and each measured",
+   "text": "A performance mode for Fumola's graph runtime",
+   "source": "Matthew, 2026-12-12: \"oh --- we should be running with no history --- that's a huge overhead\"; \"maybe we need to have…",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "The mode is on exp/1017-demand (FUMOLA_PERF=1): history off, newest version only per space-time, Counters off, check_double_use off; ^report(92) redone under it. Each switch alone…"
+  },
   {
    "id": 1009,
    "area": "Meeting: agenda for Cyrus, 2026-12-11",
@@ -47460,11 +47375,11 @@
  ],
  "queue": [
   1018,
+  1023,
   1016,
-  1015,
   1017,
   1020,
-  1019,
+  1022,
   1007,
   1004,
   1014,
@@ -47534,7 +47449,7 @@
   962,
   1021
  ],
- "current_since": "2026-12-12T07:03-07:00",
+ "current_since": "2026-12-12T09:48-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
