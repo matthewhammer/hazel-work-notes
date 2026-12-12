@@ -38631,9 +38631,21 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1020,
+   "area": "Fumola: measure each component of the core state and of the DCG (^report(92)'s memory growth)",
+   "text": "<b>A measurement of Fumola's state by component, to find what grows with each kept edit</b> (^report(92) section 2.5: up to 5 MB an edit in the performance mode, history off, newest versions only). A primitive that walks the core state (the VM's stack, environment, store, counters) and every part of the DCG (nodes by space and time, their versions, the time-space index, edges, edges by target, the stack, the trace, the history), and reports each one's entries and estimated bytes, values shared between parts counted once, by pointer. The bench records it after each kept edit; the report plots memory by component.",
+   "source": "Matthew, 2026-12-12 ~08:40: \"to diagnose the memory growth, we should have a way to measure each component of the Fumola Core state. And each component of the DCG. We can measure this, rather than keep counts.\"",
+   "tags": [
+    "fumola",
+    "performance",
+    "report"
+   ],
+   "minted": "2026-12-12T08:36-07:00"
   }
  ],
- "next_ticket": 1020,
+ "next_ticket": 1021,
  "current_ticket": 1018,
  "current_note": "^ticket(1014): the foreign checkpoint hitch (about 180 ms with the history growing) and the store starting from init; the Slack invitation waits on #3010s deploy",
  "closed_tickets": [
@@ -47002,6 +47014,7 @@
   1016,
   1015,
   1017,
+  1020,
   1019,
   1014,
   1013,
