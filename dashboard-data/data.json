@@ -37792,7 +37792,7 @@
      "note": "from the transcripts"
     }
    ],
-   "progress": "12-12 11:40: republished on the final data (Adapton/fumola 30e73e4): the level demand at sticky level K + 8, the three graph fixes, a discussion of seven open questions with responses, appendices A (turn-key), B (few sizes), C (memory). Live at matthewhammer.org/hazel/reports/092."
+   "progress": "12-12 12:27: section 2.8 added: 100,000 elements with K tuned again (still 8 and 12; K = 12 now pays sooner for the whole output, 2.69 edits), the minimum element and memory at 100,000 (tables 9, 10). Republished. 12-12 11:40: republished on the final data (Adapton/fumola 30e73e4): the level demand at sticky level K + 8, the three graph fixes, a discussion of seven open questions with responses, appendices A (turn-key), B (few sizes), C (memory). Live at matthewhammer.org/hazel/reports/092."
   },
   {
    "id": 1018,
@@ -38885,7 +38885,7 @@
      "note": "from the transcripts"
     }
    ],
-   "progress": "12-12 09:40: prim \"coreSizes\" (exp/1017-demand 86124b0, 5e54619): entries and JSON bytes for the store, env, stack, debug output and every component of the DCG; cmp-sweep.py SIZES=bytes prints it after each kept removal, tools/sizes-table.py the growth per removal. First table running in perf-check."
+   "progress": "12-12 09:40: prim \"coreSizes\" (exp/1017-demand 86124b0, 5e54619): entries and JSON bytes for the store, env, stack, debug output and every component of the DCG; cmp-sweep.py SIZES=bytes prints it after each kept removal, tools/sizes-table.py the growth per removal. First table running in perf-check. 2026-12-12 12:29: Astra's point 9 (^ticket(1033)): split memory into live graph, retained-undemanded, unreachable awaiting collection, allocator overhead, application data, intentional history; test for a steady state over thousands of edits alternating demand growth and shrinkage; and the same in adapton_rs (report 94's memory grows with the input)."
   },
   {
    "id": 1021,
@@ -39014,7 +39014,7 @@
     "report 92"
    ],
    "source": "Matthew, 2026-12-12 10:54: \"the title talks about a sort trace. So that's not in scope, though it's also worthy of comparison too.\"",
-   "progress": "Not started.",
+   "progress": "Not started. 2026-12-12 12:29: Astra's point 7 (^ticket(1033)): make the trace-vs-collection distinction prominent in report 92's introduction; a comparison with persistent balanced trees or treaps quantifies the cost of generality; neither needs to win.",
    "log": [
     {
      "at": "2026-12-12T10:50-07:00",
@@ -39159,7 +39159,7 @@
     "adapton-rs"
    ],
    "source": "Matthew, 2026-12-12 11:50",
-   "progress": "Rust sweeps at report 92 sizes: laptop data in 093/data/rust; the GitHub-runner sweep running (Adapton/adapton-rs).",
+   "progress": "12-12 12:27: section 2.6 added: 100,000 elements, each language at its own tuned K (Fumola 8/12, Rust 10/14); same shape; the plain sort about 101x in Fumola. Republished.",
    "log": [
     {
      "at": "2026-12-12T11:47-07:00",
@@ -39318,7 +39318,7 @@
     "adapton-rs"
    ],
    "source": "Matthew, 2026-12-12 12:19",
-   "progress": "Rust K sweep at 50,000 dispatched (Adapton/adapton-rs report92.yml); the 100,000 sweeps at K 10 and 14 running.",
+   "progress": "12-12 12:27: published WIP at 50,000, 100,000, 500,000 and 1,000,000 elements, K tuned for Rust at each size (10/12, 10/14, 12/16, 12/14); crossovers 0.3-0.6 edits for the first chunk, 1.6-2.7 for the whole output; the minimum element never beats a plain scan; memory over kept edits grows with the input (not yet traced). https://matthewhammer.org/hazel/reports/094/",
    "log": [
     {
      "at": "2026-12-12T11:58-07:00",
@@ -39403,10 +39403,250 @@
      "effort": "high",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "url": "https://matthewhammer.org/hazel/reports/094/"
+  },
+  {
+   "id": 1033,
+   "area": "Astra's research feedback on reports 92 and 93 (14 points)",
+   "text": "<b>Astra's review of ^report(92) and ^report(93), 14 points.</b> Astra's order for immediate experiments: 3, 8, 2, 4, 5; most exciting for the longer term: 1, 11, 14. Tickets: 3 ^ticket(1034); 8 ^ticket(1035); 2 ^ticket(1036); 4 ^ticket(1037); 5 ^ticket(1038); 6 ^ticket(1039); 10 ^ticket(1040); 13 ^ticket(1042); 12 ^ticket(1041); 1 ^ticket(1043); 11 ^ticket(1044); 14 ^ticket(1045); 7 (trace maintenance against collection maintenance, put it in the introduction, compare with persistent balanced trees or treaps) on ^ticket(1029); 9 (memory as a function of history: live, retained, unreachable, allocator, intentional history; a steady state under thousands of edits) on ^ticket(1020).",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "reports",
+    "fumola",
+    "adapton"
+   ],
+   "chips": [
+    "report 92",
+    "report 93",
+    "review"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1034,
+   "area": "Demand-matched baselines: the 2 × 2 of strict/lazy and scratch/incremental (Astra 3)",
+   "text": "<b>Astra's first priority for experiments.</b> Report 92's plain sorts produce the whole output even when the DCG demands a prefix. Add a lazy, non-incremental run of the same chunked merge sort that produces the same demanded prefix from scratch, and measure the full 2 × 2 (A strict from scratch, B demand-driven from scratch, C incremental strict, D incremental demand-driven), algorithm and representation held fixed, to separate what laziness saves, what reuse saves, and their interaction. In Fumola and in adapton_rs; a section in reports 92 and 94.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "experiment"
+   ],
+   "chips": [
+    "report 92",
+    "report 94"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1035,
+   "area": "Consistency checks from scratch: inserts, value changes, duplicates, repeated edits, history independence (Astra 8)",
+   "text": "<b>Astra's second priority.</b> Every repair is already checked against a sort from scratch outside the clock (removals only). Extend the edits: insertions, value changes, duplicate values, repeated edits at one position, edits that move elements across a demand boundary, demand changes with no input change, and different edit histories reaching the same input (observational independence from history: the same output, and ideally the same graph). Fumola bench and adapton_rs tests.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "correctness"
+   ],
+   "chips": [
+    "report 92"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1036,
+   "area": "Changing demand interleaved with edits: small→large→small, disjoint views, edit while unobserved (Astra 2)",
+   "text": "<b>Astra's third priority; \"the most interesting next experiment for Hazel\".</b> Sequences that interleave input edits with demand changes: small → large → small, large → small → large, alternating disjoint views, demand growing step by step, and edits while the result is unobserved then observed again. Measure the cost of meeting each new demand and how much earlier work is recovered (reused nodes, not only time).",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "experiment"
+   ],
+   "chips": [
+    "report 92"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1037,
+   "area": "Machine-independent work counts beside wall time (Astra 4)",
+   "text": "<b>Astra's fourth priority.</b> Report beside each time: element comparisons, elements merged, chunks visited, thunks created and run again, memo hits and misses, edges created, traversed and removed, and the deepest change propagation. Fumola has counters for some (forceBeginCacheMiss, reevaluations, chunkElements, chunkMerged); adapton_rs has Stats. Separates the algorithm from the runtime and compiler, and gives report 93 dimensionless quantities to compare.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "measurement"
+   ],
+   "chips": [
+    "report 92",
+    "report 93"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1038,
+   "area": "Granularity: vary the work per graph node; predict the best K (Astra 5)",
+   "text": "<b>Astra's fifth priority.</b> Report 93's minimum element shows the graph's share depends on the work per node (Rust's DCG never beats a scan; report 94). Vary that work independently of input size, e.g. a comparison function with a tunable cost, and map where incremental runs pay. Can the best chunk level be predicted from the ratio of useful work to DCG upkeep (per language)? Ties to the K tuning of reports 92 to 94.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "experiment"
+   ],
+   "chips": [
+    "report 93",
+    "report 94"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1039,
+   "area": "A predictive crossover model: e* = (I − P)/(P − R), extended (Astra 6)",
+   "text": "The reports compute e* = (I − P)/(P − R) per demand. Extend the model to changing demand, mixed edits, several observers, memory pressure, graph reclamation and granularity, and test whether one workload's measurements predict another's crossover.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "model"
+   ],
+   "chips": [
+    "report 92"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1040,
+   "area": "Repair-cost tails: p95, p99, max, by edit location and structural change (Astra 10)",
+   "text": "Medians and p90 now. Report p95, p99 and the maximum repair with enough observations to estimate them, and repair cost by edit location and by structural change (e.g. the root removal, edits that cross a chunk or demand boundary). For Hazel, how often a repair is perceptible matters as much as throughput.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "adapton",
+    "measurement"
+   ],
+   "chips": [
+    "report 92",
+    "report 94"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1041,
+   "area": "An end-to-end Hazel livelit over a partly observed Fumola computation (Astra 12)",
+   "text": "A small Hazel livelit showing a partly observed Fumola computation, measuring the latency from an edit or interaction to the visible result, split into editing and parsing, invalidation, demand propagation, incremental evaluation, value translation and rendering.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "fumola",
+    "livelits"
+   ],
+   "chips": [
+    "livelit"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1042,
+   "area": "Report 93: which dimensionless quantities hold across implementations (Astra 13)",
+   "text": "The K = 8 agreement in report 93 and the divergence at K = 12 and for the minimum element: find which ratios stay stable across implementations, and under what assumptions; toward a portable cost model for incremental computation. Needs ^ticket(1037)'s work counts.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "reports",
+    "adapton"
+   ],
+   "chips": [
+    "report 93"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1043,
+   "area": "Canonical demand as a contribution: its properties, beyond sorting (Astra 1, long term)",
+   "text": "<b>Astra: among the most exciting for the longer-term agenda.</b> Report 92 section 2.2's move from counted to level-bounded prefixes shows that representing demand is itself an incremental-algorithm design problem. State and test canonical demand's properties: stability under unrelated edits, nesting as demand grows, reuse of earlier demand, a bound on excess work over exact demand, independence from edit history; and ask whether they carry beyond sorting.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "research"
+   ],
+   "chips": [
+    "report 92"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1044,
+   "area": "Several observers of one computation: shared work, composed demands, observers leaving (Astra 11, long term)",
+   "text": "<b>Astra: among the most exciting for the longer-term agenda.</b> A displayed result, a probe, a visualization, a derived aggregate and a livelit observing one computation: do they share work, how do their demands compose, and what happens when one disappears. Exercises Adapton's compositionality directly.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "hazel",
+    "research"
+   ],
+   "chips": [
+    "probes",
+    "livelit"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+  },
+  {
+   "id": 1045,
+   "area": "A research thesis: what to retain, repair, suspend or discard as program and attention change (Astra 14, long term)",
+   "text": "<b>Astra: among the most exciting for the longer-term agenda.</b> Incremental computation asks how much must be repeated when inputs change; demand-driven computation, how much must be done for what is observed; live programming adds what computation to retain, repair, suspend or discard as both the program and the programmer's attention evolve. Adapton, Fumola and Hazel together as the setting; a framing for a paper or talk.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T12:29-07:00",
+   "minted": "2026-12-12T12:29-07:00",
+   "status": "open",
+   "tags": [
+    "research",
+    "hazel",
+    "fumola"
+   ],
+   "chips": [
+    "thesis"
+   ],
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
   }
  ],
- "next_ticket": 1033,
+ "next_ticket": 1046,
  "current_ticket": 1032,
  "current_note": "Report 94: report 92 for Rust",
  "closed_tickets": [
@@ -47845,11 +48085,24 @@
   1021,
   1031,
   1032,
+  1034,
+  1035,
+  1036,
+  1037,
+  1038,
+  1033,
   1030,
   1028,
   1029,
   1020,
   1022,
+  1039,
+  1040,
+  1042,
+  1041,
+  1043,
+  1044,
+  1045,
   1007,
   1004,
   1014,
