@@ -38949,395 +38949,6 @@
    ]
   },
   {
-   "id": 1023,
-   "area": "Gnome World (#3202): the slide loads in minutes (220 s Chrome, 377 s Firefox)",
-   "text": "<b>Gnome World's slide takes minutes to load in every browser</b>, then plays at ~50 updates a second; Firefox's \"Stack overflow\" (^ticket(1018)) is gone since the modules (6727f32), and what looked like a Firefox hang is this load (run 48995876911: 377 s, no error). gnome-dig (124 KB) loads in 11 s; Gnome World (165 KB, Rules and Ops modules) in 220 s, with 4 errors on the page. A Chrome profile of the load (run 48997077115, a build with names): the main thread is idle 81% of it, its work ~65 s parsing the slide's text (parse_text, remold); the rest is in the evaluation worker, profiled next. Then find the 4 errors, remove the cost, and check load time in Chrome and Firefox.",
-   "added": "2026-12-12",
-   "opened": "2026-12-12T09:50-07:00",
-   "minted": "2026-12-12T09:50-07:00",
-   "status": "open",
-   "tags": [
-    "hazel",
-    "livelits",
-    "performance"
-   ],
-   "chips": [
-    "gnome world",
-    "load time"
-   ],
-   "source": "Found 12-12 09:20 by the Firefox slide check (scripts/slide_check_firefox.py) waiting out the page",
-   "progress": "Main-thread profile done; worker profile running (slide-check.yml on trial/1018-gnome-world, 2393d1a20e).",
-   "url": "https://github.com/hazelgrove/hazel/pull/3202",
-   "log": [
-    {
-     "at": "2026-12-12T09:36-07:00",
-     "from": "claude",
-     "chars": 318,
-     "asks": false,
-     "words": 58,
-     "read_s": 15,
-     "listen_s": 22,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:43-07:00",
-     "from": "matthew",
-     "chars": 7,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:44-07:00",
-     "from": "claude",
-     "chars": 1443,
-     "asks": false,
-     "words": 250,
-     "read_s": 63,
-     "listen_s": 94,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:46-07:00",
-     "from": "matthew",
-     "chars": 29,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:50-07:00",
-     "from": "claude",
-     "chars": 560,
-     "asks": false,
-     "words": 93,
-     "read_s": 23,
-     "listen_s": 35,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:51-07:00",
-     "from": "matthew",
-     "chars": 146,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:52-07:00",
-     "from": "matthew",
-     "chars": 47,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:52-07:00",
-     "from": "claude",
-     "chars": 179,
-     "asks": false,
-     "words": 28,
-     "read_s": 7,
-     "listen_s": 10,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:53-07:00",
-     "from": "matthew",
-     "chars": 47,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:54-07:00",
-     "from": "matthew",
-     "chars": 64,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:54-07:00",
-     "from": "matthew",
-     "chars": 41,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:54-07:00",
-     "from": "claude",
-     "chars": 61,
-     "asks": true,
-     "words": 9,
-     "read_s": 2,
-     "listen_s": 3,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:55-07:00",
-     "from": "claude",
-     "chars": 49,
-     "asks": false,
-     "words": 8,
-     "read_s": 2,
-     "listen_s": 3,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:56-07:00",
-     "from": "matthew",
-     "chars": 142,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:56-07:00",
-     "from": "claude",
-     "chars": 144,
-     "asks": false,
-     "words": 22,
-     "read_s": 6,
-     "listen_s": 8,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:58-07:00",
-     "from": "claude",
-     "chars": 1957,
-     "asks": false,
-     "words": 321,
-     "read_s": 81,
-     "listen_s": 120,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:59-07:00",
-     "from": "matthew",
-     "chars": 141,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:59-07:00",
-     "from": "matthew",
-     "chars": 8,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:59-07:00",
-     "from": "claude",
-     "chars": 422,
-     "asks": false,
-     "words": 65,
-     "read_s": 16,
-     "listen_s": 24,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T09:59-07:00",
-     "from": "claude",
-     "chars": 395,
-     "asks": false,
-     "words": 65,
-     "read_s": 16,
-     "listen_s": 24,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:00-07:00",
-     "from": "matthew",
-     "chars": 171,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:00-07:00",
-     "from": "claude",
-     "chars": 394,
-     "asks": false,
-     "words": 61,
-     "read_s": 15,
-     "listen_s": 23,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:00-07:00",
-     "from": "claude",
-     "chars": 2281,
-     "asks": false,
-     "words": 422,
-     "read_s": 106,
-     "listen_s": 158,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:00-07:00",
-     "from": "claude",
-     "chars": 195,
-     "asks": false,
-     "words": 32,
-     "read_s": 8,
-     "listen_s": 12,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:01-07:00",
-     "from": "matthew",
-     "chars": 42,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:01-07:00",
-     "from": "claude",
-     "chars": 308,
-     "asks": false,
-     "words": 53,
-     "read_s": 13,
-     "listen_s": 20,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:01-07:00",
-     "from": "claude",
-     "chars": 156,
-     "asks": false,
-     "words": 25,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:01-07:00",
-     "from": "claude",
-     "chars": 143,
-     "asks": false,
-     "words": 25,
-     "read_s": 6,
-     "listen_s": 9,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:02-07:00",
-     "from": "matthew",
-     "chars": 155,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:02-07:00",
-     "from": "matthew",
-     "chars": 47,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:02-07:00",
-     "from": "claude",
-     "chars": 643,
-     "asks": false,
-     "words": 113,
-     "read_s": 28,
-     "listen_s": 42,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:03-07:00",
-     "from": "matthew",
-     "chars": 59,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:03-07:00",
-     "from": "matthew",
-     "chars": 77,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:03-07:00",
-     "from": "claude",
-     "chars": 233,
-     "asks": false,
-     "words": 39,
-     "read_s": 10,
-     "listen_s": 15,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:03-07:00",
-     "from": "claude",
-     "chars": 2411,
-     "asks": false,
-     "words": 409,
-     "read_s": 103,
-     "listen_s": 153,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:04-07:00",
-     "from": "matthew",
-     "chars": 80,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:04-07:00",
-     "from": "matthew",
-     "chars": 101,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T10:04-07:00",
-     "from": "claude",
-     "chars": 29,
-     "asks": false,
-     "words": 4,
-     "read_s": 1,
-     "listen_s": 2,
-     "model": "claude-opus-5-5",
-     "effort": "medium",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 1027,
    "area": "Fumola main reflects reports 87, 88 and 92",
    "text": "<b>Land the code behind reports 87, 88 and 92 on Fumola's main.</b> The stack #152 (array primitives) → #154 (collections and the runtime) → #155 (the compiler) → #156 (the monolith), green and mergeable, with #154 keeping arrays on im_rc::Vector (no force-push: a commit on #154, merged upward); then one follow-up PR on #156 with exp/1017-demand's remaining ~1,700 lines in commits by topic: the performance mode; the graph's memory fixes (collection after a complete propagation, shadowed traces, the top level's trace); prims rssKb, perfMode, coreSizes, natToFloat, floatToNat; the level demand; the bench tools and workflows. Merges are Matthew's.",
@@ -39424,6 +39035,37 @@
      "model": "claude-opus-5-5",
      "effort": "medium",
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T10:15-07:00",
+     "from": "matthew",
+     "chars": 65,
+     "asks": false,
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T10:15-07:00",
+     "from": "claude",
+     "chars": 274,
+     "asks": false,
+     "words": 50,
+     "read_s": 13,
+     "listen_s": 19,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-12T10:17-07:00",
+     "from": "claude",
+     "chars": 3636,
+     "asks": false,
+     "words": 643,
+     "read_s": 162,
+     "listen_s": 241,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
     }
    ]
   },
@@ -39452,6 +39094,16 @@
  "current_ticket": 1027,
  "current_note": "Report 92 code to Fumola main: Vector on #154, then the follow-up PR",
  "closed_tickets": [
+  {
+   "id": 1023,
+   "area": "Gnome World (#3202): the slide loads in minutes (220 s Chrome, 377 s Firefox)",
+   "added": "2026-12-12",
+   "text": "Gnome World's slide takes minutes to load in every browser",
+   "source": "Found 12-12 09:20 by the Firefox slide check (scripts/slide_check_firefox.py) waiting out the page",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "Hazel's fast parser had refused the slide: the generator joined the rules files without their ';'. Fixed in 94cb784485 (run 49003466363): type check 5.2 s (was 402 s; gnome-dig…"
+  },
   {
    "id": 1026,
    "area": "Series index: the reports in the 70s lost their thumbnails",
@@ -47862,7 +47514,6 @@
  ],
  "queue": [
   1018,
-  1023,
   1016,
   1017,
   1027,
@@ -47951,8 +47602,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9825,
-  "words": 2254874,
+  "replies": 9826,
+  "words": 2255096,
   "read_hours_est": 157.9,
   "listen_hours_est": 234.9,
   "read_s_avg": 58,
@@ -48409,9 +48060,9 @@
     "chars": 61951
    },
    "2026-12-12": {
-    "replies": 99,
-    "words": 16983,
-    "chars": 97727
+    "replies": 100,
+    "words": 17205,
+    "chars": 99046
    }
   }
  },
