@@ -39710,7 +39710,7 @@
     "report 94"
    ],
    "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\"",
-   "progress": "12-12 12:44: Rust done at all four sizes, published in report 94 section 2.8 (144 rows, all checked): against the lazy baseline the first chunk pays after 1.2-1.9 edits (0.3-0.6 against the array sort); reuse B/D 5-15x for the first chunk, up to 32x for the whole output. Fumola: the bench hit Adapton/fumola#158 (^ticket(1046)) and a no-hoisting order; fixed, sweeps 49017928191 (50k) and 49017931084 (100k) running; report 92 gets its 2 x 2 (gen092 tab_2x2 ready, data to 092/data/lazy/n<N>)."
+   "progress": "12-12 13:03: done in both languages and published. Rust (report 94 section 2.8, 4 sizes, 144 rows checked): against the lazy baseline the first chunk pays after 1.2-1.9 edits (0.3-0.6 against the array sort); reuse B/D 5-15x first chunk, up to 32x whole output. Fumola (report 92 section 2.9, 50k and 100k, K 8 and 12, 72 rows checked, runs 49017928191 and 49017931084): the lazy sort from scratch costs more than the array sort, so the DCG pays sooner against it (0.19-0.67 edits); reuse B/D 4.6-48x; laziness alone at most about 2x. Open: whether the name-carrying representation explains Fumola's lazy cost (not measured apart)."
   },
   {
    "id": 1035,
