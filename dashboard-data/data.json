@@ -39336,11 +39336,50 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1027,
+   "area": "Fumola main reflects reports 87, 88 and 92",
+   "text": "<b>Land the code behind reports 87, 88 and 92 on Fumola's main.</b> The stack #152 (array primitives) → #154 (collections and the runtime) → #155 (the compiler) → #156 (the monolith), green and mergeable, with #154 keeping arrays on im_rc::Vector (no force-push: a commit on #154, merged upward); then one follow-up PR on #156 with exp/1017-demand's remaining ~1,700 lines in commits by topic: the performance mode; the graph's memory fixes (collection after a complete propagation, shadowed traces, the top level's trace); prims rssKb, perfMode, coreSizes, natToFloat, floatToNat; the level demand; the bench tools and workflows. Merges are Matthew's.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T10:24-07:00",
+   "minted": "2026-12-12T10:24-07:00",
+   "status": "open",
+   "tags": [
+    "fumola"
+   ],
+   "chips": [
+    "fumola",
+    "report 92"
+   ],
+   "source": "Matthew, 2026-12-12 10:20: \"I want fumola main branch to reflect these reports, if at all possible\"; 10:24: \"this is a good way to close out this chapter, and leave it in a good place for Hazel later\"",
+   "progress": "Planned 10:24.",
+   "url": "https://github.com/Adapton/fumola/pulls"
+  },
+  {
+   "id": 1028,
+   "area": "Fumola: a turn-key script that regenerates report 92's plots and fixed parts",
+   "text": "<b>python3 tools/report92/run.py on anyone's computer:</b> builds fumola-mixed (release), runs the demand sweep (both K, the six demands), the minimum-element and the memory sweeps, and renders a page with the figures and tables and the parts that do not change from machine to machine (setup, method, how the demand stops, measures, code listings with margin notes at the commit that ran); not the narrative (Matthew: \"not the narrative around the plots, but the plots themselves, and the stuff that doesn't change from machine to machine\"). A --quick mode; a CI job runs it.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T10:24-07:00",
+   "minted": "2026-12-12T10:24-07:00",
+   "status": "open",
+   "tags": [
+    "fumola",
+    "reports"
+   ],
+   "chips": [
+    "fumola",
+    "report 92"
+   ],
+   "source": "Matthew, 2026-12-12 10:21: \"there'd be a python script that would generate this report for anyone's computer, turn-key style\"",
+   "progress": "Planned 10:24; after ^ticket(1027)'s follow-up PR.",
+   "url": "https://github.com/Adapton/fumola/pulls"
   }
  ],
- "next_ticket": 1027,
- "current_ticket": 1023,
- "current_note": "Gnome World load: the evaluation worker's profile",
+ "next_ticket": 1029,
+ "current_ticket": 1027,
+ "current_note": "Report 92 code to Fumola main: Vector on #154, then the follow-up PR",
  "closed_tickets": [
   {
    "id": 1026,
@@ -47755,6 +47794,8 @@
   1023,
   1016,
   1017,
+  1027,
+  1028,
   1020,
   1022,
   1007,
@@ -47826,7 +47867,7 @@
   962,
   1021
  ],
- "current_since": "2026-12-12T09:48-07:00",
+ "current_since": "2026-12-12T10:24-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
