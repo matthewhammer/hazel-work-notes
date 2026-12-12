@@ -33472,13 +33472,11 @@
   {
    "id": 1004,
    "area": "Fumola: compile Fumola to Wasm (an MVP), as hazel-jit compiles Hazel to JavaScript; a probe for Hazel's DCG and JIT together",
-   "text": "<b>An MVP compiler from Fumola to Wasm</b>, case by case over Fumola's Exp (about 30 of 60 forms for the sort benchmark), with the DCG's operations (thunk, force, names, spaces, cells) as calls into the Rust runtime, a 64-bit fast path for numbers, and every compiled answer checked against the interpreter. Goal: run ^report(87)'s sort benchmark compiled and see how much of the gap to the per-chunk native sort closes. Estimate 10 to 15 hours (raw 30 to 40); time it. Rust builds run on GitHub until the new laptop. <b>Shelved 2026-12-12</b> (Matthew: \"All of our compilation work to Wasm can be put onto the shelf for now\"); out of the queue.",
+   "text": "<b>An MVP compiler from Fumola to Wasm</b>, case by case over Fumola's Exp (about 30 of 60 forms for the sort benchmark), with the DCG's operations (thunk, force, names, spaces, cells) as calls into the Rust runtime, a 64-bit fast path for numbers, and every compiled answer checked against the interpreter. Goal: run ^report(87)'s sort benchmark compiled and see how much of the gap to the per-chunk native sort closes. Estimate 10 to 15 hours (raw 30 to 40); time it. Rust builds run on GitHub until the new laptop. <b>Shelved 2026-12-12</b> (Matthew: \"All of our compilation work to Wasm can be put onto the shelf for now\"); out of the queue. <b>Corrected the same day:</b> not shelved (Matthew: \"maybe we aren't totally shelving the Wasm compilation work -- we just aren't having a goal of comparing it to native Rust --- we will have another Rust-native Adapton library, inspired by this implementation, for that comparison, to make it more meaningful and fair\"): back in the queue; comparisons with native Rust go to ^ticket(1021).",
    "added": "2026-12-08",
    "opened": "2026-12-08T12:31-07:00",
    "status": "open",
-   "tags": [
-    "shelved"
-   ],
+   "tags": [],
    "chips": [
     "fumola",
     "wasm",
@@ -35586,7 +35584,7 @@
   {
    "id": 1005,
    "area": "Hazel design exploration: one representation across interpreter and compiled code, cached data structures, and a DCG for Hazel (the bigger picture every ticket's lead refers to)",
-   "text": "<b>The bigger picture our tickets serve, in four threads.</b> <b>(A) The boundary.</b> Compiled code and the interpreter (or runtime) hold values in different forms, and converting at every crossing is now the largest measured cost: about a third to a half of a compiled Fumola repair (^report(87)); in Hazel, lists crossing to a page 7-9x on fresh inputs, and 0.15 M of glue in Gnome world. The aim, in Matthew's words of 2026-12-09, is to avoid conversion entirely: one representation both sides use. For Fumola: compile the runtime to Wasm and link compiled code to it, sharing one memory, compiled code calling the runtime's functions (reading nothing directly at first). For Hazel: the interpreter holds final values (no holes, no casts) in the plain JavaScript forms hazel-jit's code already uses. <b>(B) Cached data structures.</b> Structures that keep work between runs: sequences with sublinear split, merge and update (Fumola's level trees, a Seq for Hazel, hazel-jit's segments), history that shares structure (undo), memo tables, and sharing kept across boundaries (the eval worker). <b>(C) A DCG for Hazel.</b> A demanded computation graph, as in Adapton and Fumola: after a change (an edit, a slider step, a game step) recompute only what depends on it. Fumola is the probe: compiled code now runs inside its graph (^ticket(1004)), so we can see how a JIT and a DCG fit together before Hazel commits to either design. <b>(D) Faithfulness.</b> The interpreter stays the spec: compiled and cached versions must compute what it computes (holes, casts, errors, step limits, probes), checked in CI. Each ticket in the queue now leads with a note saying which threads it serves and how. <b>12-12:</b> the Fumola half of thread (A), compiling the runtime to Wasm and linking compiled code to it (^ticket(1004), ^ticket(1007)), is shelved (Matthew: \"All of our compilation work to Wasm can be put onto the shelf for now\"); the Hazel threads go on.",
+   "text": "<b>The bigger picture our tickets serve, in four threads.</b> <b>(A) The boundary.</b> Compiled code and the interpreter (or runtime) hold values in different forms, and converting at every crossing is now the largest measured cost: about a third to a half of a compiled Fumola repair (^report(87)); in Hazel, lists crossing to a page 7-9x on fresh inputs, and 0.15 M of glue in Gnome world. The aim, in Matthew's words of 2026-12-09, is to avoid conversion entirely: one representation both sides use. For Fumola: compile the runtime to Wasm and link compiled code to it, sharing one memory, compiled code calling the runtime's functions (reading nothing directly at first). For Hazel: the interpreter holds final values (no holes, no casts) in the plain JavaScript forms hazel-jit's code already uses. <b>(B) Cached data structures.</b> Structures that keep work between runs: sequences with sublinear split, merge and update (Fumola's level trees, a Seq for Hazel, hazel-jit's segments), history that shares structure (undo), memo tables, and sharing kept across boundaries (the eval worker). <b>(C) A DCG for Hazel.</b> A demanded computation graph, as in Adapton and Fumola: after a change (an edit, a slider step, a game step) recompute only what depends on it. Fumola is the probe: compiled code now runs inside its graph (^ticket(1004)), so we can see how a JIT and a DCG fit together before Hazel commits to either design. <b>(D) Faithfulness.</b> The interpreter stays the spec: compiled and cached versions must compute what it computes (holes, casts, errors, step limits, probes), checked in CI. Each ticket in the queue now leads with a note saying which threads it serves and how. <b>12-12:</b> the Fumola half of thread (A), compiling the runtime to Wasm and linking compiled code to it (^ticket(1004), ^ticket(1007)), is shelved (Matthew: \"All of our compilation work to Wasm can be put onto the shelf for now\"); the Hazel threads go on. <b>Corrected:</b> the Fumola compilation work goes on; only its comparison with native Rust moves to ^ticket(1021).",
    "added": "2026-12-09",
    "opened": "2026-12-09T07:10-07:00",
    "status": "open",
@@ -35753,12 +35751,11 @@
   {
    "id": 1007,
    "area": "Fumola: the monolith in a browser",
-   "text": "<b>Link compiled bodies to the runtime while the program runs, so an edit recompiles only what changed; measure it against the browser hybrid; land it in Fumola's main.</b> The runtime compiled to Wasm is one instance (its memory holds the values and the DCG); each compiled body is a small module importing the runtime's memory, function table and operations, linked by a JS host (node first, then a page). After an edit, only the changed bodies are compiled and set into the table; the DCG survives in the runtime's memory. Compare, for an edit to a function: this, against the browser hybrid (the runtime as Wasm, the edited code interpreted): time to the first result, and repairs after. Then the PRs that bring exp/1004 (the compiler, the layouts, the monolith) and this into main. ^report(87) section 3.9. <b>Shelved 2026-12-12</b> (Matthew: \"All of our compilation work to Wasm can be put onto the shelf for now\"); out of the queue.",
+   "text": "<b>Link compiled bodies to the runtime while the program runs, so an edit recompiles only what changed; measure it against the browser hybrid; land it in Fumola's main.</b> The runtime compiled to Wasm is one instance (its memory holds the values and the DCG); each compiled body is a small module importing the runtime's memory, function table and operations, linked by a JS host (node first, then a page). After an edit, only the changed bodies are compiled and set into the table; the DCG survives in the runtime's memory. Compare, for an edit to a function: this, against the browser hybrid (the runtime as Wasm, the edited code interpreted): time to the first result, and repairs after. Then the PRs that bring exp/1004 (the compiler, the layouts, the monolith) and this into main. ^report(87) section 3.9. <b>Shelved 2026-12-12</b> (Matthew: \"All of our compilation work to Wasm can be put onto the shelf for now\"); out of the queue. <b>Corrected the same day:</b> not shelved (Matthew: \"maybe we aren't totally shelving the Wasm compilation work -- we just aren't having a goal of comparing it to native Rust --- we will have another Rust-native Adapton library, inspired by this implementation, for that comparison, to make it more meaningful and fair\"): back in the queue; comparisons with native Rust go to ^ticket(1021).",
    "source": "Matthew, 2026-12-10: \"let's create a new section in 87 ... And let's work towards getting this feature into main in the Fumola repo. And let's compare how well this works to using the browser-hybrid approach\"",
    "url": "https://matthewhammer.org/hazel/reports/087/#c-edit",
    "tags": [
-    "report",
-    "shelved"
+    "report"
    ],
    "minted": "2026-12-10T08:53-07:00",
    "log": [
@@ -38773,7 +38770,7 @@
   {
    "id": 1021,
    "area": "Adapton: a Rust-native library with Fumola's current semantics (low priority)",
-   "text": "<b>A Rust-native Adapton library, in the spirit of the 2017 one (adapton.rust), updated to Fumola's current semantics.</b> The same graph as Fumola's runtime (fumola_semantics' adapton: named thunks and cells, spaces and times, the repair of Algorithm 1, edges and their alignment, nodes no edge reaches collected after a complete change propagation), usable from plain Rust programs without Fumola; the same trace format, so Fumola's tools read a Rust program's traces; and the same introspection of the DCG (its nodes, edges, versions, and each component's size), as ^ticket(1020) builds for Fumola. Low priority.",
+   "text": "<b>A Rust-native Adapton library, in the spirit of the 2017 one (adapton.rust), updated to Fumola's current semantics.</b> The same graph as Fumola's runtime (fumola_semantics' adapton: named thunks and cells, spaces and times, the repair of Algorithm 1, edges and their alignment, nodes no edge reaches collected after a complete change propagation), usable from plain Rust programs without Fumola; the same trace format, so Fumola's tools read a Rust program's traces; and the same introspection of the DCG (its nodes, edges, versions, and each component's size), as ^ticket(1020) builds for Fumola. Low priority. <b>12-12:</b> also the fair comparison point for native Rust: compiled Fumola is no longer compared with Rust's own sorts, but Adapton in Fumola with Adapton in Rust.",
    "source": "Matthew, 2026-12-12: \"Going forward, I think it makes to have a Rust-native Adapton library, in the spirit of the one from 2017, but updated with your help, and the current semantics in Fumola, including the same trace format, and DCG introspection ability. please mint and enqueue a ticket, low priority\"",
    "tags": [
     "adapton",
@@ -47154,6 +47151,8 @@
   1017,
   1020,
   1019,
+  1007,
+  1004,
   1014,
   1013,
   1008,
@@ -47234,10 +47233,10 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 9784,
-  "words": 2248334,
-  "read_hours_est": 157.4,
-  "listen_hours_est": 234.2,
+  "replies": 9789,
+  "words": 2249406,
+  "read_hours_est": 157.5,
+  "listen_hours_est": 234.3,
   "read_s_avg": 58,
   "listen_s_avg": 86,
   "days": {
@@ -47692,9 +47691,9 @@
     "chars": 61951
    },
    "2026-12-12": {
-    "replies": 58,
-    "words": 10443,
-    "chars": 59108
+    "replies": 63,
+    "words": 11515,
+    "chars": 65639
    }
   }
  },
