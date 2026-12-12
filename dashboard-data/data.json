@@ -37722,7 +37722,7 @@
   {
    "id": 1017,
    "area": "Fumola DCG: ^report(92), Varying Demand for Incremental Sorting Traces",
-   "text": "<b>A new WIP report: \"Varying Demand for Incremental Sorting Traces\".</b> Repeat the Fumola sort experiments at ~50k elements, demanding a prefix of the sorted output of varying size after each edit. Compare against plain Fumola sort from scratch on the same size (no plain-Rust comparisons: that is about compiling, not DCG mechanics). Pick the best two K (lowest crossover; fastest expected repair), hold each fixed, one crossover plot per K with one line per demand size. Interpreted or compiled, whichever gets numbers fastest. Publish live and say when.",
+   "text": "<b>A new WIP report: \"Varying Demand for Incremental Sorting Traces\".</b> Repeat the Fumola sort experiments at ~50k elements, demanding a prefix of the sorted output of varying size after each edit. Compare against plain Fumola sort from scratch on the same size (no plain-Rust comparisons: that is about compiling, not DCG mechanics). Pick the best two K (lowest crossover; fastest expected repair), hold each fixed, one crossover plot per K with one line per demand size. Interpreted or compiled, whichever gets numbers fastest. Publish live and say when. <b>12-12:</b> to be redone in full under Fumola's performance mode (^ticket(1019)), history off; the sweeps run now (history off, a265ad9) are that mode's first ablation step.",
    "source": "Matthew, 2026-12-12 ~06:30: \"I also want to draft a new WIP report, title: 'Varying Demand for Incremental Sorting Traces' ... Let me know when you have the initial numbers and plots live somewhere to see.\"",
    "url": "https://matthewhammer.org/hazel/reports/092/",
    "tags": [
@@ -38356,9 +38356,20 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1019,
+   "area": "Fumola: a performance mode, every overhead switched off and each measured",
+   "text": "<b>A performance mode for Fumola's graph runtime</b>, so timing and memory runs measure the DCG, not its instrumentation. Found 12-12 on ^report(92): the graph's History (every event, node version and edge, copied, an output used by no algorithm) was always on, and memory grew with every edit. Candidates, each a switch, each measured alone (an ablation run): (1) the History, now off by FUMOLA_ADAPTON_HISTORY=0 (exp/1017-demand a265ad9); (2) old node versions kept per meta-time beside the latest (whether repair or time navigation needs them: Matthew's call); (3) Counters.add/inc in the library's chunk code, a peek and a poke per leaf and per merged chunk; (4) BigUint edge ids and meta-times (a u64 would do); (5) im_rc persistent maps for the graph's tables (what makes A.scratch cheap; plain maps without scratch); (6) settings checked on every put (check_double_use, put_matches_equal_values); (7) the second index time_space beside space_time; (8) per-step statistics and hooks (JIT counts, clock hook). Also for fair memory: prim rssKb calls malloc_trim(0) first (a265ad9). <b>Plan (Matthew, 12-12: \"Let's redo everything in report 92 once we have a performance mode for Fumola, with no history\"):</b> one switch, FUMOLA_PERF=1; first the safe items (history, the library's counters, the double-use check, per-step statistics), then the representation changes (u64 ids, plain maps, the second index), each measured alone; then every sweep of ^report(92) again under it. Open question for Matthew: may the mode keep only each node's latest version (item 2)?",
+   "source": "Matthew, 2026-12-12: \"oh --- we should be running with no history --- that's a huge overhead\"; \"maybe we need to have an optimized (performance) mode for Fumola, and think through all of the things affected\"",
+   "tags": [
+    "fumola",
+    "performance"
+   ],
+   "minted": "2026-12-12T08:08-07:00"
   }
  ],
- "next_ticket": 1019,
+ "next_ticket": 1020,
  "current_ticket": 1018,
  "current_note": "^ticket(1014): the foreign checkpoint hitch (about 180 ms with the history growing) and the store starting from init; the Slack invitation waits on #3010s deploy",
  "closed_tickets": [
@@ -46727,6 +46738,7 @@
   1016,
   1015,
   1017,
+  1019,
   1014,
   1013,
   1007,
