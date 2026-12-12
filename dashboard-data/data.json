@@ -40007,9 +40007,27 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1048,
+   "area": "adapton-rs: a wrong sort after a long history of queried repairs (found by report 95's agreement test)",
+   "text": "<b>Found 12-12 building report 95 (^ticket(1047)).</b> report95's test that salsa and adapton-rs agree with a sort from scratch after each of a series of kept removals fails for adapton-rs (salsa is right): n = 300, K = 3, sticky K + 3, demand #all or #fraction 0.25, removing positions 0, 1, 2, ... one by one with a query after each; after removing 0..=257 the sorted stream has 30 elements where 42 remain (the input list itself is right). Minimal history found: first run; remove 0..190 unqueried; query; remove 190..=256 unqueried; query; remove 257; query: wrong. Without the middle query: right. Repro: Adapton/report95 examples/debug_q.rs. Suspects: thunk handles compare by name only, so a thunk put again with equal arguments keeps its result; stale nodes and their edges never collected; the balanced cut's names (cut.tag CL/CR) across time. Check Fumola's engine for the same. A correctness bug in the crate just published (0.1.0): fix, add the test to adapton-rs, publish 0.1.1.",
+   "added": "2026-12-12",
+   "opened": "2026-12-12T13:22-07:00",
+   "minted": "2026-12-12T13:22-07:00",
+   "status": "open",
+   "tags": [
+    "adapton",
+    "bug"
+   ],
+   "chips": [
+    "adapton-rs",
+    "report 95"
+   ],
+   "source": "found by Claude, 2026-12-12 13:22"
   }
  ],
- "next_ticket": 1048,
+ "next_ticket": 1049,
  "current_ticket": 1047,
  "current_note": "Report 95: salsa against adapton-rs",
  "closed_tickets": [
@@ -48450,6 +48468,7 @@
   1032,
   1046,
   1047,
+  1048,
   1034,
   1035,
   1036,
