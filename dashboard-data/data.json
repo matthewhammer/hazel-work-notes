@@ -39318,7 +39318,7 @@
     "adapton-rs"
    ],
    "source": "Matthew, 2026-12-12 12:19",
-   "progress": "12-12 12:27: published WIP at 50,000, 100,000, 500,000 and 1,000,000 elements, K tuned for Rust at each size (10/12, 10/14, 12/16, 12/14); crossovers 0.3-0.6 edits for the first chunk, 1.6-2.7 for the whole output; the minimum element never beats a plain scan; memory over kept edits grows with the input (not yet traced). https://matthewhammer.org/hazel/reports/094/",
+   "progress": "12-12 12:27: published WIP at 50,000, 100,000, 500,000 and 1,000,000 elements, K tuned for Rust at each size (10/12, 10/14, 12/16, 12/14); crossovers 0.3-0.6 edits for the first chunk, 1.6-2.7 for the whole output; the minimum element never beats a plain scan; memory over kept edits grows with the input (not yet traced). https://matthewhammer.org/hazel/reports/094/ 12-12 12:37: Matthew: code.html#sort didn't show the plain array sort; the code page now has the array plain sort, the tree plain sort, the lazy plain sort and the plain minimum, and every mention of a baseline in report 94 links to its code.",
    "log": [
     {
      "at": "2026-12-12T11:58-07:00",
@@ -39488,7 +39488,8 @@
     "report 92",
     "report 94"
    ],
-   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\""
+   "source": "Astra (an agent), research feedback on ^report(92) and ^report(93), via Matthew, 2026-12-12 12:29: \"mint and enqueue\"",
+   "progress": "12-12 12:37: the lazy plain sort (the DCG's algorithm, call-by-need cells, no graph, stopped at the demanded prefix) is in both benches: adapton-rs report92.rs (plazy, every row checked equal to the DCG's prefix) and Fumola tools/cmp-sweep.py on exp/1017-demand. Rust at 50k-500k in: against it the first chunk's crossover is 1.2-1.9 edits (0.3-0.6 against the array sort); reuse B/D 5-18x. Report 94 section 2.8 written; 1M Rust and Fumola 50k/100k sweeps (runs 49017107707, 49017110501) running."
   },
   {
    "id": 1035,
