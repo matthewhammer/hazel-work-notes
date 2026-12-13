@@ -41059,6 +41059,18 @@
      "chars": 37,
      "asks": false,
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-13T15:04-07:00",
+     "from": "claude",
+     "chars": 731,
+     "asks": false,
+     "words": 130,
+     "read_s": 33,
+     "listen_s": 49,
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "note": "from the transcripts"
     }
    ],
    "url": "https://github.com/hazelgrove/hazel/pull/3202",
@@ -43426,7 +43438,7 @@
   {
    "id": 1069,
    "area": "An Adapton map: an incremental, named tree (the counterpart of level trees for sequences) where lookups, not only bindings, create tree paths",
-   "text": "<b>Matthew (12-13):</b> \"Yes, I want to do this idea -- and I'd extend it further -- each lookup also creates a new tree path, not just bindings. The point of that is to isolate changes to the set of paths as quickly as possible as the map/tree is used for sequences of related lookups and bindings.\" Context: Hazel's Ctx.t as an association list over-dirties (a lookup reads every entry before its key); the binding-site ids are the symbols. Then: Hazel's statics with this map instead of the association list (^report(98)).",
+   "text": "<b>Matthew (12-13):</b> \"Yes, I want to do this idea -- and I'd extend it further -- each lookup also creates a new tree path, not just bindings. The point of that is to isolate changes to the set of paths as quickly as possible as the map/tree is used for sequences of related lookups and bindings.\" Context: Hazel's Ctx.t as an association list over-dirties (a lookup reads every entry before its key); the binding-site ids are the symbols. Then: Hazel's statics with this map instead of the association list (^report(98)). <b>Design (12-13):</b> a binary hash trie: each bit of the key's hash (SipHash of its printed form) picks left or right, so a path is a prefix of the hash; nodes named by (map, prefix), uncompressed. <b>Fixed depth, not Trie.mo's auto-grow</b> (Matthew: auto-grow \"won't be well-behaved across small edits\"): depth chosen from the program's size (e.g. distinct symbols), changed only past thresholds with hysteresis. <b>Cite</b> (Matthew: \"please cite that work (the POPL 1989 paper) and our Motoko adaption, as we document this new hash trie\"): William Pugh and Tim Teitelbaum, Incremental computation via function caching, POPL 1989, pp. 315-328, doi:10.1145/75277.75305, Section 6 (hash tries); and the Motoko base library's Trie (dfinity/motoko-base src/Trie.mo), Matthew Hammer's adaptation, first as stdlib/trie.as in dfinity/motoko (8953b59d4a, 2019-03-07) and trie2.as (d74ed4fbc9, 2019-05-23). <b>No operation shortens a path</b> (Matthew: \"the filter function had a bug --- it shouldn't have shortened the paths\"): Trie.mo's filter rebuilds branches with combineReducedNodes, which lifts a leaf beside an empty sibling into its parent's place and merges small leaves; here filter and remove leave empty nodes in place, so every key's path stays the prefix of its hash.",
    "added": "2026-12-13",
    "opened": "2026-12-13T15:16-07:00",
    "minted": "2026-12-13T15:16-07:00",
@@ -52089,8 +52101,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 10062,
-  "words": 2297011,
+  "replies": 10066,
+  "words": 2297347,
   "read_hours_est": 160.9,
   "listen_hours_est": 239.3,
   "read_s_avg": 58,
@@ -52552,9 +52564,9 @@
     "chars": 213616
    },
    "2026-12-13": {
-    "replies": 120,
-    "words": 22443,
-    "chars": 134670
+    "replies": 124,
+    "words": 22779,
+    "chars": 136545
    }
   }
  },
