@@ -1,5 +1,35 @@
 [
  {
+  "id": 1060,
+  "area": "adapton-rs: 100% of the crate documented (docs.rs showed 85.45%)",
+  "text": "<b>Matthew, 12-12: \"could we get to 100% of the crate is documented?\"</b> The 16 missing items (LevelTree variants and fields, ChunkCell, ListCell, Editor fields) documented and checked against the code; #![warn(missing_docs)] with CI clippy -D warnings keeps it. Local coverage 110/110. docs.rs shows it with the next release (0.1.4).",
+  "added": "2026-12-12",
+  "opened": "2026-12-12T18:07-07:00",
+  "minted": "2026-12-12T18:07-07:00",
+  "status": "done",
+  "tags": [
+   "adapton"
+  ],
+  "chips": [
+   "adapton-rs",
+   "docs"
+  ],
+  "source": "Matthew, 2026-12-12 18:07",
+  "log": [],
+  "progress": "12-12 18:07: PR Adapton/adapton-rs#2 open. Blocked on Matthew: merge and publish 0.1.4. 12-12 18:12: Matthew \"release 0.1.4 when you are ready\": #2 merged (372778e) after green CI; 0.1.4 published to crates.io, tagged v0.1.4 (86f3e98); waiting on docs.rs to build it.",
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T18:14-07:00",
+  "outcome": "adapton-rs 0.1.4 on crates.io (v0.1.4, 86f3e98); docs.rs: 100%, 110 of 110 items documented; #![warn(missing_docs)] with CI clippy -D warnings keeps it",
+  "metrics": {
+   "open_minutes": 7,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 1046,
   "area": "Fumola: e.1.size() and e.0.1 parse as one FloatLike index; the VM stops (Adapton/fumola#158)",
   "text": "<b>Matthew, 12-12: \"let's fix that parse issue, later tonight.\"</b> The parser's <code>e . FloatIndex</code> rule makes <code>cs[start].1.size()</code> and <code>((a, b), c).0.1</code> a single <code>ProjIndex::FloatLike</code>, which <code>vm_stack_cont.rs</code> leaves <code>nyi!</code> (lines 381, 389). Fix in the parser (split the float-like index into two projections) or in the VM (project by each part); a test for both forms; the workaround in cmp-sweep.py's lazy plain sort can go back to the plain form. https://github.com/Adapton/fumola/issues/158",
@@ -219,6 +249,13 @@
     "model": "claude-opus-5-5",
     "effort": "high",
     "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T18:02-07:00",
+    "from": "matthew",
+    "chars": 15,
+    "asks": false,
+    "note": "from the transcripts"
    }
   ],
   "progress": "12-12 17:40: PR Adapton/adapton-rs#1 open, all three checks pass (correctness 4m30s, every result right in both modes; reports: all three pages, 0 wrong rows). Blocked on Matthew: merge. 12-12 17:50: Matthew: \"review #1 critically first --- add your review publicly\". Review posted (6 findings); 1-4 fixed on the branch and pushed (report 92 full run checks rows; correctness.py honest about the n = 60 case, salsa once; report94 one memory level when K agree). Left: 5 (three copies of panel/style), 6 (fetch095.py takes a repo). CI rerunning; then merge, on his word. 12-12 17:53: Matthew \"Yes, once green\"; CI green (correctness 3m47s); squash-merged as 61db8a685e. Adapton/report95 README points to tools/report95 (7b339a6); hazel-perf-report fetch095.py --repo (finding 6). Left: finding 5 (shared plotting helpers).",
@@ -227,10 +264,10 @@
   "outcome": "Merged Adapton/adapton-rs#1 (61db8a685e): tools/report94, tools/report95 (path dependency), tools/correctness.py, CI correctness and reports jobs, reports.yml; reviewed publicly, findings 1-4 fixed, 6 fixed in hazel-perf-report; 5 (shared plotting helpers) left",
   "metrics": {
    "open_minutes": 7,
-   "matthew_messages": 4,
+   "matthew_messages": 5,
    "questions_to_matthew": 0,
-   "chars_exchanged": 1718,
-   "tokens_est": 429,
+   "chars_exchanged": 1733,
+   "tokens_est": 433,
    "sync_minutes_est": 17.0,
    "replies": 4,
    "claude_words": 246,
