@@ -39961,7 +39961,8 @@
      "effort": "high",
      "note": "from the transcripts"
     }
-   ]
+   ],
+   "progress": "12-12 17:53: started on fix/158-proj-after-index (~/fumola-158, off main 0077907): the grammar splits `e.0.1` into two projections and lexes `1.size` as an index then a field (NatDotId, disjoint from float literals); eval tests added; building."
   },
   {
    "id": 1047,
@@ -40944,58 +40945,6 @@
    ]
   },
   {
-   "id": 1051,
-   "area": "adapton-rs: the reports' measurements rerun from the repo; correctness in CI apart from timings (Adapton/adapton-rs#1)",
-   "text": "<b>Matthew, 12-12: \"let's put the report95 script into adapton-rs for re-use later, as we add more features and want to redo it\"; \"similar for the other reports that report on it\"; \"let's ensure that CI can continue to re-generate the tables/plots for these reports as we make feature changes\"; \"we should continue to do so in CI, indep of perf tests\".</b> tools/report95 (salsa beside adapton-rs, path dependency, own workspace), tools/report94 (sizes, K tuned at each, page across sizes; matches report 94 on its data), tools/correctness.py (reports 92 and 95 benches, both modes; fails on v0.1.0), ci.yml correctness and reports jobs, reports.yml (dispatch). PR #1 green; waiting on Matthew to merge.",
-   "added": "2026-12-12",
-   "opened": "2026-12-12T17:46-07:00",
-   "minted": "2026-12-12T17:46-07:00",
-   "status": "open",
-   "tags": [
-    "adapton"
-   ],
-   "chips": [
-    "adapton-rs",
-    "CI",
-    "correctness"
-   ],
-   "source": "Matthew, 2026-12-12 17:00",
-   "log": [
-    {
-     "at": "2026-12-12T17:33-07:00",
-     "from": "matthew",
-     "chars": 189,
-     "asks": false,
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T17:33-07:00",
-     "from": "claude",
-     "chars": 317,
-     "asks": false,
-     "words": 53,
-     "read_s": 13,
-     "listen_s": 20,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    },
-    {
-     "at": "2026-12-12T17:37-07:00",
-     "from": "claude",
-     "chars": 818,
-     "asks": false,
-     "words": 145,
-     "read_s": 37,
-     "listen_s": 54,
-     "model": "claude-opus-5-5",
-     "effort": "high",
-     "note": "from the transcripts"
-    }
-   ],
-   "progress": "12-12 17:40: PR Adapton/adapton-rs#1 open, all three checks pass (correctness 4m30s, every result right in both modes; reports: all three pages, 0 wrong rows). Blocked on Matthew: merge. 12-12 17:58: Matthew: \"review #1 critically first --- add your review publicly\". Review posted (6 findings); 1-4 fixed on the branch and pushed (report 92 full run checks rows; correctness.py honest about the n = 60 case, salsa once; report94 one memory level when K agree). Left: 5 (three copies of panel/style), 6 (fetch095.py takes a repo). CI rerunning; then merge, on his word."
-  },
-  {
    "id": 1053,
    "area": "adapton-rs: mark less when little is demanded (report 95 §3.1)",
    "text": "<b>From report 95, section 3 (12-12): \"Each of these becomes a ticket for adapton-rs.\"</b> salsa's pull-only checking repairs the first chunk twice as fast at small chunks (50k, K = 8: 230 µs against 656 µs); adapton-rs marks every path up from an edit first. Try stopping the marking at thunks no demand reached since the last edit, or a pull mode for small demands; measure with tools/report95.",
@@ -41123,9 +41072,19 @@
   }
  ],
  "next_ticket": 1060,
- "current_ticket": 1051,
- "current_note": "adapton-rs#1: reports rerun from the repo, correctness in CI (waiting on Matthew: merge)",
+ "current_ticket": 1046,
+ "current_note": "Fumola #158: e.1.size() and e.0.1 (parser fix, building)",
  "closed_tickets": [
+  {
+   "id": 1051,
+   "area": "adapton-rs: the reports' measurements rerun from the repo; correctness in CI apart from timings (Adapton/adapton-rs#1)",
+   "added": "2026-12-12",
+   "text": "Matthew, 12-12: \"let's put the report95 script into adapton-rs for re-use later, as we add more features and want to redo it\"; \"similar for the other reports that report on it\"; \"let's ensure that CI can continue to re-generate the tables/plots for these reports as we make feature changes\"; \"we should continue to do so in CI, indep of perf tests\".",
+   "source": "Matthew, 2026-12-12 17:00",
+   "status": "done",
+   "closed": "2026-12-12",
+   "outcome": "Merged Adapton/adapton-rs#1 (61db8a685e): tools/report94, tools/report95 (path dependency), tools/correctness.py, CI correctness and reports jobs, reports.yml; reviewed publicly,…"
+  },
   {
    "id": 1048,
    "area": "adapton-rs: a wrong sort after a long history of queried repairs (found by report 95's agreement test)",
@@ -49583,7 +49542,6 @@
   1032,
   1046,
   1047,
-  1051,
   1050,
   1049,
   1034,
@@ -49679,7 +49637,7 @@
   1058,
   1059
  ],
- "current_since": "2026-12-12T17:46-07:00",
+ "current_since": "2026-12-12T17:53-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",

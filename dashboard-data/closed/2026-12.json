@@ -1,5 +1,77 @@
 [
  {
+  "id": 1051,
+  "area": "adapton-rs: the reports' measurements rerun from the repo; correctness in CI apart from timings (Adapton/adapton-rs#1)",
+  "text": "<b>Matthew, 12-12: \"let's put the report95 script into adapton-rs for re-use later, as we add more features and want to redo it\"; \"similar for the other reports that report on it\"; \"let's ensure that CI can continue to re-generate the tables/plots for these reports as we make feature changes\"; \"we should continue to do so in CI, indep of perf tests\".</b> tools/report95 (salsa beside adapton-rs, path dependency, own workspace), tools/report94 (sizes, K tuned at each, page across sizes; matches report 94 on its data), tools/correctness.py (reports 92 and 95 benches, both modes; fails on v0.1.0), ci.yml correctness and reports jobs, reports.yml (dispatch). PR #1 green; waiting on Matthew to merge.",
+  "added": "2026-12-12",
+  "opened": "2026-12-12T17:46-07:00",
+  "minted": "2026-12-12T17:46-07:00",
+  "status": "done",
+  "tags": [
+   "adapton"
+  ],
+  "chips": [
+   "adapton-rs",
+   "CI",
+   "correctness"
+  ],
+  "source": "Matthew, 2026-12-12 17:00",
+  "log": [
+   {
+    "at": "2026-12-12T17:33-07:00",
+    "from": "matthew",
+    "chars": 189,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T17:33-07:00",
+    "from": "claude",
+    "chars": 317,
+    "asks": false,
+    "words": 53,
+    "read_s": 13,
+    "listen_s": 20,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T17:37-07:00",
+    "from": "claude",
+    "chars": 818,
+    "asks": false,
+    "words": 145,
+    "read_s": 37,
+    "listen_s": 54,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "progress": "12-12 17:40: PR Adapton/adapton-rs#1 open, all three checks pass (correctness 4m30s, every result right in both modes; reports: all three pages, 0 wrong rows). Blocked on Matthew: merge. 12-12 17:50: Matthew: \"review #1 critically first --- add your review publicly\". Review posted (6 findings); 1-4 fixed on the branch and pushed (report 92 full run checks rows; correctness.py honest about the n = 60 case, salsa once; report94 one memory level when K agree). Left: 5 (three copies of panel/style), 6 (fetch095.py takes a repo). CI rerunning; then merge, on his word. 12-12 17:53: Matthew \"Yes, once green\"; CI green (correctness 3m47s); squash-merged as 61db8a685e. Adapton/report95 README points to tools/report95 (7b339a6); hazel-perf-report fetch095.py --repo (finding 6). Left: finding 5 (shared plotting helpers).",
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T17:53-07:00",
+  "outcome": "Merged Adapton/adapton-rs#1 (61db8a685e): tools/report94, tools/report95 (path dependency), tools/correctness.py, CI correctness and reports jobs, reports.yml; reviewed publicly, findings 1-4 fixed, 6 fixed in hazel-perf-report; 5 (shared plotting helpers) left",
+  "metrics": {
+   "open_minutes": 7,
+   "matthew_messages": 1,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 1324,
+   "tokens_est": 331,
+   "sync_minutes_est": 4.0,
+   "replies": 2,
+   "claude_words": 198,
+   "read_minutes_est": 0.8,
+   "listen_minutes_est": 1.2,
+   "read_s_avg": 25,
+   "listen_s_avg": 37,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
   "id": 1048,
   "area": "adapton-rs: a wrong sort after a long history of queried repairs (found by report 95's agreement test)",
   "text": "<b>Found 12-12 building report 95 (^ticket(1047)).</b> report95's test that salsa and adapton-rs agree with a sort from scratch after each of a series of kept removals fails for adapton-rs (salsa is right): n = 300, K = 3, sticky K + 3, demand #all or #fraction 0.25, removing positions 0, 1, 2, ... one by one with a query after each; after removing 0..=257 the sorted stream has 30 elements where 42 remain (the input list itself is right). Minimal history found: first run; remove 0..190 unqueried; query; remove 190..=256 unqueried; query; remove 257; query: wrong. Without the middle query: right. Repro: Adapton/report95 examples/debug_q.rs. Suspects: thunk handles compare by name only, so a thunk put again with equal arguments keeps its result; stale nodes and their edges never collected; the balanced cut's names (cut.tag CL/CR) across time. Check Fumola's engine for the same. A correctness bug in the crate just published (0.1.0): fix, add the test to adapton-rs, publish 0.1.1. <b>12-12 13:37, Matthew: \"we want to record put and get edges (and force edges) --- both are required for the DCG, no matter the mode\"; \"Let's redo report 93 and 94 when you are satisfied this is fixed.\"</b> Done in the working tree: allocation (Put) edges for every put inside a thunk, every mode (top-level edges: history mode keeps all, performance mode the newest per target, as Fumola). After the fix: rerun reports 93 and 94's sweeps on the fixed crate (0.1.1) and republish both.",
