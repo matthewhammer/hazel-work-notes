@@ -1,5 +1,113 @@
 [
  {
+  "id": 1048,
+  "area": "adapton-rs: a wrong sort after a long history of queried repairs (found by report 95's agreement test)",
+  "text": "<b>Found 12-12 building report 95 (^ticket(1047)).</b> report95's test that salsa and adapton-rs agree with a sort from scratch after each of a series of kept removals fails for adapton-rs (salsa is right): n = 300, K = 3, sticky K + 3, demand #all or #fraction 0.25, removing positions 0, 1, 2, ... one by one with a query after each; after removing 0..=257 the sorted stream has 30 elements where 42 remain (the input list itself is right). Minimal history found: first run; remove 0..190 unqueried; query; remove 190..=256 unqueried; query; remove 257; query: wrong. Without the middle query: right. Repro: Adapton/report95 examples/debug_q.rs. Suspects: thunk handles compare by name only, so a thunk put again with equal arguments keeps its result; stale nodes and their edges never collected; the balanced cut's names (cut.tag CL/CR) across time. Check Fumola's engine for the same. A correctness bug in the crate just published (0.1.0): fix, add the test to adapton-rs, publish 0.1.1. <b>12-12 13:37, Matthew: \"we want to record put and get edges (and force edges) --- both are required for the DCG, no matter the mode\"; \"Let's redo report 93 and 94 when you are satisfied this is fixed.\"</b> Done in the working tree: allocation (Put) edges for every put inside a thunk, every mode (top-level edges: history mode keeps all, performance mode the newest per target, as Fumola). After the fix: rerun reports 93 and 94's sweeps on the fixed crate (0.1.1) and republish both.",
+  "added": "2026-12-12",
+  "opened": "2026-12-12T13:22-07:00",
+  "minted": "2026-12-12T13:22-07:00",
+  "status": "done",
+  "tags": [
+   "adapton",
+   "bug"
+  ],
+  "chips": [
+   "adapton-rs",
+   "report 95"
+  ],
+  "source": "found by Claude, 2026-12-12 13:22",
+  "progress": "12-12 16:55: DONE pending Matthew: PR Adapton/fumola#159 (CI green but its own correctness run finishing; refined: only thunks' allocation edges signaled, which fixed the 2 history-count tests). Verified on the fixed engine: correctness 120/120 (run 49039951638), report 92's memory sequences at 50k and 100k right for every arm. Reports re-measured and republished with revision notes, every result checked: 94 (adapton-rs 0.1.1), 93 (both sides), 92 (Fumola fixed engine; stale claims corrected; 'evaluations per repair' now counts re-runs). adapton-rs parity fix 5d8555e unpublished (0.1.3?).",
+  "log": [
+   {
+    "at": "2026-12-12T13:36-07:00",
+    "from": "matthew",
+    "chars": 146,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T13:37-07:00",
+    "from": "matthew",
+    "chars": 65,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T13:37-07:00",
+    "from": "claude",
+    "chars": 773,
+    "asks": false,
+    "words": 129,
+    "read_s": 33,
+    "listen_s": 48,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-12T13:37-07:00",
+    "from": "claude",
+    "chars": 515,
+    "asks": false,
+    "words": 90,
+    "read_s": 23,
+    "listen_s": 34,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T17:46-07:00",
+  "outcome": "Fixed: adapton-rs 0.1.1 (allocation edges) and 0.1.3 (Fumola's rules); Fumola PR #159 merged; reports 92-94 re-measured with every result checked; correctness now runs in CI (adapton-rs#1, Fumola correctness.yml)",
+  "metrics": {
+   "open_minutes": 264,
+   "matthew_messages": 2,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 1499,
+   "tokens_est": 374,
+   "sync_minutes_est": 1.0,
+   "replies": 2,
+   "claude_words": 219,
+   "read_minutes_est": 0.9,
+   "listen_minutes_est": 1.4,
+   "read_s_avg": 28,
+   "listen_s_avg": 41,
+   "models": {
+    "Opus 5.5 · High": 1.0
+   }
+  }
+ },
+ {
+  "id": 1052,
+  "area": "Report thumbnails 93, 94, 95 drawn around the Adapton bonsai",
+  "text": "<b>Matthew, 12-12: \"for the thumbnail 94 --- use the adapton bonsai tree combined with a gear (for Rust) somehow. Spend some time making it nice looking, and detailed\"; \"for thumbnail 95 --- bonsai tree (adapton) next to a garden growing red tomatoes and green peppers (for salsa)\"; \"for thumbnail 93 --- maybe something else ... too hard to read, and doesn't look cool\".</b> tools/thumb_art.py takes the tree from adapton.org's SVG; 94 grows from a gear drum before two meshing gears; 95 beside a raised SALSA bed; 93 two bonsai, Fumola and Rust, level on a platform balance. In each build.sh; light and dark; published.",
+  "added": "2026-12-12",
+  "opened": "2026-12-12T17:46-07:00",
+  "minted": "2026-12-12T17:46-07:00",
+  "status": "done",
+  "tags": [
+   "reports"
+  ],
+  "chips": [
+   "reports",
+   "thumbnails"
+  ],
+  "source": "Matthew, 2026-12-12 17:20",
+  "log": [],
+  "closed": "2026-12-12",
+  "closed_at": "2026-12-12T17:46-07:00",
+  "outcome": "Drawn thumbnails for reports 93, 94 and 95 published (tools/thumb_art.py, in each build.sh), checked live",
+  "metrics": {
+   "open_minutes": 0,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 1027,
   "area": "Fumola main reflects reports 87, 88 and 92",
   "text": "<b>Land the code behind reports 87, 88 and 92 on Fumola's main.</b> The stack #152 (array primitives) → #154 (collections and the runtime) → #155 (the compiler) → #156 (the monolith), green and mergeable, with #154 keeping arrays on im_rc::Vector (no force-push: a commit on #154, merged upward); then one follow-up PR on #156 with exp/1017-demand's remaining ~1,700 lines in commits by topic: the performance mode; the graph's memory fixes (collection after a complete propagation, shadowed traces, the top level's trace); prims rssKb, perfMode, coreSizes, natToFloat, floatToNat; the level demand; the bench tools and workflows. Merges are Matthew's.",
