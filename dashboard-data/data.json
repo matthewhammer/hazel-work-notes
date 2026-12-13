@@ -39211,6 +39211,13 @@
      "chars": 52,
      "asks": false,
      "note": "from the transcripts"
+    },
+    {
+     "at": "2026-12-13T06:53-07:00",
+     "from": "matthew",
+     "chars": 43,
+     "asks": false,
+     "note": "from the transcripts"
     }
    ],
    "url": "https://github.com/hazelgrove/hazel/pull/3202",
@@ -41438,9 +41445,53 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1064,
+   "area": "Adapton consensus: Fumola, adapton-rs and adapton-ml log the same history",
+   "text": "<b>Matthew (12-13):</b> history logs (events, nodes, edges) in adapton-rs and adapton-ml as in Fumola, and Adapton/adapton-consensus for the three-way check on mergeSort with kept removals; HISTORY.md per run.",
+   "added": "2026-12-13",
+   "opened": "2026-12-13T07:12-07:00",
+   "minted": "2026-12-13T07:12-07:00",
+   "status": "open",
+   "tags": [
+    "adapton"
+   ],
+   "chips": [
+    "adapton-consensus",
+    "fumola#162",
+    "adapton-rs#3",
+    "adapton-ml#1"
+   ],
+   "source": "Matthew, 2026-12-13",
+   "log": [
+    {
+     "at": "2026-12-13T07:12-07:00",
+     "from": "matthew",
+     "text": "with adapton_history set to 1, let's have an event log (and node and edge logs under the history), just like in Fumola.",
+     "chars": 119
+    },
+    {
+     "at": "2026-12-13T07:12-07:00",
+     "from": "matthew",
+     "text": "We also want to have the Rust version match too. All three should agree about their event information, up to the way that values or thunks look.",
+     "chars": 144
+    },
+    {
+     "at": "2026-12-13T07:12-07:00",
+     "from": "matthew",
+     "text": "please create a repo under the Adapton org called `adapton-consensus` --- the purpose is to hold the 3-way comparison of an event log for a standard, moderate-sized experiment (like mergeSort with random removals and repairs).",
+     "chars": 226
+    },
+    {
+     "at": "2026-12-13T07:12-07:00",
+     "from": "claude",
+     "text": "Fumola #162 (pokeNode; signaling counts a thunk's allocation), adapton-rs #3 (history log, 0.1.5), adapton-ml #1 (history log), Adapton/adapton-consensus created. Rust and OCaml agree item for item on the experiment (20,677 events, 2,723 nodes, 10,587 edges) after two OCaml evaluation-order fixes; first three-way CI run 49119719026 under way."
+    }
+   ]
   }
  ],
- "next_ticket": 1064,
+ "next_ticket": 1065,
  "current_ticket": 1018,
  "current_note": "18:14: ^ticket(1060) closed (done); ^ticket(1018) is next in the queue",
  "closed_tickets": [
@@ -50059,7 +50110,7 @@
   },
   "since": "2026-08-27",
   "replies": 9957,
-  "words": 2276866,
+  "words": 2276931,
   "read_hours_est": 159.4,
   "listen_hours_est": 237.2,
   "read_s_avg": 58,
@@ -50522,8 +50573,8 @@
    },
    "2026-12-13": {
     "replies": 15,
-    "words": 2298,
-    "chars": 13431
+    "words": 2363,
+    "chars": 13834
    }
   }
  },
