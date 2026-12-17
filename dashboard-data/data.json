@@ -50888,7 +50888,8 @@
    "tags": [
     "hazel",
     "livelits",
-    "foreign"
+    "foreign",
+    "blocked on Matthew"
    ],
    "chips": [
     "foreign_ref",
@@ -50896,7 +50897,8 @@
    ],
    "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
    "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
-   "progress": ""
+   "progress": "<b>The slide, done (12-17, 07913dba on #3010's branch):</b> the tape starts empty (init is <code>foreign_new([])</code>, and growing an empty tape starts it), so the use reads <code>^tape(ForeignRef(\"0b6f…\", []))</code>: an id and no cells. Checked on a trial build: 0 cells at load, 128 after \"1 row\", 12,928 after \"100 rows\", the revealed use still <code>ForeignRef(\"0b6f…\", [])</code>. <b>Not done: the general case.</b> A livelit whose first value is large still has it in the text, because the ref carries the value as last recorded. To hold the id alone, three answers are needed, Matthew's to give: (1) what a reload sees (today: the recorded value; with the id alone: nothing, unless the store is kept somewhere that outlives the page); (2) what an undo does to foreign data; (3) what the worker's run and the program's own result show for a ref with no value (a hole, or the last checkpoint's value sent to the worker). Also from ^ticket(1070): whether a model field that is not a ref is written to the text when it changes, and whether each ref's data is kept under its own id.",
+   "waiting": true
   },
   {
    "id": 1074,
@@ -50923,8 +50925,8 @@
   }
  ],
  "next_ticket": 1075,
- "current_ticket": 1073,
- "current_note": "10:18: what the use's text holds: reading how a use with no data could start from init",
+ "current_ticket": 1074,
+ "current_note": "10:33: scoping: the games' slides are written by scripts (make_pinball.py, make_dig.py); a play check is needed before their text changes",
  "closed_tickets": [
   {
    "id": 1072,
@@ -59465,6 +59467,7 @@
   }
  ],
  "queue": [
+  1074,
   1073,
   1071,
   1018,
@@ -59505,7 +59508,6 @@
   994,
   963,
   961,
-  1074,
   950,
   951,
   952,
@@ -59571,7 +59573,7 @@
   1059,
   1067
  ],
- "current_since": "2026-12-17T10:18-07:00",
+ "current_since": "2026-12-17T10:33-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
