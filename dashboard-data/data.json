@@ -50855,8 +50855,7 @@
    "tags": [
     "hazel",
     "livelits",
-    "foreign",
-    "blocked on Matthew"
+    "foreign"
    ],
    "chips": [
     "foreign_get",
@@ -50865,7 +50864,7 @@
    ],
    "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
    "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
-   "progress": "<b>First part done (12-17, b0979c5965 on #3010's branch):</b> <code>foreign_query(ref, projection, period)</code>, the special form of foreign_get for reads from outside the livelit. In the interpreter it is the projection of the value the ref carries; hazel-jit compiles a call of it to the runtime's query, which keeps each call site's answer for its period, and has the program run again when a period ends. Checked on a trial build: the slide asks at 1 s and at 5 s; after clicks at 0.0, 1.9 and 3.9 s the 1 s context read 101, 201, 202 rows and the 5 s context stayed at 101, then read 202 by itself at about 5 s with no click; nothing written to the text. <b>Not done: the elaboration.</b> The program still writes <code>tape(1.)</code> and then ordinary Hazel; no field projection or pattern match is moved into the query's projection. Two ways to do it, for Matthew to choose: (A) the use's expansion takes the projection, <code>(a -> b, Float) -> b</code>, and statics elaborates <code>tape(1.).rows</code> to <code>tape(fun g -> g.rows, 1.)</code> by the livelit's declared Expansion type; (B) a type for foreign values, so that any projection or match on an expression of that type elaborates to a query. (A) is smaller and local to livelit uses; (B) reaches reads that pass through functions. Either is statics work that needs the period's syntax settled: today it is the Float the use is applied to.",
+   "progress": "<b>First part done (12-17, b0979c5965 on #3010's branch):</b> <code>foreign_query(ref, projection, period)</code>, the special form of foreign_get for reads from outside the livelit. In the interpreter it is the projection of the value the ref carries; hazel-jit compiles a call of it to the runtime's query, which keeps each call site's answer for its period, and has the program run again when a period ends. Checked on a trial build: the slide asks at 1 s and at 5 s; after clicks at 0.0, 1.9 and 3.9 s the 1 s context read 101, 201, 202 rows and the 5 s context stayed at 101, then read 202 by itself at about 5 s with no click; nothing written to the text. <b>Not done: the elaboration.</b> The program still writes <code>tape(1.)</code> and then ordinary Hazel; no field projection or pattern match is moved into the query's projection. Two ways to do it, for Matthew to choose: (A) the use's expansion takes the projection, <code>(a -> b, Float) -> b</code>, and statics elaborates <code>tape(1.).rows</code> to <code>tape(fun g -> g.rows, 1.)</code> by the livelit's declared Expansion type; (B) a type for foreign values, so that any projection or match on an expression of that type elaborates to a query. (A) is smaller and local to livelit uses; (B) reaches reads that pass through functions. Either is statics work that needs the period's syntax settled: today it is the Float the use is applied to. <b>Matthew (12-17 ~10:45):</b> \"Both A and B --- we want both cases to work that way.\"",
    "log": [
     {
      "at": "2026-12-17T09:53-07:00",
@@ -50874,8 +50873,7 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ],
-   "waiting": true
+   ]
   },
   {
    "id": 1073,
@@ -50925,8 +50923,8 @@
   }
  ],
  "next_ticket": 1075,
- "current_ticket": 1074,
- "current_note": "10:33: scoping: the games' slides are written by scripts (make_pinball.py, make_dig.py); a play check is needed before their text changes",
+ "current_ticket": 1071,
+ "current_note": "10:36: plan written (hazel-work-notes/drafts/foreign-queries-ticket-1071-plan-2026-12-17.md): a query value as a labeled tuple; statics rules for a field chain and a match; next, the Dot case in Statics.re",
  "closed_tickets": [
   {
    "id": 1072,
@@ -59467,9 +59465,9 @@
   }
  ],
  "queue": [
+  1071,
   1074,
   1073,
-  1071,
   1018,
   1016,
   1017,
@@ -59573,7 +59571,7 @@
   1059,
   1067
  ],
- "current_since": "2026-12-17T10:33-07:00",
+ "current_since": "2026-12-17T10:35-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
@@ -59586,8 +59584,8 @@
    "listen_wpm": 160
   },
   "since": "2026-08-27",
-  "replies": 10446,
-  "words": 2371802,
+  "replies": 10447,
+  "words": 2372452,
   "read_hours_est": 166.1,
   "listen_hours_est": 247.1,
   "read_s_avg": 57,
@@ -60069,9 +60067,9 @@
     "chars": 56364
    },
    "2026-12-17": {
-    "replies": 4,
-    "words": 1487,
-    "chars": 8641
+    "replies": 5,
+    "words": 2137,
+    "chars": 12409
    }
   }
  },
