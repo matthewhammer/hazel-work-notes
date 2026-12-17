@@ -1,5 +1,153 @@
 [
  {
+  "id": 1071,
+  "area": "Foreign data: reads outside the livelit are queries, written as ordinary Hazel (a field, a pattern), elaborated to a foreign_get with a projection and a period",
+  "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Matthew (12-17):</b> \"instead of just an explicit monadic _get, which makes sense within the livelit update code ... we want the accesses (especially outside the livelit) to do a \\\"query\\\" with regular Hazel syntax for field projection, or pattern match, etc --- and then at some level, elaboration? those become a special form of foreign_get --- with a projection given somehow (a pure function?), and a request for how often it's updated for that context in the notebook.\" <b>Shortcoming:</b> today the program writes <code>tape(1.)</code> and the whole value is handed over at each checkpoint; nothing is elaborated. <b>Done when:</b> an expression that reads foreign data through ordinary syntax elaborates to a query form naming the ref, a projection (a pure function) and how often that context wants it; a checkpoint runs the projection against the store and hands over only its answer; the slide shows two contexts with different periods.",
+  "added": "2026-12-17",
+  "opened": "2026-12-17T09:54-07:00",
+  "minted": "2026-12-17T09:54-07:00",
+  "status": "done",
+  "tags": [
+   "hazel",
+   "livelits",
+   "foreign"
+  ],
+  "chips": [
+   "foreign_get",
+   "elaboration",
+   "queries"
+  ],
+  "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+  "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+  "progress": "<b>First part done (12-17, b0979c5965 on #3010's branch):</b> <code>foreign_query(ref, projection, period)</code>, the special form of foreign_get for reads from outside the livelit. In the interpreter it is the projection of the value the ref carries; hazel-jit compiles a call of it to the runtime's query, which keeps each call site's answer for its period, and has the program run again when a period ends. Checked on a trial build: the slide asks at 1 s and at 5 s; after clicks at 0.0, 1.9 and 3.9 s the 1 s context read 101, 201, 202 rows and the 5 s context stayed at 101, then read 202 by itself at about 5 s with no click; nothing written to the text. <b>Not done: the elaboration.</b> The program still writes <code>tape(1.)</code> and then ordinary Hazel; no field projection or pattern match is moved into the query's projection. Two ways to do it, for Matthew to choose: (A) the use's expansion takes the projection, <code>(a -> b, Float) -> b</code>, and statics elaborates <code>tape(1.).rows</code> to <code>tape(fun g -> g.rows, 1.)</code> by the livelit's declared Expansion type; (B) a type for foreign values, so that any projection or match on an expression of that type elaborates to a query. (A) is smaller and local to livelit uses; (B) reaches reads that pass through functions. Either is statics work that needs the period's syntax settled: today it is the Float the use is applied to. <b>Matthew (12-17 ~10:45):</b> \"Both A and B --- we want both cases to work that way.\"",
+  "log": [
+   {
+    "at": "2026-12-17T09:53-07:00",
+    "from": "matthew",
+    "chars": 199,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:34-07:00",
+    "from": "matthew",
+    "chars": 53,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:34-07:00",
+    "from": "claude",
+    "chars": 3768,
+    "asks": true,
+    "words": 650,
+    "read_s": 164,
+    "listen_s": 244,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:35-07:00",
+    "from": "matthew",
+    "chars": 27,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:36-07:00",
+    "from": "matthew",
+    "chars": 161,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:36-07:00",
+    "from": "claude",
+    "chars": 1503,
+    "asks": false,
+    "words": 244,
+    "read_s": 62,
+    "listen_s": 92,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:52-07:00",
+    "from": "claude",
+    "chars": 2048,
+    "asks": false,
+    "words": 387,
+    "read_s": 98,
+    "listen_s": 145,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:58-07:00",
+    "from": "matthew",
+    "chars": 8,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:58-07:00",
+    "from": "matthew",
+    "chars": 42,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:59-07:00",
+    "from": "matthew",
+    "chars": 23,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:59-07:00",
+    "from": "matthew",
+    "chars": 45,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T10:59-07:00",
+    "from": "claude",
+    "chars": 882,
+    "asks": false,
+    "words": 128,
+    "read_s": 32,
+    "listen_s": 48,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-17",
+  "closed_at": "2026-12-17T11:22-07:00",
+  "outcome": "A and B built on #3010's branch (adf58ffefd): a foreign livelit expands to a query value (foreign_ref, period, project); a field read or a case on any expression of that type elaborates to foreign_query with the read inside the projection, one call site per read. Checked on the slide: reads at 1 s followed three clicks, a read at 5 s held and then caught up by itself, no write to the text. Left open as a question in ^report(103) item 7: a query used where a plain value is expected.",
+  "metrics": {
+   "open_minutes": 89,
+   "matthew_messages": 8,
+   "questions_to_matthew": 1,
+   "chars_exchanged": 8759,
+   "tokens_est": 2189,
+   "sync_minutes_est": 9.0,
+   "replies": 4,
+   "claude_words": 1409,
+   "read_minutes_est": 5.9,
+   "listen_minutes_est": 8.8,
+   "read_s_avg": 89,
+   "listen_s_avg": 132,
+   "models": {
+    "Fable 5.2 · Medium": 1.0
+   }
+  }
+ },
+ {
   "id": 1072,
   "area": "Foreign data: expand does not take the value out of the ref with a pattern",
   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> the slide's expand is <code>case r | ForeignRef(_id, grid) => grid end</code>, which shows that a ref is an id and a value. It is the stand-in for the elaboration of ^ticket(1071). <b>Done when:</b> expand hands the program the ref (or the query form), with no pattern on the ref's parts, and a livelit author cannot take a ref apart.",
