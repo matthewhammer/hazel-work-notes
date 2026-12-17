@@ -50831,41 +50831,6 @@
    ]
   },
   {
-   "id": 1070,
-   "area": "Foreign data: a model that holds a ForeignRef inside a record, not only a model that is one",
-   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> a use is kept foreign only when its whole model is a <code>ForeignRef(id, value)</code>. A model such as <code>(grid = ForeignRef(..), zoom = 2)</code> runs as an ordinary livelit, its data written into the text at every event. <b>Done when:</b> a use whose model holds one or more refs anywhere in a record or constructor is kept foreign, each ref's data in the store under its own id; a slide check shows the text unchanged after an update. The games' models are records, so ^ticket(1074) needs this.",
-   "added": "2026-12-17",
-   "opened": "2026-12-17T09:54-07:00",
-   "minted": "2026-12-17T09:54-07:00",
-   "status": "open",
-   "tags": [
-    "hazel",
-    "livelits",
-    "foreign"
-   ],
-   "chips": [
-    "foreign_ref",
-    "records"
-   ],
-   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
-   "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
-   "progress": "",
-   "log": [
-    {
-     "at": "2026-12-17T09:44-07:00",
-     "from": "claude",
-     "chars": 3311,
-     "asks": false,
-     "words": 561,
-     "read_s": 141,
-     "listen_s": 210,
-     "model": "claude-fable-5-2",
-     "effort": "medium",
-     "note": "from the transcripts"
-    }
-   ]
-  },
-  {
    "id": 1071,
    "area": "Foreign data: reads outside the livelit are queries, written as ordinary Hazel (a field, a pattern), elaborated to a foreign_get with a projection and a period",
    "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Matthew (12-17):</b> \"instead of just an explicit monadic _get, which makes sense within the livelit update code ... we want the accesses (especially outside the livelit) to do a \\\"query\\\" with regular Hazel syntax for field projection, or pattern match, etc --- and then at some level, elaboration? those become a special form of foreign_get --- with a projection given somehow (a pure function?), and a request for how often it's updated for that context in the notebook.\" <b>Shortcoming:</b> today the program writes <code>tape(1.)</code> and the whole value is handed over at each checkpoint; nothing is elaborated. <b>Done when:</b> an expression that reads foreign data through ordinary syntax elaborates to a query form naming the ref, a projection (a pure function) and how often that context wants it; a checkpoint runs the projection against the store and hands over only its answer; the slide shows two contexts with different periods.",
@@ -50911,7 +50876,7 @@
   {
    "id": 1073,
    "area": "Foreign data: the use's text does not hold the first value",
-   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> a slide file has to spell out what init would have written, so the use reads <code>^tape(ForeignRef(\"0b6f…\", [[true, false, …]]))</code>: 128 booleans. <b>Done when:</b> the use's text holds the ref's id and no data (or a use written with no model runs init when it is first drawn), and a reload, an undo and the worker's run each have a defined answer for what the ref holds. That answer is a design decision to bring to Matthew.",
+   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> a slide file has to spell out what init would have written, so the use reads <code>^tape(ForeignRef(\"0b6f…\", [[true, false, …]]))</code>: 128 booleans. <b>Done when:</b> the use's text holds the ref's id and no data (or a use written with no model runs init when it is first drawn), and a reload, an undo and the worker's run each have a defined answer for what the ref holds. That answer is a design decision to bring to Matthew. <b>From ^ticket(1070) (12-17):</b> the store keeps the whole model under the first ref's id; a model field that is not a ref changes in the store only and is not written to the text, so a reload loses it. Decide: are such fields written to the text when they change (the ref's data never), and is each ref's data kept under its own id?",
    "added": "2026-12-17",
    "opened": "2026-12-17T09:54-07:00",
    "minted": "2026-12-17T09:54-07:00",
@@ -50954,9 +50919,19 @@
   }
  ],
  "next_ticket": 1075,
- "current_ticket": 1070,
- "current_note": "09:54: starting: a model that holds a ForeignRef inside a record; then 1071 (queries), 1072, 1073, 1074",
+ "current_ticket": 1071,
+ "current_note": "10:03: reading statics and elaboration for where a read of foreign data can become a query (a projection and a period)",
  "closed_tickets": [
+  {
+   "id": 1070,
+   "area": "Foreign data: a model that holds a ForeignRef inside a record, not only a model that is one",
+   "added": "2026-12-17",
+   "text": "Where it stands (2026-12-17):",
+   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those…",
+   "status": "done",
+   "closed": "2026-12-17",
+   "outcome": "A model that holds a ForeignRef inside a tuple, a labeled field or a constructor's argument is kept foreign (f0f440ff42, on #3010's branch). Checked on a trial build with the…"
+  },
   {
    "id": 1063,
    "area": "Report 96: adapton-ml (OCaml) against adapton-rs (Rust)",
@@ -59476,7 +59451,7 @@
   }
  ],
  "queue": [
-  1070,
+  1071,
   1018,
   1016,
   1017,
@@ -59515,7 +59490,6 @@
   994,
   963,
   961,
-  1071,
   1072,
   1073,
   1074,
@@ -59584,7 +59558,7 @@
   1059,
   1067
  ],
- "current_since": "2026-12-17T09:54-07:00",
+ "current_since": "2026-12-17T10:03-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",

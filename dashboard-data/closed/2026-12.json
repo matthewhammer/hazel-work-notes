@@ -1,5 +1,60 @@
 [
  {
+  "id": 1070,
+  "area": "Foreign data: a model that holds a ForeignRef inside a record, not only a model that is one",
+  "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> a use is kept foreign only when its whole model is a <code>ForeignRef(id, value)</code>. A model such as <code>(grid = ForeignRef(..), zoom = 2)</code> runs as an ordinary livelit, its data written into the text at every event. <b>Done when:</b> a use whose model holds one or more refs anywhere in a record or constructor is kept foreign, each ref's data in the store under its own id; a slide check shows the text unchanged after an update. The games' models are records, so ^ticket(1074) needs this.",
+  "added": "2026-12-17",
+  "opened": "2026-12-17T09:54-07:00",
+  "minted": "2026-12-17T09:54-07:00",
+  "status": "done",
+  "tags": [
+   "hazel",
+   "livelits",
+   "foreign"
+  ],
+  "chips": [
+   "foreign_ref",
+   "records"
+  ],
+  "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+  "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+  "progress": "",
+  "log": [
+   {
+    "at": "2026-12-17T09:44-07:00",
+    "from": "claude",
+    "chars": 3311,
+    "asks": false,
+    "words": 561,
+    "read_s": 141,
+    "listen_s": 210,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-17",
+  "closed_at": "2026-12-17T10:03-07:00",
+  "outcome": "A model that holds a ForeignRef inside a tuple, a labeled field or a constructor's argument is kept foreign (f0f440ff42, on #3010's branch). Checked on a trial build with the slide's model as (grid = ForeignRef(..), shown = Int): three updates, compiled, three checkpoints, nothing written to the text. Short of the ticket's wording: the store holds the whole model under the first ref's id, not each ref's data under its own; and a field that is not a ref (shown) changes in the store only, so a reload loses it. Both go to ^ticket(1073), which settles what the text holds.",
+  "metrics": {
+   "open_minutes": 10,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 3311,
+   "tokens_est": 827,
+   "sync_minutes_est": 0,
+   "replies": 1,
+   "claude_words": 561,
+   "read_minutes_est": 2.4,
+   "listen_minutes_est": 3.5,
+   "read_s_avg": 141,
+   "listen_s_avg": 210,
+   "models": {
+    "Fable 5.2 · Medium": 1.0
+   }
+  }
+ },
+ {
   "id": 1063,
   "area": "Report 96: adapton-ml (OCaml) against adapton-rs (Rust)",
   "text": "<b>Matthew (12-13):</b> \"please create a report that compares the OCaml version of Adapton to the Rust version\"",
