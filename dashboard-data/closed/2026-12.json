@@ -1,5 +1,37 @@
 [
  {
+  "id": 1072,
+  "area": "Foreign data: expand does not take the value out of the ref with a pattern",
+  "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> the slide's expand is <code>case r | ForeignRef(_id, grid) => grid end</code>, which shows that a ref is an id and a value. It is the stand-in for the elaboration of ^ticket(1071). <b>Done when:</b> expand hands the program the ref (or the query form), with no pattern on the ref's parts, and a livelit author cannot take a ref apart.",
+  "added": "2026-12-17",
+  "opened": "2026-12-17T09:54-07:00",
+  "minted": "2026-12-17T09:54-07:00",
+  "status": "done",
+  "tags": [
+   "hazel",
+   "livelits",
+   "foreign"
+  ],
+  "chips": [
+   "foreign_ref",
+   "expand"
+  ],
+  "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+  "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+  "progress": "",
+  "closed": "2026-12-17",
+  "closed_at": "2026-12-17T10:18-07:00",
+  "outcome": "The slide's expand is foreign_query(r, fun g -> g, stale): no pattern on the ref's parts (b0979c5965, on #3010's branch). Not done: a livelit author can still take a ref apart with a pattern, since ForeignRef is an ordinary constructor; SpliceRef has the same gap, noted in BuiltinsADT as wanting an unwritable constructor.",
+  "metrics": {
+   "open_minutes": 25,
+   "matthew_messages": 0,
+   "questions_to_matthew": 0,
+   "chars_exchanged": 0,
+   "tokens_est": 0,
+   "sync_minutes_est": 0
+  }
+ },
+ {
   "id": 1070,
   "area": "Foreign data: a model that holds a ForeignRef inside a record, not only a model that is one",
   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> a use is kept foreign only when its whole model is a <code>ForeignRef(id, value)</code>. A model such as <code>(grid = ForeignRef(..), zoom = 2)</code> runs as an ordinary livelit, its data written into the text at every event. <b>Done when:</b> a use whose model holds one or more refs anywhere in a record or constructor is kept foreign, each ref's data in the store under its own id; a slide check shows the text unchanged after an update. The games' models are records, so ^ticket(1074) needs this.",

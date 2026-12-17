@@ -50855,7 +50855,8 @@
    "tags": [
     "hazel",
     "livelits",
-    "foreign"
+    "foreign",
+    "blocked on Matthew"
    ],
    "chips": [
     "foreign_get",
@@ -50864,7 +50865,7 @@
    ],
    "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
    "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
-   "progress": "",
+   "progress": "<b>First part done (12-17, b0979c5965 on #3010's branch):</b> <code>foreign_query(ref, projection, period)</code>, the special form of foreign_get for reads from outside the livelit. In the interpreter it is the projection of the value the ref carries; hazel-jit compiles a call of it to the runtime's query, which keeps each call site's answer for its period, and has the program run again when a period ends. Checked on a trial build: the slide asks at 1 s and at 5 s; after clicks at 0.0, 1.9 and 3.9 s the 1 s context read 101, 201, 202 rows and the 5 s context stayed at 101, then read 202 by itself at about 5 s with no click; nothing written to the text. <b>Not done: the elaboration.</b> The program still writes <code>tape(1.)</code> and then ordinary Hazel; no field projection or pattern match is moved into the query's projection. Two ways to do it, for Matthew to choose: (A) the use's expansion takes the projection, <code>(a -> b, Float) -> b</code>, and statics elaborates <code>tape(1.).rows</code> to <code>tape(fun g -> g.rows, 1.)</code> by the livelit's declared Expansion type; (B) a type for foreign values, so that any projection or match on an expression of that type elaborates to a query. (A) is smaller and local to livelit uses; (B) reaches reads that pass through functions. Either is statics work that needs the period's syntax settled: today it is the Float the use is applied to.",
    "log": [
     {
      "at": "2026-12-17T09:53-07:00",
@@ -50873,28 +50874,8 @@
      "asks": false,
      "note": "from the transcripts"
     }
-   ]
-  },
-  {
-   "id": 1072,
-   "area": "Foreign data: expand does not take the value out of the ref with a pattern",
-   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> the slide's expand is <code>case r | ForeignRef(_id, grid) => grid end</code>, which shows that a ref is an id and a value. It is the stand-in for the elaboration of ^ticket(1071). <b>Done when:</b> expand hands the program the ref (or the query form), with no pattern on the ref's parts, and a livelit author cannot take a ref apart.",
-   "added": "2026-12-17",
-   "opened": "2026-12-17T09:54-07:00",
-   "minted": "2026-12-17T09:54-07:00",
-   "status": "open",
-   "tags": [
-    "hazel",
-    "livelits",
-    "foreign"
    ],
-   "chips": [
-    "foreign_ref",
-    "expand"
-   ],
-   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
-   "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
-   "progress": ""
+   "waiting": true
   },
   {
    "id": 1073,
@@ -50942,9 +50923,19 @@
   }
  ],
  "next_ticket": 1075,
- "current_ticket": 1071,
- "current_note": "10:03: reading statics and elaboration for where a read of foreign data can become a query (a projection and a period)",
+ "current_ticket": 1073,
+ "current_note": "10:18: what the use's text holds: reading how a use with no data could start from init",
  "closed_tickets": [
+  {
+   "id": 1072,
+   "area": "Foreign data: expand does not take the value out of the ref with a pattern",
+   "added": "2026-12-17",
+   "text": "Where it stands (2026-12-17):",
+   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those…",
+   "status": "done",
+   "closed": "2026-12-17",
+   "outcome": "The slide's expand is foreign_query(r, fun g -> g, stale): no pattern on the ref's parts (b0979c5965, on #3010's branch). Not done: a livelit author can still take a ref apart…"
+  },
   {
    "id": 1070,
    "area": "Foreign data: a model that holds a ForeignRef inside a record, not only a model that is one",
@@ -59474,6 +59465,7 @@
   }
  ],
  "queue": [
+  1073,
   1071,
   1018,
   1016,
@@ -59513,8 +59505,6 @@
   994,
   963,
   961,
-  1072,
-  1073,
   1074,
   950,
   951,
@@ -59581,7 +59571,7 @@
   1059,
   1067
  ],
- "current_since": "2026-12-17T10:03-07:00",
+ "current_since": "2026-12-17T10:18-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
