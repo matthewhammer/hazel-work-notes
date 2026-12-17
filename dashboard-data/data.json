@@ -50829,11 +50829,119 @@
      "note": "from the transcripts"
     }
    ]
+  },
+  {
+   "id": 1070,
+   "area": "Foreign data: a model that holds a ForeignRef inside a record, not only a model that is one",
+   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> a use is kept foreign only when its whole model is a <code>ForeignRef(id, value)</code>. A model such as <code>(grid = ForeignRef(..), zoom = 2)</code> runs as an ordinary livelit, its data written into the text at every event. <b>Done when:</b> a use whose model holds one or more refs anywhere in a record or constructor is kept foreign, each ref's data in the store under its own id; a slide check shows the text unchanged after an update. The games' models are records, so ^ticket(1074) needs this.",
+   "added": "2026-12-17",
+   "opened": "2026-12-17T09:54-07:00",
+   "minted": "2026-12-17T09:54-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "livelits",
+    "foreign"
+   ],
+   "chips": [
+    "foreign_ref",
+    "records"
+   ],
+   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+   "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+   "progress": ""
+  },
+  {
+   "id": 1071,
+   "area": "Foreign data: reads outside the livelit are queries, written as ordinary Hazel (a field, a pattern), elaborated to a foreign_get with a projection and a period",
+   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Matthew (12-17):</b> \"instead of just an explicit monadic _get, which makes sense within the livelit update code ... we want the accesses (especially outside the livelit) to do a \\\"query\\\" with regular Hazel syntax for field projection, or pattern match, etc --- and then at some level, elaboration? those become a special form of foreign_get --- with a projection given somehow (a pure function?), and a request for how often it's updated for that context in the notebook.\" <b>Shortcoming:</b> today the program writes <code>tape(1.)</code> and the whole value is handed over at each checkpoint; nothing is elaborated. <b>Done when:</b> an expression that reads foreign data through ordinary syntax elaborates to a query form naming the ref, a projection (a pure function) and how often that context wants it; a checkpoint runs the projection against the store and hands over only its answer; the slide shows two contexts with different periods.",
+   "added": "2026-12-17",
+   "opened": "2026-12-17T09:54-07:00",
+   "minted": "2026-12-17T09:54-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "livelits",
+    "foreign"
+   ],
+   "chips": [
+    "foreign_get",
+    "elaboration",
+    "queries"
+   ],
+   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+   "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+   "progress": ""
+  },
+  {
+   "id": 1072,
+   "area": "Foreign data: expand does not take the value out of the ref with a pattern",
+   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> the slide's expand is <code>case r | ForeignRef(_id, grid) => grid end</code>, which shows that a ref is an id and a value. It is the stand-in for the elaboration of ^ticket(1071). <b>Done when:</b> expand hands the program the ref (or the query form), with no pattern on the ref's parts, and a livelit author cannot take a ref apart.",
+   "added": "2026-12-17",
+   "opened": "2026-12-17T09:54-07:00",
+   "minted": "2026-12-17T09:54-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "livelits",
+    "foreign"
+   ],
+   "chips": [
+    "foreign_ref",
+    "expand"
+   ],
+   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+   "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+   "progress": ""
+  },
+  {
+   "id": 1073,
+   "area": "Foreign data: the use's text does not hold the first value",
+   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> a slide file has to spell out what init would have written, so the use reads <code>^tape(ForeignRef(\"0b6f…\", [[true, false, …]]))</code>: 128 booleans. <b>Done when:</b> the use's text holds the ref's id and no data (or a use written with no model runs init when it is first drawn), and a reload, an undo and the worker's run each have a defined answer for what the ref holds. That answer is a design decision to bring to Matthew.",
+   "added": "2026-12-17",
+   "opened": "2026-12-17T09:54-07:00",
+   "minted": "2026-12-17T09:54-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "livelits",
+    "foreign"
+   ],
+   "chips": [
+    "foreign_ref",
+    "snapshot"
+   ],
+   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+   "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+   "progress": ""
+  },
+  {
+   "id": 1074,
+   "area": "Foreign data: Pinball and the Gnome games moved to foreign_new and ForeignRef, and the search for an application of foreign removed",
+   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> Pinball, Gnome Dig and Gnome World (#3202) are still written <code>foreign(key, snapshot)</code> with the slide's own identity function, and LivelitProj, HazelJit, HazelJitValue and UserLivelit still look for that application. <b>Done when:</b> the three games' foreign slides use <code>foreign_new</code> in init and refs in their models, play as before (fps and checkpoint times compared), and the four recognizers of <code>foreign</code> / <code>aside</code> are deleted. Needs ^ticket(1070).",
+   "added": "2026-12-17",
+   "opened": "2026-12-17T09:54-07:00",
+   "minted": "2026-12-17T09:54-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "livelits",
+    "foreign"
+   ],
+   "chips": [
+    "foreign_ref",
+    "pinball",
+    "gnome dig",
+    "gnome world"
+   ],
+   "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+   "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+   "progress": ""
   }
  ],
- "next_ticket": 1070,
- "current_ticket": 1018,
- "current_note": "18:14: ^ticket(1060) closed (done); ^ticket(1018) is next in the queue",
+ "next_ticket": 1075,
+ "current_ticket": 1070,
+ "current_note": "09:54: starting: a model that holds a ForeignRef inside a record; then 1071 (queries), 1072, 1073, 1074",
  "closed_tickets": [
   {
    "id": 1063,
@@ -59354,6 +59462,7 @@
   }
  ],
  "queue": [
+  1070,
   1018,
   1016,
   1017,
@@ -59392,6 +59501,10 @@
   994,
   963,
   961,
+  1071,
+  1072,
+  1073,
+  1074,
   950,
   951,
   952,
@@ -59457,7 +59570,7 @@
   1059,
   1067
  ],
- "current_since": "2026-12-12T18:14-07:00",
+ "current_since": "2026-12-17T09:54-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
