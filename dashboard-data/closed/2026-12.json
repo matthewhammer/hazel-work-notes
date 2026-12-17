@@ -1,5 +1,536 @@
 [
  {
+  "id": 1074,
+  "area": "Foreign data: Pinball and the Gnome games moved to foreign_new and ForeignRef, and the search for an application of foreign removed",
+  "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Shortcoming:</b> Pinball, Gnome Dig and Gnome World (#3202) are still written <code>foreign(key, snapshot)</code> with the slide's own identity function, and LivelitProj, HazelJit, HazelJitValue and UserLivelit still look for that application. <b>Done when:</b> the three games' foreign slides use <code>foreign_new</code> in init and refs in their models, play as before (fps and checkpoint times compared), and the four recognizers of <code>foreign</code> / <code>aside</code> are deleted. Needs ^ticket(1070).",
+  "added": "2026-12-17",
+  "opened": "2026-12-17T09:54-07:00",
+  "minted": "2026-12-17T09:54-07:00",
+  "status": "done",
+  "tags": [
+   "hazel",
+   "livelits",
+   "foreign"
+  ],
+  "chips": [
+   "foreign_ref",
+   "pinball",
+   "gnome dig",
+   "gnome world"
+  ],
+  "source": "Matthew, 2026-12-17 09:54: \"let's create tickets on our work dashboard, and enqueue them, for each of those shortcomings ... then do each ticket in the order you gave, or the order you think best.\" The design is his and Cyrus's, from their 12-16 meeting: foreign data is introduced by an imperative effect that allocates a unique id; the result is a foreign_ref, a new value form like a splice_ref; livelit code allocates it, especially in init; the search for an application of \"foreign\" goes away.",
+  "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
+  "progress": "",
+  "log": [
+   {
+    "at": "2026-12-17T11:13-07:00",
+    "from": "matthew",
+    "chars": 10,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:17-07:00",
+    "from": "claude",
+    "chars": 198,
+    "asks": false,
+    "words": 38,
+    "read_s": 10,
+    "listen_s": 14,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:19-07:00",
+    "from": "matthew",
+    "chars": 4,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:19-07:00",
+    "from": "claude",
+    "chars": 626,
+    "asks": false,
+    "words": 113,
+    "read_s": 28,
+    "listen_s": 42,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:25-07:00",
+    "from": "claude",
+    "chars": 2629,
+    "asks": false,
+    "words": 439,
+    "read_s": 111,
+    "listen_s": 165,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:31-07:00",
+    "from": "matthew",
+    "chars": 2,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:34-07:00",
+    "from": "claude",
+    "chars": 352,
+    "asks": false,
+    "words": 61,
+    "read_s": 15,
+    "listen_s": 23,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:45-07:00",
+    "from": "claude",
+    "chars": 716,
+    "asks": false,
+    "words": 128,
+    "read_s": 32,
+    "listen_s": 48,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T11:56-07:00",
+    "from": "claude",
+    "chars": 652,
+    "asks": false,
+    "words": 120,
+    "read_s": 30,
+    "listen_s": 45,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:03-07:00",
+    "from": "claude",
+    "chars": 717,
+    "asks": false,
+    "words": 126,
+    "read_s": 32,
+    "listen_s": 47,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:09-07:00",
+    "from": "claude",
+    "chars": 687,
+    "asks": false,
+    "words": 127,
+    "read_s": 32,
+    "listen_s": 48,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:17-07:00",
+    "from": "claude",
+    "chars": 719,
+    "asks": false,
+    "words": 124,
+    "read_s": 31,
+    "listen_s": 46,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:20-07:00",
+    "from": "claude",
+    "chars": 254,
+    "asks": false,
+    "words": 45,
+    "read_s": 11,
+    "listen_s": 17,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:25-07:00",
+    "from": "claude",
+    "chars": 504,
+    "asks": false,
+    "words": 90,
+    "read_s": 23,
+    "listen_s": 34,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:42-07:00",
+    "from": "matthew",
+    "chars": 4,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:46-07:00",
+    "from": "claude",
+    "chars": 1216,
+    "asks": false,
+    "words": 221,
+    "read_s": 56,
+    "listen_s": 83,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:49-07:00",
+    "from": "claude",
+    "chars": 115,
+    "asks": false,
+    "words": 20,
+    "read_s": 5,
+    "listen_s": 8,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:52-07:00",
+    "from": "matthew",
+    "chars": 11,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:55-07:00",
+    "from": "claude",
+    "chars": 2434,
+    "asks": true,
+    "words": 385,
+    "read_s": 97,
+    "listen_s": 144,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:56-07:00",
+    "from": "claude",
+    "chars": 112,
+    "asks": false,
+    "words": 18,
+    "read_s": 5,
+    "listen_s": 7,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:57-07:00",
+    "from": "matthew",
+    "chars": 58,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:57-07:00",
+    "from": "matthew",
+    "chars": 29,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:57-07:00",
+    "from": "claude",
+    "chars": 93,
+    "asks": false,
+    "words": 18,
+    "read_s": 5,
+    "listen_s": 7,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T12:58-07:00",
+    "from": "claude",
+    "chars": 1183,
+    "asks": false,
+    "words": 222,
+    "read_s": 56,
+    "listen_s": 83,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:06-07:00",
+    "from": "claude",
+    "chars": 1084,
+    "asks": true,
+    "words": 166,
+    "read_s": 42,
+    "listen_s": 62,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:08-07:00",
+    "from": "matthew",
+    "chars": 125,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:08-07:00",
+    "from": "matthew",
+    "chars": 64,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:20-07:00",
+    "from": "claude",
+    "chars": 2198,
+    "asks": true,
+    "words": 366,
+    "read_s": 92,
+    "listen_s": 137,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:21-07:00",
+    "from": "matthew",
+    "chars": 346,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:22-07:00",
+    "from": "matthew",
+    "chars": 69,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:23-07:00",
+    "from": "matthew",
+    "chars": 69,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:25-07:00",
+    "from": "claude",
+    "chars": 1691,
+    "asks": false,
+    "words": 310,
+    "read_s": 78,
+    "listen_s": 116,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:29-07:00",
+    "from": "claude",
+    "chars": 524,
+    "asks": false,
+    "words": 76,
+    "read_s": 19,
+    "listen_s": 28,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:31-07:00",
+    "from": "matthew",
+    "chars": 34,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:32-07:00",
+    "from": "matthew",
+    "chars": 397,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:32-07:00",
+    "from": "claude",
+    "chars": 1060,
+    "asks": false,
+    "words": 178,
+    "read_s": 45,
+    "listen_s": 67,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:36-07:00",
+    "from": "claude",
+    "chars": 1578,
+    "asks": false,
+    "words": 268,
+    "read_s": 68,
+    "listen_s": 100,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:41-07:00",
+    "from": "matthew",
+    "chars": 542,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:41-07:00",
+    "from": "claude",
+    "chars": 799,
+    "asks": false,
+    "words": 117,
+    "read_s": 29,
+    "listen_s": 44,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:43-07:00",
+    "from": "claude",
+    "chars": 1736,
+    "asks": false,
+    "words": 297,
+    "read_s": 75,
+    "listen_s": 111,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:45-07:00",
+    "from": "matthew",
+    "chars": 542,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:45-07:00",
+    "from": "claude",
+    "chars": 349,
+    "asks": false,
+    "words": 67,
+    "read_s": 17,
+    "listen_s": 25,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:48-07:00",
+    "from": "claude",
+    "chars": 67,
+    "asks": false,
+    "words": 13,
+    "read_s": 3,
+    "listen_s": 5,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:52-07:00",
+    "from": "matthew",
+    "chars": 536,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:53-07:00",
+    "from": "matthew",
+    "chars": 539,
+    "asks": false,
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:54-07:00",
+    "from": "claude",
+    "chars": 874,
+    "asks": false,
+    "words": 161,
+    "read_s": 41,
+    "listen_s": 60,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:55-07:00",
+    "from": "claude",
+    "chars": 952,
+    "asks": false,
+    "words": 176,
+    "read_s": 44,
+    "listen_s": 66,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   },
+   {
+    "at": "2026-12-17T13:56-07:00",
+    "from": "claude",
+    "chars": 107,
+    "asks": false,
+    "words": 18,
+    "read_s": 5,
+    "listen_s": 7,
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "note": "from the transcripts"
+   }
+  ],
+  "closed": "2026-12-17",
+  "closed_at": "2026-12-17T14:16-07:00",
+  "outcome": "Pinball and Gnome Dig Foreign Model slides ported to foreign_new and ForeignRef, landed on #3010's branch (04c0bb2def): init allocates the state, update is foreign_get/step/foreign_set, expand builds a query, the history table's zone is a ref. Fixed on the way: a ref's first value through splice pieces, block width, the eye's layout, and UX mode (a divided slide now notes its whole program, and a foreign use steps the program it is in). Matthew confirmed Pinball and its history table in Firefox. Left: Gnome Dig unplayed by me (pane stack overflow), Gnome World on #3202 not ported, the old foreign(key, snapshot) search still in the editor, the state behind a ref has no type when written back.",
+  "metrics": {
+   "open_minutes": 263,
+   "matthew_messages": 18,
+   "questions_to_matthew": 3,
+   "chars_exchanged": 29607,
+   "tokens_est": 7401,
+   "sync_minutes_est": 112.0,
+   "replies": 30,
+   "claude_words": 4508,
+   "read_minutes_est": 18.9,
+   "listen_minutes_est": 28.1,
+   "read_s_avg": 38,
+   "listen_s_avg": 56,
+   "models": {
+    "Fable 5.2 · Medium": 1.0
+   }
+  }
+ },
+ {
   "id": 1071,
   "area": "Foreign data: reads outside the livelit are queries, written as ordinary Hazel (a field, a pattern), elaborated to a foreign_get with a projection and a period",
   "text": "<b>Where it stands (2026-12-17):</b> on #3010's branch (2ebed3be9d) the Foreign slide's livelit calls <code>foreign_new</code> in init, its model is a <code>ForeignRef</code>, update uses <code>foreign_get</code> and <code>foreign_set</code>, view uses <code>foreign_get</code>; the ref carries its id and the value as the text last recorded it. <b>Matthew (12-17):</b> \"instead of just an explicit monadic _get, which makes sense within the livelit update code ... we want the accesses (especially outside the livelit) to do a \\\"query\\\" with regular Hazel syntax for field projection, or pattern match, etc --- and then at some level, elaboration? those become a special form of foreign_get --- with a projection given somehow (a pure function?), and a request for how often it's updated for that context in the notebook.\" <b>Shortcoming:</b> today the program writes <code>tape(1.)</code> and the whole value is handed over at each checkpoint; nothing is elaborated. <b>Done when:</b> an expression that reads foreign data through ordinary syntax elaborates to a query form naming the ref, a projection (a pure function) and how often that context wants it; a checkpoint runs the projection against the store and hands over only its answer; the slide shows two contexts with different periods.",
