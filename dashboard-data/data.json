@@ -50904,11 +50904,31 @@
    "url": "https://build.hazel.org/trial/994-pinball-livelit/?slide=livelits-foreign-data-beside-the-program&fresh=1",
    "progress": "<b>The slide, done (12-17, 07913dba on #3010's branch):</b> the tape starts empty (init is <code>foreign_new([])</code>, and growing an empty tape starts it), so the use reads <code>^tape(ForeignRef(\"0b6f…\", []))</code>: an id and no cells. Checked on a trial build: 0 cells at load, 128 after \"1 row\", 12,928 after \"100 rows\", the revealed use still <code>ForeignRef(\"0b6f…\", [])</code>. <b>Not done: the general case.</b> A livelit whose first value is large still has it in the text, because the ref carries the value as last recorded. To hold the id alone, three answers are needed, Matthew's to give: (1) what a reload sees (today: the recorded value; with the id alone: nothing, unless the store is kept somewhere that outlives the page); (2) what an undo does to foreign data; (3) what the worker's run and the program's own result show for a ref with no value (a hole, or the last checkpoint's value sent to the worker). Also from ^ticket(1070): whether a model field that is not a ref is written to the text when it changes, and whether each ref's data is kept under its own id.",
    "waiting": true
+  },
+  {
+   "id": 1075,
+   "area": "Mergemageddon queue, 2026-12-18: fix decided findings on Matthew's PRs in parallel, draft the reviews asked of him, list what needs his word",
+   "text": "<b>Where it stands (2026-12-18 09:30 MST):</b> eight subagents are fixing decided findings on #2608, #2681, #2676, #2583, #2697, #2673, #2729, #2614, #2749, #2809, #2808, #2810, #2606, #2671 and #2610, each in its own worktree, checked by GitHub's CI only. Nothing is recorded in mm without Matthew's word.",
+   "added": "2026-12-18",
+   "opened": "2026-12-18T09:19-07:00",
+   "minted": "2026-12-18T09:19-07:00",
+   "status": "open",
+   "tags": [
+    "hazel",
+    "mergemageddon"
+   ],
+   "chips": [
+    "mm",
+    "reviews",
+    "fixes"
+   ],
+   "source": "Matthew, 2026-12-18 09:15: \"Let's try to get to 95%, or even 99% before then, doing productive things. start with a look at mm --- look for work you can start by yourself, then also make a list of questions for me\"",
+   "progress": ""
   }
  ],
- "next_ticket": 1075,
- "current_ticket": 1018,
- "current_note": "14:16: ^ticket(1074) closed (done); ^ticket(1018) is next in the queue",
+ "next_ticket": 1076,
+ "current_ticket": 1075,
+ "current_note": "09:19: eight subagents fixing decided mm findings; drafting reviews next",
  "closed_tickets": [
   {
    "id": 1074,
@@ -59469,6 +59489,7 @@
   }
  ],
  "queue": [
+  1075,
   1073,
   1018,
   1016,
@@ -59573,7 +59594,7 @@
   1059,
   1067
  ],
- "current_since": "2026-12-17T14:16-07:00",
+ "current_since": "2026-12-18T09:19-07:00",
  "next_meeting": {
   "report": 89,
   "with": "Cyrus",
